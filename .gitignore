@@ -1,3 +1,7 @@
+# Local publication and LaTeX work directories
+/_site/
+/build/
+
 # macOS
 .DS_Store
 
@@ -15,47 +19,45 @@
 *.blg
 *.vrb
 
-# Evaluations (exams, quizzes, grades)
-Evaluations/
-Resources/
-
-# Resources
-Resources/*
-Exercices/Nicolas Vincent/
+# Private course materials and unpublished reference sheets
+/evaluations/
+/resources/
+/notes/fiche_s[34]_chocs.*
+/exercices/nicolas vincent/
 
 # Large data files
-Slides/Data/PatentSimilarityImportanceBreakthrough_forPost2022.csv
+slides/data/PatentSimilarityImportanceBreakthrough_forPost2022.csv
 
 # Python
-__pycache__/
+__pycache__
 *.h5
 
 # Environment
 .env
 
-# Local link to the next-semester PWT data snapshot in Dropbox
-/Slides/Data/pwt110
-
-# Local link to the next-semester Fernald productivity snapshot in Dropbox
-/Slides/Data/fernald_20261105
-
-# Local next-semester producer/consumer price snapshot in Dropbox
-/Slides/Data/s1_prices_20261106
-
 # Local cache for historical Session 3 figures
-/Slides/Data/s3_closed_economy_shocks.csv
+/slides/data/s3_closed_economy_shocks.csv
 
 # Local copy of the public Econvitals figure data
-/Slides/Data/s3_ai_furman_*.csv
+/slides/data/s3_ai_furman_*.csv
+
+# Local link to the next-semester PWT data snapshot in Dropbox
+/slides/data/pwt110
+
+# Local link to the next-semester Fernald productivity snapshot in Dropbox
+/slides/data/fernald_20261105
+
+# Local next-semester producer/consumer price snapshot in Dropbox
+/slides/data/s1_prices_20261106
 
 # Local next-semester CPS occupational wage data in Dropbox
-/Slides/Data/s3_occupational_wages
+/slides/data/s3_occupational_wages
 
 # Local next-semester oil-price and investment snapshot in Dropbox
-/Slides/Data/s3_canada_oil_wcs.csv
+/slides/data/s3_canada_oil_wcs.csv
 
 # Local next-semester BEA trade-balance snapshot in Dropbox
-/Slides/Data/s3_us_trade_balance_fred.csv
+/slides/data/s3_us_trade_balance_fred.csv
 
 # Local next-semester StatCan balances and GDP snapshot in Dropbox
-/Slides/Data/s3_canadian_ca_nx.csv
+/slides/data/s3_canadian_ca_nx.csv

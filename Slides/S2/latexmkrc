@@ -1,4 +1,0 @@
-$pdflatex = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
-$pdf_mode = 1;
-# Use this worktree's versioned styles, isolated from the sibling repository.
-ensure_path('TEXINPUTS', '../../latex-common//');

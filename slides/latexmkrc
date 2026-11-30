@@ -1,0 +1,4 @@
+# Read from each deck directory through its local latexmkrc symlink.
+$pdf_mode = 1;
+$pdflatex = 'pdflatex -interaction=nonstopmode -synctex=1 %O %S';
+ensure_path('TEXINPUTS', '../../latex-common//');

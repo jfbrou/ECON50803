@@ -1,0 +1,2048 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../preamble.tex}
+
+\title{Marchés du travail et du capital}
+\author{Jean-Félix Brouillette}
+\date{Séance 3}
+
+% Place optional-material links above the footer, as in the condensed deck.
+\newcommand{\sThreeBackupButton}[2]{%
+   \begin{tikzpicture}[remember picture,overlay]
+      \node[anchor=south east,inner sep=0pt] at ([xshift=-1.2cm,yshift=0.58cm]current page.south east)
+         {\hyperlink{#2}{\beamerbutton{#1}}};
+   \end{tikzpicture}%
+}
+
+% Use the same bounds and rate line in the standalone and paired capital-market diagrams.
+\newcommand{\sThreeCapitalMarketSetup}{%
+   \path[use as bounding box] (-1,-1.4) rectangle (8.95,7.05);
+   \draw[HECgreen!60!black, densely dashed, line width=0.65pt]
+      (0,2.4) node[left, pointlabel] {\(r^{W}\)} -- (7.7,2.4);
+}
+\newcommand{\sThreeCapitalMarketAxes}[1]{%
+   \draw[econaxis] (0,0) -- (8,0) node[right] {\footnotesize \(#1\)};
+   \draw[econaxis] (0,0) -- (0,6.55) node[above] {\(r\)};
+}
+
+% The curves are anchored at the quantities read at the world rate.
+% At r = 2.4, domestic saving is 3.1 and investment is 4.9.
+\newcommand{\sThreeDomesticCapitalMarket}[1]{%
+   \sThreeCapitalMarketSetup
+   \ifnum#1>0
+      \draw[refline] (3.1,0) node[below, pointlabel, text=HECnavy] {\(S\)} -- (3.1,2.4);
+   \fi
+   \ifnum#1>1
+      \draw[refline] (4.9,0) node[below, pointlabel, text=HECcoral] {\(I\)} -- (4.9,2.4);
+   \fi
+   \draw[supply, HECnavy, line cap=round]
+      (0,0.54) -- (7.35,4.95) node[right, curvelabel] {\(S\)};
+   \draw[demand, HECcoral, line cap=round]
+      (0,5.34) -- (7.35,0.93) node[right, curvelabel] {\(I\)};
+   \ifnum#1>0
+      \filldraw[eqpoint=HECnavy] (3.1,2.4) circle (2.8pt);
+   \fi
+   \ifnum#1>1
+      \filldraw[eqpoint=HECcoral] (4.9,2.4) circle (2.8pt);
+   \fi
+   \ifnum#1>2
+      \draw[econbrace, HECcoral] (3.1,-0.55) -- (4.9,-0.55)
+         node[midway, below=7pt, pointlabel, text=HECnavy] {\(CA < 0\)};
+   \fi
+   \sThreeCapitalMarketAxes{S, I}
+}
+
+% Both world curves are anchored at the equilibrium (4,2.4).
+\newcommand{\sThreeWorldCapitalMarket}{%
+   \sThreeCapitalMarketSetup
+   \draw[refline] (4,0) node[below, pointlabel, text=HECnavy] {\(S^{W} = I^{W}\)} -- (4,2.4);
+   \draw[supply, HECnavy, line cap=round]
+      (0,0.20) -- (7.35,4.2425) node[right, curvelabel] {\(S^{W}\)};
+   \draw[demand, HECcoral, line cap=round]
+      (0,4.60) -- (7.35,0.5575) node[right, curvelabel] {\(I^{W}\)};
+   \filldraw[eqpoint=HECgreen!60!black] (4,2.4) circle (2.8pt);
+   \sThreeCapitalMarketAxes{S^{W}, I^{W}}
+}
+
+\newcommand{\sThreeCapitalMarketPanels}[1]{%
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \centering
+         \textbf{\textcolor{HECnavy}{Monde}}\par\smallskip
+         \begin{tikzpicture}[x=0.64cm,y=0.61cm,pointlabel/.style={font=\footnotesize}]
+            \sThreeWorldCapitalMarket
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \centering
+         \textbf{\textcolor{HECnavy}{Canada}}\par\smallskip
+         \begin{tikzpicture}[x=0.64cm,y=0.61cm,pointlabel/.style={font=\footnotesize}]
+            \sThreeDomesticCapitalMarket{#1}
+         \end{tikzpicture}
+      \end{column}
+   \end{columns}%
+}
+
+\begin{document}
+
+% L’IA sert d’application dans les trois sections. Les effets sur la croissance de long terme sont traités en séance 2.
+% Detailed nominal wage rigidity is treated in Session 4.
+% Broad inequality survey omitted from the core sequence; retained in Git history.
+% ============================================================================
+% 1
+\titleframe
+
+% ============================================================================
+
+% 2
+\begin{frame}{Recruter et investir : comprendre les marchés}
+   \normalsize\RaggedRight Le travail et le capital sont deux moteurs de croissance (séance 2).
+   \par\vspace{0.1cm}
+   Comment fonctionnent leurs marchés\,?
+   \par\vspace{0.2cm}
+   \begin{tcolorbox}[colback=HEClightgray, colframe=HEClightgray, boxrule=0pt, arc=8pt, left=10pt, right=10pt, top=10pt, bottom=10pt]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.31\textwidth}
+            \RaggedRight
+            {\Large\textbf{\textcolor{HECnavy}{Recruter}}}\par\vspace{4pt}
+            {\footnotesize Marché du travail}
+         \end{column}
+         \begin{column}{0.64\textwidth}
+            \RaggedRight\small
+            Combien de travailleurs sont disponibles\,?\\[5pt]
+            À quel \textbf{salaire réel}\,?
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.15cm}
+   \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=8pt, left=10pt, right=10pt, top=10pt, bottom=10pt]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.31\textwidth}
+            \RaggedRight
+            {\Large\textbf{\textcolor{HECgreen}{Investir}}}\par\vspace{4pt}
+            {\footnotesize Marché du capital}
+         \end{column}
+         \begin{column}{0.64\textwidth}
+            \RaggedRight\small
+            Qui finance les projets, ici et à l’étranger\,?\\[5pt]
+            À quel \textbf{taux d'intérêt réel}\,?
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.25cm}
+   \centering\small\textcolor{HECnavy}{Équilibre}\quad$\longrightarrow$\quad\textcolor{HECnavy}{Choc}\quad$\longrightarrow$\quad\textcolor{HECnavy}{Observations}
+\end{frame}
+
+% ============================================================================
+
+% 3
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.35cm}
+      \item \textbf{Le marché du travail}\\
+         {\small Emploi, salaires et automatisation}
+      \item \textbf{L'épargne et l'investissement}\\
+         {\small Taux réel et boom des centres de données}
+      \item \textbf{Le compte courant}\\
+         {\small Financement international : qui finance le boom\,?}
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+
+% 4
+\sectionframe{Indicateurs du marché du travail}
+
+% ============================================================================
+
+% 5
+% Sources checked on 2026-11-06:
+% https://www150.statcan.gc.ca/n1/pub/72-203-g/72-203-g2025001-fra.htm
+% https://www150.statcan.gc.ca/n1/pub/75-005-m/75-005-m2026001-fra.htm
+% https://www.bls.gov/web/empsit/ces_cps_trends.htm
+% https://www.bankofcanada.ca/wp-content/uploads/2025/03/san2025-10.pdf
+% Tailles vérifiées le 2026-11-12 auprès de Statistique Canada et du BLS.
+% https://www150.statcan.gc.ca/n1/daily-quotidien/261106/dq261106a-fra.htm
+% À l'oral : l'EPA interroge les ménages sur une semaine de référence.
+% Elle distingue emploi, chômage et inactivité, et inclut les travailleurs autonomes.
+% L'EERH combine environ un million de dossiers de paie par mois avec une enquête
+% complémentaire sur la rémunération auprès de 15\,000 établissements.
+% L'échantillon de la CES couvre environ 119\,000 entreprises et organismes publics.
+% Au Canada, l'EPA paraît au début du mois suivant et l'EERH environ deux mois après
+% le mois observé. Aux États-Unis, les deux enquêtes paraissent ensemble.
+% Les marchés financiers réagissent aux surprises par rapport aux attentes (Banque du Canada).
+\begin{frame}[t]{Deux façons de mesurer l'emploi}
+   \vspace{0.25cm}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+         \begin{tcolorbox}[colback=HEClightgray, colframe=HEClightgray, boxrule=0pt, arc=8pt,
+               height=3.0cm, boxsep=0pt, left=10pt, right=10pt, top=10pt, bottom=10pt]
+            \RaggedRight
+            \textbf{\textcolor{HECnavy}{Enquête auprès des ménages}}\par\vspace{0.16cm}
+            \small\textbf{Compte les personnes}\par
+            \medskip
+            {\footnotesize \textbf{Canada (EPA)} : env.\ 65\,000 ménages.\par
+            \textbf{É.-U.\ (CPS)} : env.\ 60\,000 ménages.\par}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=8pt,
+               height=3.0cm, boxsep=0pt, left=10pt, right=10pt, top=10pt, bottom=10pt]
+            \RaggedRight
+            \textbf{\textcolor{HECgreen}{Enquête auprès des employeurs}}\par\vspace{0.16cm}
+            \small\textbf{Compte les emplois salariés}\par
+            \medskip
+            {\footnotesize \textbf{Canada (EERH)} : 15\,000 établissements.\par
+            \textbf{É.-U.\ (CES)} : env.\ 622\,000 établissements.\par}
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+   \vspace{0.35cm}
+   {\small\RaggedRight Une personne qui occupe deux emplois salariés compte \textbf{une seule fois} dans l'EPA. L'EERH peut compter \textbf{les deux postes}.\par}
+   \vfill
+   {\scriptsize\hfill Sources : \href{https://www150.statcan.gc.ca/n1/pub/72-203-g/72-203-g2025001-fra.htm}{Statistique Canada},
+      \href{https://www.bls.gov/web/empsit/ces_cps_trends.htm}{BLS}\par}
+\end{frame}
+
+% ============================================================================
+
+% 6
+\begin{frame}[t]{Trois catégories}\examtag
+   \small
+   La population en âge de travailler se divise en trois groupes :
+   \vspace{0.2cm}
+   \begin{center}
+   \begin{tikzpicture}[
+      node distance=1.5cm,
+      box/.style={draw=HECnavy, rounded corners=6pt, thick, minimum width=3cm,
+                  minimum height=1cm, align=center, font=\small\bfseries},
+      arr/.style={-{Stealth[length=5pt]}, thick, HECgray}
+   ]
+      \node[box, fill=HECgreen!10] (E) {Employés\\($E$)};
+      \node[box, fill=HECcoral!10, right=2.5cm of E] (U) {Chômeurs\\($U$)};
+      \node[box, fill=HEClightgray, below=1.5cm of $(E)!0.5!(U)$] (I) {Inactifs\\($I$)};
+
+      \draw[arr, bend left=15] (E) to node[above, font=\scriptsize] {licenciement/départ} (U);
+      \draw[arr, bend left=15] (U) to node[above, font=\scriptsize] {embauche} (E);
+      \draw[arr, bend left=15] (U) to node[right, font=\scriptsize] {découragement} (I);
+      \draw[arr, bend left=15] (I) to node[left, font=\scriptsize] {retour} (U);
+      \draw[arr, bend right=15] (E) to node[left, font=\scriptsize] {retraite} (I);
+   \end{tikzpicture}
+   \end{center}
+   \begin{defbox}
+      \RaggedRight
+      \textbf{Chômeur :} sans emploi, disponible et en \textbf{recherche active}.
+   \end{defbox}
+\end{frame}
+
+% ============================================================================
+
+% 7
+\begin{frame}{Trois ratios essentiels}\examtag
+   \tcbset{ratiorow/.style={colback=HEClightgray, colframe=HEClightgray, boxrule=0pt,
+      arc=8pt, height=1.45cm, valign=center, boxsep=0pt, left=12pt, right=12pt,
+      top=5pt, bottom=5pt, before skip=0pt, after skip=0pt}}
+
+   \begin{tcolorbox}[ratiorow]
+      \noindent\makebox[0.40\linewidth][l]{\bfseries\color{HECnavy}Taux de participation}%
+      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{E + U}{\text{Population en âge de travailler}} \times 100\)}
+   \end{tcolorbox}
+   \vspace{0.14cm}
+   \begin{tcolorbox}[ratiorow, colback=HECgreen!7, colframe=HECgreen!7]
+      \noindent\makebox[0.40\linewidth][l]{\bfseries\color{HECnavy}Taux d'emploi}%
+      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{E}{\text{Population en âge de travailler}} \times 100\)}
+   \end{tcolorbox}
+   \vspace{0.14cm}
+   \begin{tcolorbox}[ratiorow, colback=HECcoral!7, colframe=HECcoral!7]
+      \noindent\makebox[0.40\linewidth][l]{\bfseries\color{HECnavy}Taux de chômage}%
+      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{U}{E + U} \times 100\)}
+   \end{tcolorbox}
+\end{frame}
+
+% ============================================================================
+
+% 8
+\begin{frame}{Le marché du travail canadien}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{labor_market_indicators_ca.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+
+% 9
+\begin{frame}[t]{Pourquoi le taux de chômage ne suffit-il pas\,?}\examtag
+   \vspace{0.16cm}
+   \small
+   \tcbset{limiteemploi/.style={
+      colback=HEClightgray, colframe=HEClightgray, boxrule=0pt, arc=8pt,
+      height=2.17cm, boxsep=0pt, left=10pt, right=10pt, top=7pt, bottom=7pt,
+      before skip=0pt, after skip=0pt, before upper={\RaggedRight\hyphenpenalty=10000}
+   }}
+
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[limiteemploi]
+            \textbf{\textcolor{HECnavy}{Travailleurs découragés}}\par\smallskip
+            Le chômage peut baisser lorsque des personnes cessent de chercher, même sans nouvelles embauches.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[limiteemploi]
+            \textbf{\textcolor{HECnavy}{Sous-emploi}}\par\smallskip
+            Certaines personnes travaillent à temps partiel faute de trouver un emploi à temps plein.
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+   \vspace{0.13cm}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[limiteemploi]
+            \textbf{\textcolor{HECnavy}{Qualité des emplois}}\par\smallskip
+            Un taux très faible peut refléter un manque de ressources pour chercher assez longtemps un emploi adapté.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[limiteemploi]
+            \textbf{\textcolor{HECnavy}{Démographie}}\par\smallskip
+            Les départs à la retraite réduisent la participation, un effet que le taux de chômage ne capture pas.
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+
+   \vspace{0.08cm}
+   \begin{warning}[Indicateurs à suivre conjointement]
+      \footnotesize\RaggedRight
+      Taux de participation, taux d'emploi et mesures de sous-emploi (U-6 aux États-Unis).
+   \end{warning}
+\end{frame}
+
+% ============================================================================
+
+% 10
+% Davis et von Wachter (2011), tableau 1 : 11,9 % des revenus qui auraient été
+% touchés sans licenciement, sur 20 ans, actualisés à 5 %. Hommes de 21 à 50 ans
+% ayant au moins trois ans d'ancienneté, licenciés collectivement aux États-Unis.
+% À l'oral : 11,0 % en expansion et 18,6 % en récession dans le même tableau.
+% À l'oral : le travailleur risque aussi de perdre des compétences et des contacts.
+% Avaradi et al. (2025), figure 3 : les pertes d'emploi jouent aussi au début
+% des récessions, notamment en 2020. L'analyse complète inclut les flux avec
+% l'inactivité ; l'encadré isole les transitions entre emploi et chômage.
+% Kroft et al. (2013), p. 1125 : environ 7 % contre 4 % de rappels;
+% l'expérience assigne au hasard la durée sans emploi affichée sur les CV.
+\begin{frame}{Les conséquences du chômage}
+   \tcbset{consequenceemploi/.style={
+      colback=HECcoral!7, colframe=HECcoral!7, boxrule=0pt, arc=8pt,
+      height=3.10cm, boxsep=0pt, left=9pt, right=9pt, top=7pt, bottom=7pt,
+      before skip=0pt, after skip=0pt, before upper={\RaggedRight\hyphenpenalty=10000}
+   }}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[consequenceemploi]
+            \small\textbf{\textcolor{HECnavy}{Revenu perdu après un licenciement}}\par\smallskip
+            {\bfseries\color{HECcoral}{\Large 12\,\%} de revenu en moins}\par\smallskip
+            \footnotesize
+            Perte moyenne actualisée sur 20 ans après un licenciement collectif
+            (hommes, États-Unis).\par\smallskip
+            {\scriptsize\hfill\href{https://www.brookings.edu/articles/recessions-and-the-costs-of-job-loss/}{Davis et von Wachter (2011)}\par}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[consequenceemploi]
+            \small\textbf{\textcolor{HECnavy}{Accès aux entretiens d'embauche}}\par\smallskip
+            {\bfseries\color{HECcoral}{\Large \(\approx\) 45\,\%} de rappels en moins}\par\smallskip
+            \footnotesize
+            Dans une expérience américaine, des CV fictifs comparables
+            indiquaient 8 mois sans emploi plutôt qu'un seul.\par\smallskip
+            {\scriptsize\hfill\href{https://doi.org/10.1093/qje/qjt015}{Kroft, Lange et Notowidigdo (2013)}\par}
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+
+   \vspace{0.32cm}
+   {\footnotesize\RaggedRight
+      \textbf{Pour les entreprises.} Savoir-faire perdu, puis coûts pour recruter et former à la reprise.\par}
+   \vspace{0.10cm}
+   \begin{keyinsight}[Pourquoi le chômage augmente]
+      \footnotesize\RaggedRight\hyphenpenalty=10000
+      Le \textbf{taux de perte d'emploi augmente} ou le \textbf{taux de retour à l'emploi baisse}.\par
+      En récession, le second mécanisme domine souvent après les premiers mois (É.-U.).
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+
+% 11
+\sectionframe{Un modèle simple du marché du travail}
+
+% ============================================================================
+
+% 12
+\begin{frame}{L'offre de travail}\examtag
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.39\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{\textcolor{HECnavy}{Qui offre le travail\,?}}\par\vspace{4pt}
+            Les \textbf{ménages} offrent leur travail. Les entreprises cherchent à embaucher.
+            \par\vspace{9pt}
+            \textbf{\textcolor{HECnavy}{Pente positive}}\par\vspace{4pt}
+            Un salaire réel plus élevé augmente la quantité de travail offerte.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.58\textwidth}
+         \centering
+         \begin{tikzpicture}[x=1.136364cm, y=1.147959cm]
+            % Même échelle que les diagrammes de la demande et de l'équilibre.
+            \path[use as bounding box] (-0.5,-0.4) rectangle (5.9,5.25);
+            \draw[supply, HECnavy] (0,0.2) -- (5,4.2) node[right, curvelabel] {$L^{O}$};
+            \draw[econaxis] (0,0) -- (5.5,0)
+               node[midway, below=3pt, font=\footnotesize] {Quantité de travail \(L\)};
+            \draw[econaxis] (0,0) -- (0,4.9)
+               node[above right, inner sep=2pt, font=\footnotesize] {Salaire réel \(s\)};
+         \end{tikzpicture}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 13
+% Typologie : https://openstax.org/books/principles-economics-3e/pages/4-1-demand-and-supply-at-work-in-labor-markets
+\begin{frame}{Qu'est-ce qui déplace l'offre de travail\,?}\examtag
+   \framesubtitle{À salaire réel donné, la quantité de travail offerte change.}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.47\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=7pt, bottom=7pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\footnotesize\hyphenpenalty=10000
+            \textbf{\textcolor{HECnavy}{Population et composition}}\par
+            Taille, âge, migration, compétences.\par\smallskip
+            \textbf{\textcolor{HECnavy}{Arbitrage travail-loisir}}\par
+            Coût des loisirs, obligations familiales et normes sociales.\par\smallskip
+            \textbf{\textcolor{HECnavy}{Effet de richesse}}\par
+            Une richesse accrue peut inciter à travailler moins.\par\smallskip
+            \textbf{\textcolor{HECnavy}{Fiscalité du travail}}\par
+            Impôt sur le revenu et cotisations.\par\smallskip
+            \textbf{\textcolor{HECnavy}{Incitations et accès au travail}}\par
+            Prestations, frais de garde, permis.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.50\textwidth}
+         \centering
+         {\small\bfseries\textcolor{HECnavy}{Des frais de garde moins élevés}}\par\smallskip
+         \begin{tikzpicture}[x=1.0cm, y=0.88cm]
+            \path[use as bounding box] (-0.4,-0.22) rectangle (5.9,5.25);
+            % Courbes à s = 0.2 + 0.8 L et s = -1 + 0.8 L, décalées de 1.5.
+            \draw[supply, HECnavy] (0,0.2) -- (5,4.2) node[right, curvelabel] {$L^{O}_{0}$};
+            \draw[curveshift, HECgreen] (1.25,0) -- (5,3) node[right, curvelabel] {$L^{O}_{1}$};
+            % À s = 1.7, l'offre passe de L = 1.875 à L = 3.375.
+            \draw[shiftarrow, HECgreen] (2.075,1.7) -- (3.175,1.7);
+            \draw[econaxis] (0,0) -- (5.5,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,4.9) node[above] {$s$};
+         \end{tikzpicture}
+         \par\smallskip
+         {\footnotesize Davantage de parents peuvent travailler.\par}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 14
+\begin{frame}{La demande de travail}\examtag
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.39\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{\textcolor{HECcoral}{Qui demande du travail\,?}}\par\vspace{4pt}
+            Les \textbf{entreprises} embauchent pour produire.
+            \par\vspace{9pt}
+            \textbf{\textcolor{HECcoral}{Pente négative}}\par\vspace{4pt}
+            Un salaire réel plus élevé rend le travail plus coûteux. Les entreprises remplacent une partie du travail par d'autres intrants.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.58\textwidth}
+         \centering
+         \begin{tikzpicture}[x=1.136364cm, y=1.147959cm]
+            % Même échelle que les diagrammes de l'offre et de l'équilibre.
+            \path[use as bounding box] (-0.5,-0.4) rectangle (5.9,5.25);
+            \draw[demand, HECcoral] (0,4.6) -- (5.15,0.48) node[right, curvelabel] {$L^{D}$};
+            \draw[econaxis] (0,0) -- (5.5,0)
+               node[midway, below=3pt, font=\footnotesize] {Quantité de travail \(L\)};
+            \draw[econaxis] (0,0) -- (0,4.9)
+               node[above right, inner sep=2pt, font=\footnotesize] {Salaire réel \(s\)};
+         \end{tikzpicture}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 15
+\begin{frame}{Qu'est-ce qui déplace la demande de travail\,?}\examtag
+   \framesubtitle{À salaire réel donné, la quantité de travail demandée change.}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.47\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=7pt, bottom=7pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\footnotesize\hyphenpenalty=10000
+            \textbf{\textcolor{HECcoral}{Demande des clients}}\par
+            Des ventes plus élevées incitent à embaucher.\par\smallskip
+            \textbf{\textcolor{HECcoral}{Productivité du travail}}\par
+            Technologie, organisation, compétences.\par\smallskip
+            \textbf{\textcolor{HECcoral}{Stock de capital}}\par
+            Machines, équipements et bâtiments disponibles.\par\smallskip
+            \textbf{\textcolor{HECcoral}{Fiscalité des employeurs}}\par
+            Taxes et cotisations sur la masse salariale.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.50\textwidth}
+         \centering
+         {\small\bfseries\textcolor{HECnavy}{Une hausse des commandes}}\par\smallskip
+         \begin{tikzpicture}[x=1.0cm, y=0.88cm]
+            \path[use as bounding box] (-0.4,-0.22) rectangle (5.9,5.25);
+            % Les courbes s = 3.4 - 0.8 L et s = 4.6 - 0.8 L sont décalées de 1.5.
+            \draw[demand, HECcoral] (0,3.4) -- (3.9,0.28) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[curveshift, HECgreen] (0,4.6) -- (5.15,0.48) node[right, curvelabel] {$L^{D}_{1}$};
+            % À s = 1.7, la demande passe de L = 2.125 à L = 3.625.
+            \draw[shiftarrow, HECgreen] (2.325,1.7) -- (3.425,1.7);
+            \draw[econaxis] (0,0) -- (5.5,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,4.9) node[above] {$s$};
+         \end{tikzpicture}
+         \par\smallskip
+         {\footnotesize Les entreprises embauchent pour produire plus.\par}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 16
+\begin{frame}{L'équilibre de plein emploi}\examtag
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.39\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{\textcolor{HECnavy}{Offre de travail ($L^{O}$)}}\par\vspace{4pt}
+            Travail offert par les ménages.
+         \end{tcolorbox}
+         \vspace{0.18cm}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{\textcolor{HECcoral}{Demande de travail ($L^{D}$)}}\par\vspace{4pt}
+            Travail demandé par les entreprises.
+         \end{tcolorbox}
+         \vspace{0.18cm}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{À l'équilibre}\par\vspace{4pt}
+            Emploi $L^{*}$ et salaire réel $s^{*}$.\par\vspace{4pt}
+            L'offre égale la demande.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.58\textwidth}
+         \centering
+         \begin{tikzpicture}[x=1.136364cm, y=1.147959cm]
+            % Même échelle que les diagrammes de l'offre et de l'équilibre.
+            \path[use as bounding box] (-0.5,-0.4) rectangle (5.9,5.25);
+            % S = 0.2 + 0.8 L; D = 4.6 - 0.8 L.
+            % Exact intersection: L* = 2.75, s* = 2.4.
+            \draw[refline] (2.75,0) node[below, pointlabel, text=HECnavy] {$L^{*}$} -- (2.75,2.4);
+            \draw[refline] (0,2.4) node[left, pointlabel, text=HECnavy] {$s^{*}$} -- (2.75,2.4);
+            \draw[supply, HECnavy] (0,0.2) -- (5,4.2) node[right, curvelabel] {$L^{O}$};
+            \draw[demand, HECcoral] (0,4.6) -- (5.15,0.48) node[right, curvelabel] {$L^{D}$};
+            \filldraw[eqpoint=HECnavy] (2.75,2.4) circle (3pt);
+            \draw[econaxis] (0,0) -- (5.5,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,4.9) node[above] {$s$};
+         \end{tikzpicture}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 17
+\begin{frame}{À quoi correspond le chômage\,?}\examtag
+   \framesubtitle{Avant le choc : le marché est à l'équilibre}
+   \centering
+   \begin{tikzpicture}[scale=1.2]
+      % Shared bounds keep the axes fixed between the two slides.
+      \path[use as bounding box] (-0.7,-0.93) rectangle (6.95,4.42);
+      % S = 0.6 L; D0 = 3.6 - 0.6 L. Exact equilibrium: L* = 3, s* = 1.8.
+      \draw[refline] (3,0) node[below, pointlabel, text=HECnavy] {$L^{*}$} -- (3,1.8);
+      \draw[refline] (0,1.8) node[left, pointlabel, text=HECnavy] {$s^{*}$} -- (3,1.8);
+      \draw[supply, HECnavy] (0,0) -- (5.7,3.42) node[right, curvelabel] {$L^{O}$};
+      \draw[demand, HECcoral] (0,3.6) -- (6,0) node[above right, curvelabel] {$L^{D}_{0}$};
+      \filldraw[eqpoint=HECnavy] (3,1.8) circle (3pt);
+      \draw[econaxis] (0,0) -- (6.5,0) node[right] {$L$};
+      \draw[econaxis] (0,0) -- (0,4) node[above] {$s$};
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 18
+\begin{frame}{À quoi correspond le chômage\,?}
+   \framesubtitle{À l'impact, le salaire réel est rigide à la baisse.}
+   \centering
+   \begin{tikzpicture}[scale=1.2]
+      % Même géométrie que sur le diagramme avant le choc.
+      \path[use as bounding box] (-0.7,-0.93) rectangle (6.95,4.42);
+      % S = 0.6 L; D0 = 3.6 - 0.6 L; D1 = 2.7 - 0.6 L.
+      % At the unchanged wage s* = 1.8: L1 = 1.5, L* = 3.
+      \draw[refline] (0,1.8) node[left, pointlabel, text=HECnavy] {$s^{*}$} -- (3,1.8);
+      \draw[refline] (1.5,1.8) -- (1.5,0) node[below, pointlabel, text=HECcoral] {$L_{1}$};
+      \draw[refline] (3,1.8) -- (3,0) node[below, pointlabel, text=HECnavy] {$L^{*}$};
+      \draw[supply, HECnavy] (0,0) -- (5.7,3.42) node[right, curvelabel] {$L^{O}$};
+      \draw[original, HECcoral!55] (0,3.6) -- (6,0) node[above right, curvelabel] {$L^{D}_{0}$};
+      \draw[curveshift, HECcoral] (0,2.7) -- (4.5,0) node[above right, curvelabel] {$L^{D}_{1}$};
+      \filldraw[eqpoint=HECcoral] (1.5,1.8) circle (3pt);
+      \filldraw[eqpoint=HECnavy] (3,1.8) circle (3pt);
+      % At s = 2.1, D1 and D0 are at L = 1 and 2.5.
+      % Leave 0.2 units at each arrow end; stay above the guide lines.
+      \draw[shiftarrow, HECcoral] (2.3,2.1) -- (1.2,2.1);
+      \draw[econbrace, HECcoral] (1.5,-0.4) -- (3,-0.4)
+         node[midway, below=6pt, font=\small\bfseries, HECcoral] {Chômage};
+      \draw[econaxis] (0,0) -- (6.5,0) node[right] {$L$};
+      \draw[econaxis] (0,0) -- (0,4) node[above] {$s$};
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 19
+\begin{frame}{Deux horizons temporels}\examtag
+   \tcbset{horizon/.style={
+      boxrule=0pt, arc=8pt, height=2.05cm, valign=center,
+      boxsep=0pt, left=12pt, right=12pt, top=6pt, bottom=6pt,
+      before skip=0pt, after skip=0pt
+   }}
+
+   \begin{tcolorbox}[horizon, colback=HECcoral!6, colframe=HECcoral!6]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.24\textwidth}
+            \RaggedRight
+            \textbf{\textcolor{HECcoral}{Court terme}}\par\vspace{4pt}
+            {\footnotesize Environ 1 an}
+         \end{column}
+         \begin{column}{0.72\textwidth}
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Capital \(K\) fixe. À l'impact, salaire réel \(s\) rigide à la baisse.}\par\smallskip
+            Le salaire et l'emploi peuvent ensuite s'ajuster.\par
+            \textbf{Exemple.} \(L^{O}\) se déplace. \(L^{D}\) reste en place car \(K\) est fixe.
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.22cm}
+   \begin{tcolorbox}[horizon, colback=HECnavy!5, colframe=HECnavy!5]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.24\textwidth}
+            \RaggedRight
+            \textbf{\textcolor{HECnavy}{Long terme}}\par\vspace{4pt}
+            {\footnotesize 5 ans ou plus}
+         \end{column}
+         \begin{column}{0.72\textwidth}
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Le capital \(K\) s'ajuste par l'investissement (Solow).}\par\smallskip
+            Plus d'emploi rend le capital plus rentable.\par
+            L'investissement augmente et \(L^{D}\) se déplace vers la droite.
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+\end{frame}
+
+% ============================================================================
+
+% 20
+\begin{frame}{La révolution silencieuse}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{participation_gender_ca.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+
+% 21
+\begin{frame}{Participation des femmes : le modèle}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \centering
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=6pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Court terme} --- $K$ fixe\par}
+            \vspace{2pt}
+            {\footnotesize Le salaire reste fixe à l'impact, puis baisse.\par}
+            \vspace{0.13cm}
+         \begin{tikzpicture}[x=0.78cm, y=0.84cm, pointlabel/.style={font=\footnotesize}]
+            % Identical axes and bounds on all six short-/long-run panels.
+            \path[use as bounding box] (-0.7,-0.55) rectangle (7.25,5.45);
+            % S0 = 0.125 + 0.75 L; D0 = 3.875 - 0.75 L.
+            % Supply shift = 1.25; equilibria E0 = (2.5,2), E1 = (3.125,1.53125), E2 = (3.75,2).
+            \draw[refline] (2.5,0) node[below, pointlabel, text=HECnavy] {$L_{0}$} -- (2.5,2);
+            \draw[refline] (0,2) node[left, pointlabel, text=HECnavy] {$s_{0}$} -- (2.5,2);
+            \draw[refline] (3.125,0) node[below, pointlabel, text=HECnavy] {$L_{1}$} -- (3.125,1.53125);
+            \draw[refline] (0,1.53125) node[left, pointlabel, text=HECnavy] {$s_{1}$} -- (3.125,1.53125);
+            % At s0, firms hire 2.5 and households supply 3.75.
+            \draw[very thick, HECcoral] (2.5,2) -- (3.75,2);
+            \node[anchor=west, inner sep=0pt, font=\footnotesize\bfseries, text=HECcoral!75!black]
+               at (4.15,2) {Chômage};
+            \draw[original, HECnavy!45] (0,0.125) -- (5.7,4.4) node[right, curvelabel] {$L^{O}_{0}$};
+            \draw[demand, HECcoral] (0,3.875) -- (4.75,0.3125) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[supply, HECnavy] (1.083333,0) -- (5.7,3.4625) node[right, curvelabel] {$L^{O}_{1}$};
+            % Shift arrows span 73% of the gap; endpoints clear the curves.
+            \draw[shiftarrow, HECnavy] (3.733333,2.8) -- (4.65,2.8);
+            \filldraw[eqpoint=HECnavy] (2.5,2) circle (3pt);
+            \draw[thick, HECnavy, fill=HECnavy!5] (3.125,1.53125) circle (2.5pt);
+            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \centering
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=6pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Long terme} --- $K$ s'ajuste\par}
+            \vspace{2pt}
+            {\footnotesize Emploi $\uparrow$ \quad Retour à $s_{0}$\par}
+            \vspace{0.13cm}
+         \begin{tikzpicture}[x=0.78cm, y=0.84cm, pointlabel/.style={font=\footnotesize}]
+            % Identical axes and bounds on all six short-/long-run panels.
+            \path[use as bounding box] (-0.7,-0.55) rectangle (7.25,5.45);
+            % S0 = 0.125 + 0.75 L; D0 = 3.875 - 0.75 L.
+            % Supply shift = 1.25; equilibria E0 = (2.5,2), E1 = (3.125,1.53125), E2 = (3.75,2).
+            \draw[refline] (2.5,0) node[below, pointlabel, text=HECgray] {$L_{0}$} -- (2.5,2);
+            \draw[refline] (0,2) node[left, pointlabel, text=HECnavy] {$s_{0}$} -- (3.75,2);
+            \draw[refline] (3.75,0) node[below, pointlabel, text=HECnavy] {$L_{2}$} -- (3.75,2);
+            \draw[original, HECnavy!45] (0,0.125) -- (5.7,4.4) node[right, curvelabel] {$L^{O}_{0}$};
+            \draw[original, HECcoral!45] (0,3.875) -- (4.75,0.3125) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[supply, HECnavy] (1.083333,0) -- (5.7,3.4625) node[right, curvelabel] {$L^{O}_{1}$};
+            \draw[demand, HECcoral] (0,4.8125) -- (6,0.3125) node[right, curvelabel] {$L^{D}_{1}$};
+            % Shift arrows span 73% of the gap; endpoints clear the curves.
+            \draw[shiftarrow, HECnavy] (3.733333,2.8) -- (4.65,2.8);
+            \draw[shiftarrow, HECcoral] (1.066667,3.2) -- (1.983333,3.2);
+            \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
+            \filldraw[eqfaded] (3.125,1.53125) circle (2.5pt);
+            \filldraw[eqpoint=HECgreen] (3.75,2) circle (3pt);
+            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 22
+\begin{frame}{Le vieillissement de la population}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{aging_population.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+
+% 23
+\begin{frame}{Vieillissement : le modèle}\examtag
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \centering
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=6pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Court terme} --- $K$ fixe\par}
+            \vspace{2pt}
+            {\footnotesize Emploi $\downarrow$ \quad Salaire réel $\uparrow$\par}
+            \vspace{0.13cm}
+         \begin{tikzpicture}[x=0.78cm, y=0.84cm, pointlabel/.style={font=\footnotesize}]
+            % Identical axes and bounds on all six short-/long-run panels.
+            \path[use as bounding box] (-0.7,-0.55) rectangle (7.25,5.45);
+            % S0 = 0.125 + 0.75 L; D0 = 3.875 - 0.75 L.
+            % Supply shift = -1.25; equilibria E0 = (2.5,2), E1 = (1.875,2.46875), E2 = (1.25,2).
+            \draw[refline] (2.5,0) node[below, pointlabel, text=HECgray] {$L_{0}$} -- (2.5,2);
+            \draw[refline] (0,2) node[left, pointlabel, text=HECnavy] {$s_{0}$} -- (2.5,2);
+            \draw[refline] (1.875,0) node[below, pointlabel, text=HECnavy] {$L_{1}$} -- (1.875,2.46875);
+            \draw[refline] (0,2.46875) node[left, pointlabel, text=HECnavy] {$s_{1}$} -- (1.875,2.46875);
+            \draw[original, HECnavy!45] (0,0.125) -- (5.7,4.4) node[right, curvelabel] {$L^{O}_{0}$};
+            \draw[demand, HECcoral] (0,3.875) -- (4.75,0.3125) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[supply, HECnavy] (0,1.0625) -- (4.45,4.4) node[right, curvelabel] {$L^{O}_{1}$};
+            % Shift arrows span 73% of the gap; endpoints clear the curves.
+            \draw[shiftarrow, HECnavy] (3.4,2.8) -- (2.483333,2.8);
+            \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
+            \filldraw[eqpoint=HECnavy] (1.875,2.46875) circle (3pt);
+            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \centering
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=6pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Long terme} --- $K$ s'ajuste\par}
+            \vspace{2pt}
+            {\footnotesize Emploi $\downarrow$ \quad Retour à $s_{0}$\par}
+            \vspace{0.13cm}
+         \begin{tikzpicture}[x=0.78cm, y=0.84cm, pointlabel/.style={font=\footnotesize}]
+            % Identical axes and bounds on all six short-/long-run panels.
+            \path[use as bounding box] (-0.7,-0.55) rectangle (7.25,5.45);
+            % S0 = 0.125 + 0.75 L; D0 = 3.875 - 0.75 L.
+            % Supply shift = -1.25; equilibria E0 = (2.5,2), E1 = (1.875,2.46875), E2 = (1.25,2).
+            \draw[refline] (2.5,0) node[below, pointlabel, text=HECgray] {$L_{0}$} -- (2.5,2);
+            \draw[refline] (0,2) node[left, pointlabel, text=HECnavy] {$s_{0}$} -- (2.5,2);
+            \draw[refline] (1.25,0) node[below, pointlabel, text=HECnavy] {$L_{2}$} -- (1.25,2);
+            \draw[original, HECnavy!45] (0,0.125) -- (5.7,4.4) node[right, curvelabel] {$L^{O}_{0}$};
+            \draw[original, HECcoral!45] (0,3.875) -- (4.75,0.3125) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[supply, HECnavy] (0,1.0625) -- (4.45,4.4) node[right, curvelabel] {$L^{O}_{1}$};
+            \draw[demand, HECcoral] (0,2.9375) -- (3.5,0.3125) node[right, curvelabel] {$L^{D}_{1}$};
+            % Shift arrows span 73% of the gap; endpoints clear the curves.
+            \draw[shiftarrow, HECnavy] (3.4,2.8) -- (2.483333,2.8);
+            \draw[shiftarrow, HECcoral] (3.666667,1) -- (2.75,1);
+            \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
+            \filldraw[eqfaded] (1.875,2.46875) circle (2.5pt);
+            \filldraw[eqpoint=HECgreen] (1.25,2) circle (3pt);
+            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 24
+\begin{frame}{L'immigration au Canada}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.99\textwidth,height=0.78\textheight,keepaspectratio]{immigration_ca.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+
+% 25
+\begin{frame}{Immigration : le modèle}\examtag
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \centering
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=6pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Court terme} --- $K$ fixe\par}
+            \vspace{2pt}
+            {\footnotesize Le salaire reste fixe à l'impact, puis baisse.\par}
+            \vspace{0.13cm}
+         \begin{tikzpicture}[x=0.78cm, y=0.84cm, pointlabel/.style={font=\footnotesize}]
+            % Identical axes and bounds on all six short-/long-run panels.
+            \path[use as bounding box] (-0.7,-0.55) rectangle (7.25,5.45);
+            % S0 = 0.125 + 0.75 L; D0 = 3.875 - 0.75 L.
+            % Supply shift = 1.25; equilibria E0 = (2.5,2), E1 = (3.125,1.53125), E2 = (3.75,2).
+            \draw[refline] (2.5,0) node[below, pointlabel, text=HECnavy] {$L_{0}$} -- (2.5,2);
+            \draw[refline] (0,2) node[left, pointlabel, text=HECnavy] {$s_{0}$} -- (2.5,2);
+            \draw[refline] (3.125,0) node[below, pointlabel, text=HECnavy] {$L_{1}$} -- (3.125,1.53125);
+            \draw[refline] (0,1.53125) node[left, pointlabel, text=HECnavy] {$s_{1}$} -- (3.125,1.53125);
+            % At s0, firms hire 2.5 and households supply 3.75.
+            \draw[very thick, HECcoral] (2.5,2) -- (3.75,2);
+            \node[anchor=west, inner sep=0pt, font=\footnotesize\bfseries, text=HECcoral!75!black]
+               at (4.15,2) {Chômage};
+            \draw[original, HECnavy!45] (0,0.125) -- (5.7,4.4) node[right, curvelabel] {$L^{O}_{0}$};
+            \draw[demand, HECcoral] (0,3.875) -- (4.75,0.3125) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[supply, HECnavy] (1.083333,0) -- (5.7,3.4625) node[right, curvelabel] {$L^{O}_{1}$};
+            % Shift arrows span 73% of the gap; endpoints clear the curves.
+            \draw[shiftarrow, HECnavy] (3.733333,2.8) -- (4.65,2.8);
+            \filldraw[eqpoint=HECnavy] (2.5,2) circle (3pt);
+            \draw[thick, HECnavy, fill=HECnavy!5] (3.125,1.53125) circle (2.5pt);
+            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \centering
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=6pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Long terme} --- $K$ s'ajuste\par}
+            \vspace{2pt}
+            {\footnotesize Emploi $\uparrow$ \quad Retour à $s_{0}$\par}
+            \vspace{0.13cm}
+         \begin{tikzpicture}[x=0.78cm, y=0.84cm, pointlabel/.style={font=\footnotesize}]
+            % Identical axes and bounds on all six short-/long-run panels.
+            \path[use as bounding box] (-0.7,-0.55) rectangle (7.25,5.45);
+            % S0 = 0.125 + 0.75 L; D0 = 3.875 - 0.75 L.
+            % Supply shift = 1.25; equilibria E0 = (2.5,2), E1 = (3.125,1.53125), E2 = (3.75,2).
+            \draw[refline] (2.5,0) node[below, pointlabel, text=HECgray] {$L_{0}$} -- (2.5,2);
+            \draw[refline] (0,2) node[left, pointlabel, text=HECnavy] {$s_{0}$} -- (3.75,2);
+            \draw[refline] (3.75,0) node[below, pointlabel, text=HECnavy] {$L_{2}$} -- (3.75,2);
+            \draw[original, HECnavy!45] (0,0.125) -- (5.7,4.4) node[right, curvelabel] {$L^{O}_{0}$};
+            \draw[original, HECcoral!45] (0,3.875) -- (4.75,0.3125) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[supply, HECnavy] (1.083333,0) -- (5.7,3.4625) node[right, curvelabel] {$L^{O}_{1}$};
+            \draw[demand, HECcoral] (0,4.8125) -- (6,0.3125) node[right, curvelabel] {$L^{D}_{1}$};
+            % Shift arrows span 73% of the gap; endpoints clear the curves.
+            \draw[shiftarrow, HECnavy] (3.733333,2.8) -- (4.65,2.8);
+            \draw[shiftarrow, HECcoral] (1.066667,3.2) -- (1.983333,3.2);
+            \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
+            \filldraw[eqfaded] (3.125,1.53125) circle (2.5pt);
+            \filldraw[eqpoint=HECgreen] (3.75,2) circle (3pt);
+            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
+            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 26
+\begin{frame}[t]{Polarisation, automatisation et IA}
+   \framesubtitle{Une même logique économique : confier des tâches humaines aux machines.}
+   {\centering
+   \includegraphics[width=0.95\textwidth, height=0.715\textheight, keepaspectratio]{job_polarization.pdf}\par}
+\end{frame}
+
+% ============================================================================
+
+% 27
+\begin{frame}{L'IA peut remplacer ou compléter le travail}
+   \centering
+   \begin{tikzpicture}[x=0.73cm, y=0.75cm]
+      \begin{scope}
+         \path[fill=HECcoral!6, rounded corners=6pt] (-0.9,-0.82) rectangle (8.12,6.8);
+         \node[font=\small\bfseries, text=HECnavy, text height=1.65ex, text depth=0.4ex]
+            at (3.61,6.28) {Travail substituable};
+         \node[font=\footnotesize] at (3.86,5.68) {Salaire fixe à l'impact, puis en baisse};
+         \draw[refline] (2.5,0) -- (2.5,2);
+         \node[pointlabel, below] at (2.5,0) {$L_{0}$};
+         \draw[refline] (0.625,0) -- (0.625,2);
+         \node[pointlabel, below] at (0.625,0) {$L_{\text{imp.}}$};
+         \draw[refline] (0,2) -- (2.5,2);
+         \node[pointlabel, left] at (0,2) {$s_{0}$};
+         \draw[refline] (1.5625,0) -- (1.5625,1.296875);
+         \node[pointlabel, below] at (1.5625,0) {$L_{1}$};
+         \draw[refline] (0,1.296875) -- (1.5625,1.296875);
+         \node[pointlabel, left] at (0,1.296875) {$s_{1}$};
+         % At s0, employment falls to 0.625 while labor supplied remains 2.5.
+         \draw[very thick, HECcoral] (0.625,2) -- (2.5,2);
+         \node[anchor=west, inner sep=0pt, font=\footnotesize\bfseries, text=HECcoral!75!black]
+            at (2.9,2) {Chômage};
+         \draw[supply, HECnavy] (0,0.125) -- (6.4,4.925) node[right, curvelabel] {$L^{O}$};
+         \draw[original] (0,3.875) -- (5.166667,0) node[above right, curvelabel] {$L^{D}_{0}$};
+         \draw[curveshift, HECcoral] (0,2.46875) -- (3.291667,0) node[above right, curvelabel] {$L^{D}_{1}$};
+         \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
+         \filldraw[eqpoint=HECcoral] (0.625,2) circle (3pt);
+         \draw[thick, HECnavy, fill=HECcoral!6] (1.5625,1.296875) circle (2.5pt);
+         \draw[shiftarrow, HECcoral] (1.875,2.25) -- (0.583333,2.25);
+         \draw[econaxis] (0,0) -- (7.4,0) node[right] {$L$};
+         \draw[econaxis] (0,0) -- (0,5.6) node[above] {$s$};
+      \end{scope}
+      \begin{scope}[shift={(9.35,0)}]
+         \path[fill=HECgreen!7, rounded corners=6pt] (-0.9,-0.82) rectangle (8.12,6.8);
+         \node[font=\small\bfseries, text=HECnavy, text height=1.65ex, text depth=0.4ex]
+            at (3.61,6.28) {Travail complémentaire};
+         \draw[refline] (2.5,0) -- (2.5,2);
+         \node[pointlabel, below] at (2.5,0) {$L_{0}$};
+         \draw[refline] (0,2) -- (2.5,2);
+         \node[pointlabel, left] at (0,2) {$s_{0}$};
+         \draw[refline] (3.4375,0) -- (3.4375,2.703125);
+         \node[pointlabel, below] at (3.4375,0) {$L_{1}$};
+         \draw[refline] (0,2.703125) -- (3.4375,2.703125);
+         \node[pointlabel, left] at (0,2.703125) {$s_{1}$};
+         \draw[supply, HECnavy] (0,0.125) -- (6.4,4.925) node[right, curvelabel] {$L^{O}$};
+         \draw[original] (0,3.875) -- (5.166667,0) node[above right, curvelabel] {$L^{D}_{0}$};
+         \draw[curveshift, HECgreen] (0,5.28125) -- (7.041667,0) node[above right, yshift=3pt, curvelabel, text=HECgreen!65!black] {$L^{D}_{1}$};
+         \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
+         \filldraw[eqpoint=HECgreen] (3.4375,2.703125) circle (3pt);
+         \draw[shiftarrow, HECgreen] (1.525,2.95) -- (2.816667,2.95);
+         \draw[econaxis] (0,0) -- (7.4,0) node[right] {$L$};
+         \draw[econaxis] (0,0) -- (0,5.6) node[above] {$s$};
+      \end{scope}
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 28
+\begin{frame}[t]{Les salaires réels selon le type de travail}
+   \framesubtitle{Salaire horaire médian aux États-Unis}
+   {\centering
+   \includegraphics[width=0.95\textwidth, height=0.715\textheight, keepaspectratio]{s3_real_wages_by_occupation.pdf}\par}
+\end{frame}
+
+% ============================================================================
+
+% 29
+\begin{frame}{L'entrée sur le marché du travail se complique}
+   \begin{columns}[c]
+      \begin{column}{0.28\textwidth}
+         \centering
+         {\Huge\bfseries\color{HECcoral}$-19\,\%$}
+         \par\smallskip
+         \textbf{Écart relatif d'emploi}
+         \par\smallskip
+         {\small 22--25 ans}
+         \par\smallskip
+         {\scriptsize Novembre 2022 -- juin 2026}
+      \end{column}
+      \begin{column}{0.66\textwidth}
+         \small\RaggedRight
+         Dans les métiers les plus exposés à l'IA, l'emploi des \mbox{22--25 ans} est inférieur à ce qu'il aurait été s'il avait suivi celui des métiers moins exposés.
+         \par\vspace{0.15cm}
+         \begin{itemize}
+            \setlength\itemsep{0.15cm}
+            \item Le décalage passe surtout par \textbf{moins d'embauches}.
+            \item Pas d'écart comparable chez les travailleurs seniors.
+         \end{itemize}
+      \end{column}
+   \end{columns}
+   \vspace{0.5cm}
+   {\scriptsize\color{HECgray}\RaggedRight Données de paie ADP aux États-Unis. Écart descriptif : l'étude n'isole pas un effet causal de l'IA.\par}
+   \par\smallskip
+   {\scriptsize\color{HECgray}\href{https://digitaleconomy.stanford.edu/app/uploads/2026/08/Canaries_August2026.pdf}{Brynjolfsson, Chandar et Chen (août 2026), \textit{Canaries in the Coal Mine?}}}
+\end{frame}
+
+% ============================================================================
+
+% 30
+\begin{frame}[t]{Que prévoient les entreprises pour l'emploi\,?}
+   \framesubtitle{Baslandze et al. (2026) : 734 dirigeants financiers américains interrogés fin 2025.}
+   {\centering
+   \includegraphics[width=0.95\textwidth, height=0.73\textheight, keepaspectratio]{s3_ai_cfo_employment.pdf}\par}
+\end{frame}
+
+% ============================================================================
+
+% 31
+\begin{frame}[t,label=s3-main-progres-technique]{Progrès technique : qui fait mieux, qui fait quoi\,?}
+   \small
+   Quand les tâches humaines--machines sont \textbf{complémentaires}, deux forces s'opposent :
+   \par\vspace{0.25cm}
+   \begin{columns}[T]
+      \begin{column}{0.47\textwidth}
+         \RaggedRight
+         \textbf{\textcolor{HECgreen}{Des machines plus efficaces}}
+         \begin{itemize}
+            \setlength\itemsep{0.2cm}
+            \item La production des machines devient abondante.
+            \item Le travail humain devient le goulot d'étranglement.
+            \item Le facteur rare capture la valeur\,!
+         \end{itemize}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+         \RaggedRight
+         \textbf{\textcolor{HECcoral}{Davantage de tâches automatisées}}
+         \begin{itemize}
+            \setlength\itemsep{0.2cm}
+            \item Les machines reprennent des tâches auparavant humaines.
+            \item À efficacité donnée, la part du revenu total capturée par le travailleur diminue...
+         \end{itemize}
+      \end{column}
+   \end{columns}
+   \vspace{0.15cm}
+   \begin{keyinsight}[Quelle force l'emportera\,?]
+      \RaggedRight
+      La part du travail augmente si la rareté du travail humain domine ; elle diminue si le transfert de tâches aux machines l'emporte.
+      \par{\scriptsize\hyperlink{s3-backup-ordinateurs}{%
+         \textcolor{HECgray!75!HECnavy}{\textit{Exemple des ordinateurs}}}}\hfill
+      {\scriptsize\textcolor{HECgray}{\href{https://doi.org/10.1257/aer.20221180}{B. Jones et Liu (2024, AER)}}}
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+
+% 32
+\begin{frame}[t]{Comment le capital s'ajuste-t-il\,?}
+\vspace{0.3cm}
+   Quand la main-d'œuvre disponible change, les entreprises finissent par ajuster leur stock de capital.
+   \vspace{0.4cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.3cm}
+      \item Qu'est-ce qui incite une entreprise à \textbf{investir}\,?
+      \item Qu'est-ce qui détermine le \textbf{coût du financement}\,?
+      \item D'où viennent les ressources pour réaliser ces projets\,?
+   \end{enumerate}
+   \vspace{0.35cm}
+   \begin{keyinsight}
+      \RaggedRight
+      Il nous faut maintenant un modèle de l'\textbf{épargne et de l'investissement}.
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+
+% 33
+\sectionframe{L'épargne et l'investissement}
+
+% ============================================================================
+
+% 34
+\begin{frame}[t]{Capital, investissement et financement}\examtag
+   \begin{defbox}[Stock vs.\ flux]
+      \RaggedRight\leavevmode\vadjust pre{\vskip 4pt}%
+      \textbf{Capital ($K$)} : machines, bâtiments, logiciels déjà en place\\[5pt]
+      \textbf{Investissement ($I$)} : production de nouveaux actifs
+   \end{defbox}
+   \vspace{0.3cm}
+   \textbf{Exemple :} une entreprise construit une usine et émet des obligations.
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item La construction de l'usine est un \textbf{investissement}.
+      \item L'émission d'obligations est son \textbf{financement}.
+   \end{itemize}
+   \vspace{0.2cm}
+   Acheter une action existante ne crée pas directement du nouveau capital.
+\end{frame}
+
+% ============================================================================
+
+% 35
+\begin{frame}{La courbe d'investissement}\examtag
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.39\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{\textcolor{HECcoral}{Qui investit\,?}}\par\vspace{4pt}
+            Les entreprises et les administrations publiques investissent pour créer du capital.
+            \par\vspace{9pt}
+            \textbf{\textcolor{HECcoral}{Pente négative}}\par\vspace{4pt}
+            Un taux réel plus élevé renchérit le financement. Moins de projets sont rentables.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.58\textwidth}
+         \centering
+         \begin{tikzpicture}[x=0.88cm, y=0.78cm]
+            \path[use as bounding box] (-0.55,-0.55) rectangle (8.15,7);
+            \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {\(I\)};
+            \draw[econaxis] (0,0) -- (7.2,0)
+               node[midway, below=3pt, font=\footnotesize] {Investissement \(I\)};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[above right, inner sep=2pt, font=\footnotesize] {Taux d'intérêt réel \(r\)};
+         \end{tikzpicture}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 36
+\begin{frame}{Qu'est-ce qui déplace la courbe d'investissement\,?}\examtag
+   \framesubtitle{À taux d'intérêt réel donné, le montant des investissements prévus change.}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.47\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=7pt, bottom=7pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\footnotesize\hyphenpenalty=10000
+            \textbf{\textcolor{HECcoral}{Productivité et technologie}}\par
+            De meilleurs équipements peuvent accroître la rentabilité des projets.\par\smallskip
+            \textbf{\textcolor{HECcoral}{Ventes attendues et confiance}}\par
+            De meilleures perspectives de vente incitent à investir.\par\smallskip
+            \textbf{\textcolor{HECcoral}{Fiscalité et réglementation}}\par
+            Crédits d'impôt, coûts de conformité.\par\smallskip
+            \textbf{\textcolor{HECcoral}{Incertitude}}\par
+            Les entreprises peuvent reporter leurs projets en cas d'incertitude.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.50\textwidth}
+         \centering
+         {\small\bfseries\textcolor{HECnavy}{Un crédit d'impôt à l'investissement}}\par\smallskip
+         \begin{tikzpicture}[x=0.76cm, y=0.60cm]
+            \path[use as bounding box] (-0.45,-0.25) rectangle (8.20,7.05);
+            % A horizontal shift of 3.2 changes the intercept from 5.4 to 7.8.
+            \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {\(I_{0}\)};
+            \draw[curveshift, HECgreen] (2,6.3) -- (6.8,2.7) node[right, curvelabel] {\(I_{1}\)};
+            \draw[shiftarrow, HECgreen] (2.6,3.7) -- (5.13,3.7);
+            \draw[econaxis] (0,0) -- (7.2,0) node[right] {\(I\)};
+            \draw[econaxis] (0,0) -- (0,6.6) node[above] {\(r\)};
+         \end{tikzpicture}
+         \par\smallskip
+         {\footnotesize Davantage de projets deviennent rentables.\par}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 37
+\begin{frame}{Qui épargne\,?}\examtag
+   \centering
+   {\LARGE $S = \textcolor{HECnavy}{S_{P}} + \textcolor{HECgreen!55!black}{S_{G}}$\par}
+   \vspace{0.15cm}
+   {\small L'épargne nationale : le revenu qui n'est pas consommé.\par}
+   \vspace{0.38cm}
+   \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=12pt, right=12pt, top=12pt, bottom=12pt, before skip=0pt, after skip=0pt]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.35\textwidth}
+            \RaggedRight\small
+            \textbf{Épargne privée ($S_{P}$)}
+         \end{column}
+         \begin{column}{0.62\textwidth}
+            \RaggedRight\small
+            Ménages et entreprises.
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.18cm}
+   \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=12pt, right=12pt, top=12pt, bottom=12pt, before skip=0pt, after skip=0pt]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.35\textwidth}
+            \RaggedRight\small
+            \textbf{Épargne publique ($S_{G}$)}
+         \end{column}
+         \begin{column}{0.62\textwidth}
+            \RaggedRight\small\hyphenpenalty=10000
+            $S_{G} = T - G$ \quad {\footnotesize dans le modèle}\par
+            \vspace{0.18cm}
+            {\footnotesize $T$ : impôts nets des transferts\par}
+            \vspace{3pt}
+            {\footnotesize $G$ : consommation publique\par}
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.25cm}
+   {\footnotesize\color{HECnavy!70}L'investissement public fait partie de $I$, pas de $G$.\par}
+\end{frame}
+
+% ============================================================================
+
+% 38
+\begin{frame}{La courbe d'épargne}\examtag
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.39\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{\textcolor{HECnavy}{Qui fournit le financement\,?}}\par\vspace{4pt}
+            L'épargne des ménages, des entreprises et de l'État fournit les fonds.
+            \par\vspace{9pt}
+            \textbf{\textcolor{HECnavy}{Pente positive}}\par\vspace{4pt}
+            Avec un taux réel plus élevé, épargner rapporte davantage. Cela incite à reporter la consommation.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.58\textwidth}
+         \centering
+         \begin{tikzpicture}[x=0.88cm, y=0.78cm]
+            \path[use as bounding box] (-0.55,-0.55) rectangle (8.15,7);
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {\(S\)};
+            \draw[econaxis] (0,0) -- (7.2,0)
+               node[midway, below=3pt, font=\footnotesize] {Épargne \(S\)};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[above right, inner sep=2pt, font=\footnotesize] {Taux d'intérêt réel \(r\)};
+         \end{tikzpicture}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 39
+\begin{frame}{Qu'est-ce qui déplace la courbe d'épargne\,?}\examtag
+   \framesubtitle{À taux d'intérêt réel donné, le montant de l'épargne change.}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.47\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, left=9pt, right=9pt, top=5pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\footnotesize\hyphenpenalty=10000
+            \textbf{\textcolor{HECnavy}{Revenu}}\par
+            Plus de revenu permet d'épargner plus.\par\vspace{2pt}
+            \textbf{\textcolor{HECnavy}{Richesse}}\par
+            S'enrichir peut faire consommer plus.\par\vspace{2pt}
+            \textbf{\textcolor{HECnavy}{Incertitude et revenu futur}}\par
+            La crainte d'une baisse de revenu peut stimuler l'épargne de précaution.\par\vspace{2pt}
+            \textbf{\textcolor{HECnavy}{Démographie}}\par
+            Le taux d'épargne varie avec l'âge.\par\vspace{2pt}
+            \textbf{\textcolor{HECnavy}{Politique budgétaire}}\par
+            \(T - G\)
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.50\textwidth}
+         \centering
+         {\small\bfseries\textcolor{HECnavy}{Un risque accru de perte d'emploi}}\par\smallskip
+         \begin{tikzpicture}[x=0.76cm, y=0.60cm]
+            \path[use as bounding box] (-0.45,-0.25) rectangle (8.20,7.05);
+            % A horizontal shift of 3.2 changes the intercept from 0.6 to -1.8.
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {\(S_{0}\)};
+            \draw[curveshift, HECgreen] (2.4,0) -- (6.85,3.3375) node[right, curvelabel] {\(S_{1}\)};
+            \draw[shiftarrow, HECgreen] (2.6,2.3) -- (5.13,2.3);
+            \draw[econaxis] (0,0) -- (7.2,0) node[right] {\(S\)};
+            \draw[econaxis] (0,0) -- (0,6.6) node[above] {\(r\)};
+         \end{tikzpicture}
+         \par\smallskip
+         {\footnotesize\makebox[\linewidth][c]{Les ménages épargnent davantage par précaution.}\par}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% Session 6 saving-rate histories, with Canada; retain each series' actual endpoint.
+% 40
+\begin{frame}{La divergence des taux d'épargne}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{s3_saving_rates_divergence.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+
+% 41
+\begin{frame}{Équilibre en économie fermée}\examtag
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.56\textwidth}
+         \begin{tcolorbox}[colback=white, colframe=white, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=7pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{À l'équilibre : $S = I$}\par}
+            \vspace{0.1cm}
+            \begin{tikzpicture}[x=0.8cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
+            % Shared axes for the closed-economy diagrams; quantities are schematic.
+            \path[use as bounding box] (-0.65,-0.55) rectangle (8.25,7.1);
+            % E0 = 0.6 + 0.75 q; I0 = 5.4 - 0.75 q; initial equilibrium (3.2,3).
+            % Horizontal shift 3.2: I1 = 7.8 - 0.75 q or E1 = 3 + 0.75 q.
+            \draw[refline] (3.2,0) node[below, pointlabel, text=HECnavy] {$I_{0}$} -- (3.2,3);
+            \draw[refline] (0,3) node[left, pointlabel, text=HECnavy] {$r_{0}$} -- (3.2,3);
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$S$};
+            \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {$I$};
+            \filldraw[eqpoint=HECnavy] (3.2,3) circle (3pt);
+            \draw[econaxis] (0,0) -- (7.2,0) node[right] {$S, I$};
+            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.41\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Sans financement extérieur}\par\vspace{5pt}
+            Les projets utilisent l'épargne nationale. Le taux d'intérêt \textbf{réel} $r$ s'ajuste.
+         \end{tcolorbox}
+         \vspace{0.18cm}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Comment s'ajuste le taux\,?}\par\vspace{5pt}
+            Si les projets désirés dépassent l'épargne offerte, $r$ augmente.
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 42
+\begin{frame}{Le boom pétrolier stimule l’investissement}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.56\textwidth}
+         \begin{tcolorbox}[colback=white, colframe=white, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=7pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Demande d'investissement $\uparrow$}\par}
+            \vspace{0.1cm}
+            \begin{tikzpicture}[x=0.8cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
+            % Shared axes for the closed-economy diagrams; quantities are schematic.
+            \path[use as bounding box] (-0.65,-0.55) rectangle (8.25,7.1);
+            % E0 = 0.6 + 0.75 q; I0 = 5.4 - 0.75 q; initial equilibrium (3.2,3).
+            % Horizontal shift 3.2: I1 = 7.8 - 0.75 q or E1 = 3 + 0.75 q.
+            \draw[refline] (3.2,0) node[below, pointlabel, text=HECgray] {$I_{0}$} -- (3.2,3);
+            \draw[refline] (0,3) node[left, pointlabel, text=HECgray] {$r_{0}$} -- (3.2,3);
+            \draw[refline] (4.8,0) node[below, pointlabel, text=HECnavy] {$I_{1}$} -- (4.8,4.2);
+            \draw[refline] (0,4.2) node[left, pointlabel, text=HECnavy] {$r_{1}$} -- (4.8,4.2);
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$S$};
+            \draw[original, HECcoral!45] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {$I_{0}$};
+            \draw[demand, HECcoral] (2,6.3) -- (6.8,2.7) node[right, curvelabel] {$I_{1}$};
+            % Arrow spans 79% of the curve gap, above all equilibrium guides.
+            \draw[shiftarrow, HECcoral] (1,4.9) -- (3.533333,4.9);
+            \filldraw[eqpoint=HECgray] (3.2,3) circle (3pt);
+            \filldraw[eqpoint=HECgreen] (4.8,4.2) circle (3pt);
+            \draw[econaxis] (0,0) -- (7.2,0) node[right] {$S, I$};
+            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.41\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Choc de demande}\par\vspace{5pt}
+            Entre 2010 et 2014, le pétrole cher améliore les revenus attendus des projets d'extraction. À taux réel donné, davantage de projets deviennent rentables.
+         \end{tcolorbox}
+         \vspace{0.18cm}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Dans le modèle fermé}\par\vspace{5pt}
+            Taux réel $\uparrow$\par\vspace{5pt}
+            Investissement réalisé $\uparrow$
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 43
+\begin{frame}{Le prix du pétrole et l'investissement}
+   \centering
+   \includegraphics[width=0.99\textwidth, height=0.78\textheight, keepaspectratio]{s3_canada_oil_investment_boom.pdf}
+\end{frame}
+
+% ============================================================================
+
+% 44
+\begin{frame}{Le Canada redresse ses finances publiques}\examtag
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.56\textwidth}
+         \begin{tcolorbox}[colback=white, colframe=white, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=7pt, bottom=5pt, before skip=0pt, after skip=0pt]
+            \centering
+            {\small\textbf{Offre d'épargne $\uparrow$}\par}
+            \vspace{0.1cm}
+            \begin{tikzpicture}[x=0.8cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
+            % Shared axes for the closed-economy diagrams; quantities are schematic.
+            \path[use as bounding box] (-0.65,-0.55) rectangle (8.25,7.1);
+            % E0 = 0.6 + 0.75 q; I0 = 5.4 - 0.75 q; initial equilibrium (3.2,3).
+            % Horizontal shift 3.2: E1 = -1.8 + 0.75 q.
+            \draw[refline] (3.2,0) node[below, pointlabel, text=HECgray] {$I_{0}$} -- (3.2,3);
+            \draw[refline] (0,3) node[left, pointlabel, text=HECgray] {$r_{0}$} -- (3.2,3);
+            \draw[refline] (4.8,0) node[below, pointlabel, text=HECnavy] {$I_{1}$} -- (4.8,1.8);
+            \draw[refline] (0,1.8) node[left, pointlabel, text=HECnavy] {$r_{1}$} -- (4.8,1.8);
+            \draw[original, HECnavy!45] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$S_{0}$};
+            \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {$I$};
+            \draw[supply, HECnavy] (2.4,0) -- (6.85,3.3375) node[right, curvelabel] {$S_{1}$};
+            % Arrow spans 79% of the curve gap, above all equilibrium guides.
+            \draw[shiftarrow, HECnavy] (3.866667,3.25) -- (6.4,3.25);
+            \filldraw[eqpoint=HECgray] (3.2,3) circle (3pt);
+            \filldraw[eqpoint=HECgreen] (4.8,1.8) circle (3pt);
+            \draw[econaxis] (0,0) -- (7.2,0) node[right] {$S, I$};
+            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+         \end{tikzpicture}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.41\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{L'État épargne davantage}\par\vspace{5pt}
+            Le redressement budgétaire des années 1990 relève $S_{G}$. L'offre d'épargne augmente.
+         \end{tcolorbox}
+         \vspace{0.18cm}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Dans le modèle fermé}\par\vspace{5pt}
+            Taux réel $\downarrow$\par\vspace{5pt}
+            Investissement réalisé $\uparrow$
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 45
+\begin{frame}{L'épargne remonte et les taux réels reculent}
+   \centering
+   \includegraphics[width=\textwidth, height=0.84\textheight, keepaspectratio]{s3_canada_fiscal_consolidation.pdf}
+\end{frame}
+
+% ============================================================================
+
+% 46
+\begin{frame}[t]{Le boom de l'investissement informatique aux États-Unis}
+   \centering
+   \includegraphics[width=0.96\textwidth, height=0.76\textheight, keepaspectratio]{s3_ai_investment_components.pdf}
+   \par\smallskip
+   {\footnotesize Ces investissements couvrent aussi des usages autres que l'IA.}
+\end{frame}
+
+% ============================================================================
+
+% 47
+\begin{frame}[t]{Un investissement d'une ampleur historique\,?}
+   \centering
+   \includegraphics[width=0.96\textwidth, height=0.66\textheight, keepaspectratio]{s3_ai_investment_booms.pdf}
+   \par\smallskip
+   {\footnotesize IA : bâtiments, équipements informatiques et infrastructure électrique.}
+   \par\smallskip
+   {\scriptsize\color{HECgray}IA : scénario conditionnel, pas une dépense réalisée ; comparaisons historiques approximatives.}
+\end{frame}
+
+% ============================================================================
+
+% 48
+\begin{frame}[t]{Sept entreprises liées à l'IA se démarquent en Bourse}
+   \centering
+   \includegraphics[width=0.96\textwidth, height=0.76\textheight, keepaspectratio]{s3_ai_stock_market.pdf}
+   \par\smallskip
+   {\footnotesize Nvidia, Microsoft, Alphabet, Amazon, Meta, Broadcom et Oracle.}
+\end{frame}
+
+% ============================================================================
+
+% 49
+\begin{frame}{Pourquoi l'IA peut-elle relever le taux réel\,?}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[scale=.78]
+            \path (0,-0.8);
+            \only<1>{
+               \draw[refline] (3,0) node[below, pointlabel, text=HECgray] {$I_{0}$} -- (3,2.25);
+               \draw[refline] (4.2,0) node[below, pointlabel, text=HECnavy] {$I_{1}$} -- (4.2,3.15);
+               \draw[supply, HECnavy] (0,0) -- (6.4,4.8) node[right, curvelabel] {$S_{0}$};
+            }
+            \only<2->{
+               \draw[original, HECnavy!60] (0,0) -- (6.4,4.8) node[right, curvelabel] {$S_{0}$};
+               \draw[supply, HECnavy] (0,1.2) -- (5.35,5.2125) node[right, curvelabel] {$S_{1}$};
+               % At r = 4.5, S_1 and S_0 cross at 4.4 and 6.
+               \draw[shiftarrow, HECnavy] (5.7,4.5) -- (4.7,4.5);
+               \draw[refline] (0,3.75) node[left, pointlabel, text=HECnavy] {$r_{2}$} -- (3.4,3.75);
+            }
+            \draw[refline] (0,2.25) node[left, pointlabel, text=HECgray] {$r_{0}$} -- (3,2.25);
+            \draw[refline] (0,3.15) node[left, pointlabel, text=HECnavy] {$r_{1}$} -- (4.2,3.15);
+            \draw[original, HECcoral!45] (0,4.5) -- (6,0) node[above right, curvelabel] {$I_{0}$};
+            \draw[demand, HECcoral] (0,6.3) -- (7.2,0.9) node[above right, curvelabel] {$I_{1}$};
+            % At r = 4.35, I_0 and I_1 cross at 0.2 and 2.6.
+            \draw[shiftarrow, HECcoral] (0.55,4.35) -- (2.25,4.35);
+            \filldraw[eqpoint=HECgray] (3,2.25) circle (3pt);
+            \only<1>{\filldraw[eqpoint=HECgreen] (4.2,3.15) circle (3pt);}
+            \only<2->{
+               \filldraw[eqpoint=HECgray] (4.2,3.15) circle (3pt);
+               \filldraw[eqpoint=HECgreen] (3.4,3.75) circle (3pt);
+            }
+            \draw[econaxis] (0,0) -- (7.4,0) node[right] {$S, I$};
+            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small
+            \textbf{1. Plus de projets à financer}\par\vspace{4pt}
+            L'essor des centres de données stimule l'investissement.
+         \end{tcolorbox}
+         \vspace{0.15cm}
+         \begin{overprint}
+            \onslide<1>
+            \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+               \RaggedRight\small
+               \textbf{Le taux réel augmente}\par\vspace{4pt}
+               En économie fermée, le taux équilibre l'épargne et l'investissement.
+            \end{tcolorbox}
+            \vspace{0.15cm}
+            \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+               \RaggedRight\small
+               \textbf{Certains projets sont évincés}\par\vspace{4pt}
+               Leur rendement ne couvre plus le coût du financement.
+            \end{tcolorbox}
+            \onslide<2>
+            \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+               \RaggedRight\small
+               \textbf{2. L'effet de richesse}\par\vspace{4pt}
+               À revenu et taux réel donnés, les ménages enrichis consomment plus et épargnent moins.
+            \end{tcolorbox}
+            \vspace{0.15cm}
+            \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=6pt, bottom=6pt, before skip=0pt, after skip=0pt]
+               \RaggedRight\small
+               \textbf{Le taux réel monte davantage}\par\vspace{4pt}
+               L'effet sur l'investissement total dépend de l'ampleur des deux chocs.
+            \end{tcolorbox}
+         \end{overprint}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 50
+\begin{frame}{Les centres de données créent-ils un effet d'éviction\,?}
+   \centering
+   \includegraphics[width=0.96\textwidth, height=0.82\textheight, keepaspectratio]{s3_ai_construction_growth.pdf}
+\end{frame}
+
+% ============================================================================
+
+% 51
+\begin{frame}[t]{Le taux réel à terme a augmenté}
+   \framesubtitle{La hausse peut refléter plusieurs facteurs, dont les perspectives de croissance.}
+   \centering
+   \includegraphics[width=0.95\textwidth, height=0.72\textheight, keepaspectratio]{s3_ai_real_forward_5y5y.pdf}
+\end{frame}
+
+% ============================================================================
+
+% 52
+\sectionframe{Le compte courant et \\ le financement international}
+
+% ============================================================================
+
+% 53
+\begin{frame}[t]{Faut-il se limiter à l'épargne canadienne\,?}
+\vspace{0.2cm}
+   Une entreprise canadienne peut financer son usine auprès d'un \textbf{fonds de pension allemand} ou d'un \textbf{investisseur japonais}.
+   \vspace{0.4cm}
+   \begin{itemize}
+      \setlength\itemsep{0.25cm}
+      \item Le Canada peut investir \textbf{plus} que son épargne nationale.
+      \item Les Canadiens peuvent aussi financer des projets à l'étranger.
+      \item Le coût du financement dépend des conditions \textbf{mondiales}.
+   \end{itemize}
+   \vspace{0.3cm}
+   \begin{keyinsight}
+      \RaggedRight
+      Ouvrir l'économie permet de dissocier l'épargne nationale et l'investissement domestique.
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+
+% 54
+\begin{frame}[t]{Qu'est-ce que le compte courant\,?}\examtag
+Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde, moins ce qu'il lui verse, en termes de commerce, de revenus et de transferts.
+   \begin{equation*}
+      CA = \underbrace{NX}_{\text{Export.\ nettes}} + \underbrace{\text{Revenus nets}}_{\text{Intérêts, dividendes, etc.}} + \underbrace{\text{Transferts nets}}_{\text{Aide, envois de fonds}}
+   \end{equation*}
+   \vspace{0.2cm}
+   \begin{keyinsight}[$CA \approx NX$ : une approximation raisonnable]
+      \RaggedRight
+      La balance commerciale explique souvent l'essentiel du compte courant.
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+
+% 55
+\begin{frame}{Compte courant et solde commercial}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{s3_current_account_and_trade.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+
+% 56
+\begin{frame}{Du PIB au compte courant}\examtag
+   \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=12pt, right=12pt, top=12pt, bottom=12pt, before skip=0pt, after skip=0pt]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.32\textwidth}
+            \RaggedRight\small\textbf{Partir du PIB}
+         \end{column}
+         \begin{column}{0.65\textwidth}
+            \RaggedRight\Large $Y = C + I + G + NX$
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.18cm}
+   \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, boxsep=0pt, left=12pt, right=12pt, top=12pt, bottom=12pt, before skip=0pt, after skip=0pt]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.32\textwidth}
+            \RaggedRight\small\textbf{Après consommation}\par\vspace{3pt}
+            {\footnotesize Il reste l'épargne.}
+         \end{column}
+         \begin{column}{0.65\textwidth}
+            \RaggedRight\Large $\underbrace{Y - C - G}_{S} = I + NX$
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.18cm}
+   \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=12pt, right=12pt, top=12pt, bottom=12pt, before skip=0pt, after skip=0pt]
+      \begin{columns}[c,onlytextwidth]
+         \begin{column}{0.32\textwidth}
+            \RaggedRight\small\textbf{Après investissement}
+         \end{column}
+         \begin{column}{0.65\textwidth}
+            \RaggedRight\Large $\boldsymbol{S - I} = NX \approx CA$
+         \end{column}
+      \end{columns}
+   \end{tcolorbox}
+   \vspace{0.25cm}
+   \centering
+   {\footnotesize\color{HECnavy!70}Le PIB sert ici d'approximation du revenu national disponible.\par}
+\end{frame}
+
+% ============================================================================
+
+% 57
+\begin{frame}{L'identité fondamentale}\examtag
+   \centering
+   {\LARGE $\boldsymbol{CA = S - I}$\par}
+   \vspace{0.36cm}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, before skip=0pt, after skip=0pt, top=9pt, bottom=9pt, height=3.85cm, valign=top]
+            \RaggedRight\small
+            \textbf{Excédent courant}\par\vspace{5pt}
+            {\large $S > I \quad \Longrightarrow \quad CA > 0$\par}
+            \vspace{6pt}
+            Le pays épargne plus qu'il n'investit. Il fournit un financement net au reste du monde.\par\vspace{6pt}
+            {\footnotesize\color{HECnavy!70}\href{https://www.bundesbank.de/en/press/press-releases/german-balance-of-payments-in-december-2025-945046}{Allemagne}, \href{https://www.safe.gov.cn/en/2026/0327/2406.html}{Chine} (2025)\par}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, before skip=0pt, after skip=0pt, top=9pt, bottom=9pt, height=3.85cm, valign=top]
+            \RaggedRight\small
+            \textbf{Déficit courant}\par\vspace{5pt}
+            {\large $S < I \quad \Longrightarrow \quad CA < 0$\par}
+            \vspace{6pt}
+            Le pays investit plus qu'il n'épargne. Il reçoit un financement net du reste du monde.\par\vspace{6pt}
+            {\footnotesize\color{HECnavy!70}\href{https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-4th-quarter-and-year-2025}{É.-U.}, \href{https://www150.statcan.gc.ca/n1/daily-quotidien/260226/dq260226a-eng.htm}{Canada} (2025)\par}
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+   \vspace{0.3cm}
+   {\small Un déficit courant ne prouve pas, à lui seul, un manque de compétitivité.\par}
+\end{frame}
+
+% ============================================================================
+
+% 58
+\begin{frame}[t]{De l'économie fermée à l'économie ouverte}
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, before skip=0pt, after skip=0pt, top=6pt, bottom=6pt]
+            \textbf{\textcolor{HECnavy}{Économie fermée}}
+            \vspace{0.08cm}
+            \begin{itemize}
+               \setlength\itemsep{0.12cm}
+               \item $S = I$ toujours
+               \item Aucun emprunt à l'étranger
+               \item $r$ s'ajuste pour égaliser $S$ et $I$
+            \end{itemize}
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.485\textwidth}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, before skip=0pt, after skip=0pt, top=6pt, bottom=6pt]
+            \textbf{\textcolor{HECnavy}{Économie ouverte}}
+            \vspace{0.08cm}
+            \begin{itemize}
+               \setlength\itemsep{0.12cm}
+               \item $S \neq I$ est possible
+               \item Cet écart est le compte courant
+               \item $CA = S - I$
+            \end{itemize}
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+   \vspace{0.22cm}
+   \begin{tcolorbox}[
+      colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, leftrule=3pt, arc=8pt,
+      left=10pt, right=10pt, top=6pt, bottom=6pt,
+      title={Petite vs grande économie ouverte}, coltitle=HECnavy,
+      fonttitle=\bfseries, attach title to upper={\\[4pt]}]
+      \RaggedRight\hyphenpenalty=10000
+      \footnotesize
+      \textbf{Grande économie ouverte} (É.-U., Chine) : ses décisions affectent $r^W$. Un choc domestique modifie partiellement le taux mondial.\\[4pt]
+      \textbf{Petite économie ouverte} (Canada, Suisse) : $r^W$ est \textbf{donné}. À $r^W$ donné, les chocs domestiques modifient surtout le compte courant.
+   \end{tcolorbox}
+\end{frame}
+
+% ============================================================================
+
+% 59
+\begin{frame}[t]{Au Canada, on part du taux mondial}
+   \framesubtitle{Le Canada prend le taux d'intérêt réel mondial \(r^{W}\) comme donné.}
+   \centering
+   \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
+      \sThreeDomesticCapitalMarket{0}
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 60
+\begin{frame}[t]{Quelle épargne au taux mondial\,?}
+   \framesubtitle{On suit \(r^{W}\) jusqu'à la courbe bleue, puis on descend pour lire \(S\).}
+   \centering
+   \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
+      \sThreeDomesticCapitalMarket{1}
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 61
+\begin{frame}[t]{Quel investissement au même taux\,?}
+   \framesubtitle{On suit \(r^{W}\) jusqu'à la courbe rouge, puis on descend pour lire \(I\).}
+   \centering
+   \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
+      \sThreeDomesticCapitalMarket{2}
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 62
+\begin{frame}[t]{Le reste du monde finance l'écart}
+   \framesubtitle{Ici, \(I > S\). Le Canada reçoit un financement net égal à \(I - S\).}
+   \centering
+   \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
+      \sThreeDomesticCapitalMarket{3}
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 63
+\begin{frame}[t]{D'où vient le taux mondial\,?}
+   \framesubtitle{À l'équilibre mondial, le taux égalise l'épargne et l'investissement.}
+   \centering
+   \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
+      \sThreeWorldCapitalMarket
+   \end{tikzpicture}
+\end{frame}
+
+% ============================================================================
+
+% 64
+\begin{frame}[t]{Du marché mondial au marché canadien}
+   \framesubtitle{On reporte à droite le taux \(r^{W}\) déterminé à gauche.}
+   \sThreeCapitalMarketPanels{0}
+\end{frame}
+
+% ============================================================================
+
+% 65
+\begin{frame}[t]{Le diagramme à deux panneaux}
+   \framesubtitle{À ce taux, on lit \(S\) et \(I\) au Canada, puis on calcule \(CA = S - I\).}
+   \sThreeCapitalMarketPanels{3}
+\end{frame}
+
+% ============================================================================
+
+% Session 6 regional time series with Canada included in the Anglosphere.
+% 66
+\begin{frame}{Les déséquilibres mondiaux des comptes courants}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{s3_current_accounts_divergence.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+
+% 67
+\begin{frame}[t]{Les déficits jumeaux}\examtag
+Puisque $S = S_{P} + S_{G}$, on peut écrire :
+   \begin{equation*} CA = S_{P} + S_{G} - I \end{equation*}
+   \vspace{0.15cm}
+   Si $S_{P}$ et $I$ ne changent pas, une baisse de l'épargne publique ($S_{G} \downarrow$) se traduit par une détérioration du compte courant ($CA \downarrow$).
+   \vspace{0.25cm}
+   \begin{warning}[Déficits jumeaux]
+      \RaggedRight
+      Un déficit budgétaire peut creuser le déficit courant.
+   \end{warning}
+\end{frame}
+
+% ============================================================================
+
+% 68
+\begin{frame}{Les déficits jumeaux américains}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.74\textheight, keepaspectratio]{s3_us_twin_deficits.pdf}
+   \end{figure}
+   \centering{\scriptsize\color{HECgray}Compte courant : année civile ; budget fédéral : exercice budgétaire.}
+\end{frame}
+
+% ============================================================================
+
+% 69
+\begin{frame}{Le boom de l'IA en économie ouverte}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.56\textwidth}
+         \centering
+         \begin{tikzpicture}[x=0.78cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
+            \path[use as bounding box] (-0.86,-1.38) rectangle (8.78,6.98);
+            % Mêmes courbes qu'en économie fermée : S_0 : r = 0.75 q ;
+            % S_1 : r = 1.2 + 0.75 q ; I_0 : r = 4.5 - 0.75 q ;
+            % I_1 : r = 6.3 - 0.75 q. À r^{W} = 2.25, S_0 = I_0 = 3,
+            % puis S_1 = 1.4 et I_1 = 5.4.
+            \draw[refline] (1.4,0) node[below, pointlabel, text=HECnavy] {$S_{1}$} -- (1.4,2.25);
+            \draw[refline] (5.4,0) node[below, pointlabel, text=HECcoral] {$I_{1}$} -- (5.4,2.25);
+            \draw[HECgreen!60!black, thick, dashed] (0,2.25) -- (7.7,2.25)
+               node[pos=0, left, pointlabel] {$r^{W}$};
+
+            \draw[original, HECnavy!60] (0,0) -- (6.4,4.8)
+               node[right, curvelabel, text=HECnavy] {$S_{0}$};
+            \draw[supply, HECnavy] (0,1.2) -- (5.35,5.2125)
+               node[right, curvelabel, text=HECnavy] {$S_{1}$};
+            \draw[original, HECcoral!45] (0,4.5) -- (6,0)
+               node[above right, curvelabel, text=HECcoral!75!black] {$I_{0}$};
+            \draw[demand, HECcoral] (0,6.3) -- (7.2,0.9)
+               node[above right, curvelabel, text=HECcoral] {$I_{1}$};
+            \draw[shiftarrow, HECcoral] (0.55,4.35) -- (2.25,4.35);
+            \draw[shiftarrow, HECnavy] (5.7,4.5) -- (4.7,4.5);
+
+            \filldraw[eqpoint=HECnavy] (1.4,2.25) circle (2.8pt);
+            \filldraw[eqfaded] (3,2.25) circle (2.8pt);
+            \filldraw[eqpoint=HECcoral] (5.4,2.25) circle (2.8pt);
+            \draw[econbrace, HECcoral] (1.4,-0.55) -- (5.4,-0.55)
+               node[midway, below=7pt, pointlabel, text=HECnavy] {Financement étranger};
+            \draw[econaxis] (0,0) -- (8,0) node[right] {\footnotesize \(S, I\)};
+            \draw[econaxis] (0,0) -- (0,6.55) node[above] {$r$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.41\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small
+            \textbf{À taux mondial donné}\par\vspace{5pt}
+            Les \mbox{centres de données} stimulent $I$. Les gains boursiers peuvent réduire~$S$.
+         \end{tcolorbox}
+         \vspace{0.18cm}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small
+            \textbf{Plus de capitaux étrangers}\par\vspace{5pt}
+            Le reste du monde finance l'écart. Le solde courant $CA = S - I$ se détériore.
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 70
+\begin{frame}[t,label=s3-main-pib]{Le déficit commercial américain change de composition}
+   \centering
+   \includegraphics[width=0.96\textwidth, height=0.72\textheight, keepaspectratio]{s3_ai_trade_balance.pdf}
+   \par
+   {\scriptsize Ordinateurs, pièces et accessoires, semi-conducteurs et matériel de télécommunication.}
+   \sThreeBackupButton{Contributions à la croissance du PIB}{s3-backup-pib}
+\end{frame}
+
+% ============================================================================
+
+% 71
+\begin{frame}{Et si le taux mondial augmente\,?}
+   \begin{columns}[c,onlytextwidth]
+      \begin{column}{0.56\textwidth}
+         \centering
+         \begin{tikzpicture}[x=0.78cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
+            \path[use as bounding box] (-0.86,-1.38) rectangle (8.78,6.98);
+            % Domestic S: r = 0.6 + 0.75 q. Domestic I: r = 5.4 - 0.75 q.
+            % At r^{W} = 2.4, S = 2.4 and I = 4.
+
+            % At r^{W}_{1} = 4.2, S_{1} = 4.8 and I_{1} = 1.6.
+            \draw[refline] (2.4,0) node[below, pointlabel, text=HECgray] {$S_{0}$} -- (2.4,2.4);
+            \draw[refline] (4,0) node[below, pointlabel, text=HECgray] {$I_{0}$} -- (4,2.4);
+            \draw[refline] (1.6,0) node[below, pointlabel, text=HECcoral] {$I_{1}$} -- (1.6,4.2);
+            \draw[refline] (4.8,0) node[below, pointlabel, text=HECnavy] {$S_{1}$} -- (4.8,4.2);
+            \draw[HECgreen!60!black, thick, dashed, opacity=0.5] (0,2.4) -- (7.7,2.4);
+            \node[left, pointlabel, text=HECgray] at (0,2.4) {$r^{W}_{0}$};
+            \draw[HECgreen!60!black, thick, dashed] (0,4.2) -- (7.7,4.2)
+               node[pos=0, left, pointlabel] {$r^{W}_{1}$};
+
+            \draw[supply, HECnavy] (0,0.6) -- (6.55,5.5125)
+               node[right, curvelabel, text=HECnavy] {$S$};
+            \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6)
+               node[right, curvelabel, text=HECcoral] {$I$};
+
+            \draw[shiftarrow, HECgreen!60!black] (6.85,2.7) -- (6.85,3.9);
+            \filldraw[eqfaded] (2.4,2.4) circle (2.7pt);
+            \filldraw[eqfaded] (4,2.4) circle (2.7pt);
+            \filldraw[eqpoint=HECnavy] (4.8,4.2) circle (2.8pt);
+            \filldraw[eqpoint=HECcoral] (1.6,4.2) circle (2.8pt);
+            \draw[econbrace, HECgreen!60!black] (1.6,-0.55) -- (4.8,-0.55)
+               node[midway, below=7pt, pointlabel, text=HECnavy] {$CA_{1} > 0$};
+            \draw[econaxis] (0,0) -- (8,0) node[right] {\footnotesize \(S, I\)};
+            \draw[econaxis] (0,0) -- (0,6.55) node[above] {$r$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.41\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Le taux mondial monte}\par\vspace{5pt}
+            Un projet peut devenir moins rentable même si les ventes prévues restent les mêmes.
+         \end{tcolorbox}
+         \vspace{0.18cm}
+         \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
+            \RaggedRight\small\hyphenpenalty=10000
+            \textbf{Le compte courant s'améliore}\par\vspace{5pt}
+            Dans le modèle, l'épargne augmente et l'investissement recule. Ici, le déficit devient un excédent.
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+% 72
+\begin{frame}[t]{Emprunter pour investir ou pour consommer\,?}
+\small
+Un \textbf{déficit courant} peut être bénéfique ou préoccupant selon ce que finance l'emprunt.
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.47\textwidth}
+         \textbf{\textcolor{HECgreen}{Investissements productifs}}
+         \RaggedRight
+         \begin{itemize}
+            \setlength\itemsep{0.2cm}
+            \item Usines, logiciels, infrastructures productives
+            \item Les revenus futurs augmentent et peuvent permettre de rembourser.
+         \end{itemize}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+         \textbf{\textcolor{HECcoral}{Consommation et gaspillage}}
+         \RaggedRight
+         \begin{itemize}
+            \setlength\itemsep{0.2cm}
+            \item Consommation excessive, dépenses publiques improductives
+            \item La dette augmente sans les revenus nécessaires pour rembourser.
+         \end{itemize}
+      \end{column}
+   \end{columns}
+   \vspace{0.2cm}
+   \begin{keyinsight}[Emprunter pour produire davantage demain]
+      \RaggedRight
+      Un déficit peut être bénéfique si les investissements financés rapportent davantage que le coût de l'emprunt.
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+
+% 73
+\sectionframe{Et pour la suite\,?}
+
+% ============================================================================
+
+% 74
+\courseroadmap{3}
+
+% ============================================================================
+
+% Compléments accessibles depuis les figures de la séance.
+\backupbegin
+\renewcommand{\appendixname}{Compléments}
+\appendix
+
+\begin{frame}[t,label=s3-backup-ordinateurs]{Ordinateurs : la course entre prix et quantité}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.68\textwidth}
+         \centering
+         \includegraphics[width=\linewidth, height=0.57\textheight, keepaspectratio]{s3_ai_computer_income_share.pdf}
+      \end{column}
+      \begin{column}{0.29\textwidth}
+         \small\RaggedRight
+         % P is the price per unit of computing services, Q their effective volume;
+         % P Q denotes payments to IT capital, not computer manufacturers' sales.
+         \textbf{\textcolor{HECnavy}{Quantité : $Q \uparrow$}}
+         \par\smallskip
+         {\footnotesize Environ \textbf{100 millions} de fois plus de transistors par puce depuis les années 1970.\par}
+         \par\vspace{0.2cm}
+         \textbf{\textcolor{HECcoral}{Prix : $P \downarrow$}}
+         \par\smallskip
+         {\footnotesize Le progrès technique rend le calcul bien moins cher.\par}
+         \par\vspace{0.2cm}
+         {\footnotesize\textbf{Part du revenu}\par}
+         \par\smallskip
+         $\displaystyle\frac{P \times Q}{\text{revenu total}}$
+      \end{column}
+   \end{columns}
+   \par\vspace{-0.1cm}
+   \begin{keyinsight}[Le facteur rare capte la valeur]
+      \RaggedRight\small
+      Si le calcul abonde et complète le travail, l'humain reste le facteur rare.
+   \end{keyinsight}
+   \sThreeBackupButton{Retour}{s3-main-progres-technique}
+\end{frame}
+
+\begin{frame}[t,label=s3-backup-pib]{D'où vient la croissance américaine au T3 2026\,?}
+   \centering
+   \includegraphics[width=0.98\textwidth, height=0.74\textheight, keepaspectratio]{s3_us_gdp_growth_waterfall.pdf}
+   \par\smallskip
+   {\scriptsize L'investissement privé comprend la variation des stocks. Les chiffres sont arrondis.}
+   \sThreeBackupButton{Retour}{s3-main-pib}
+\end{frame}
+
+\backupend
+
+\end{document}

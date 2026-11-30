@@ -1,0 +1,1241 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../preamble.tex}
+
+\title{Langage et concepts macroéconomiques}
+\author{Jean-Félix Brouillette}
+\date{Séance 1}
+
+\begin{document}
+
+% ============================================================================
+\titleframe
+% ============================================================================
+
+\begin{frame}{Présentation}
+   \begin{columns}[c]
+      \begin{column}{0.35\textwidth}
+         \begin{center}
+            \includegraphics[width=1.0\textwidth]{headshot}
+         \end{center}
+      \end{column}
+      \hspace{-1cm}
+      \begin{column}{0.65\textwidth}
+         \textbf{Jean-Félix Brouillette} \\[0.15cm]
+         Professeur adjoint en économie appliquée \\[0.3cm]
+         {\small B.A.A.\ et M.Sc.\ en économie, HEC Montréal \\
+         Ph.D.\ en économie, Stanford University} \\[0.3cm]
+         \begin{itemize}
+            \setlength\itemsep{0.15cm}
+            \item Courriel : {\small \href{mailto:jean-felix.brouillette@hec.ca}{jean-felix.brouillette@hec.ca}}
+            \item Heures de bureau : sur RDV
+            \item Bureau : 4.148 (CSC)
+         \end{itemize}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Qu'est-ce que la macroéconomie\,?}
+   \small
+   Vous êtes gestionnaire et tout d'un coup la BdC hausse son taux directeur de 25 p.b. :
+   \vspace{0.1cm}
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item Vos emprunts coûtent plus cher et certains projets deviennent moins rentables
+      \item Vos clients sont écrasés par leurs hypothèques et réduisent leurs dépenses
+      \item Le dollar s'apprécie et vos exportations deviennent moins compétitives
+      \item Votre entreprise n'opère pas en vase clos...
+   \end{itemize}
+   \vspace{0.15cm}
+   La \textbf{macroéconomie} s'intéresse à :
+   \vspace{0.15cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item La \textbf{vue d'ensemble} de l'économie, pas un marché isolé
+      \item Les \textbf{interconnexions} entre consommateurs, entreprises et gouvernement
+      \item Les tendances \textbf{long terme}, fluctuations \textbf{court terme} et \textbf{politiques économiques}
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Macroéconomie vs.\ microéconomie}
+   La \textbf{microéconomie} offre d'excellents outils pour étudier les décisions individuelles, mais pas comment elles s'\textbf{agrègent} au niveau de l'économie\ldots
+   \\[6pt]
+   \ldots par contre, cette agrégation compte en retour \textbf{énormément} pour les décisions individuelles\,!
+   \vspace{0.5cm}
+
+   \textbf{Quand la rationalité individuelle mène à la folie collective\ldots}
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.2cm}
+      \item \textbf{Le paradoxe de l'épargne :} tout le monde épargne davantage en récession
+      \item \textbf{Se lever à un match de hockey...}
+   \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Pourquoi la macroéconomie \textit{vous} concerne-t-elle\,?}
+   \small
+   Les événements macroéconomiques perturbent les \textbf{stratégies d'affaires} et sont sources de \textbf{risque} mais aussi d'\textbf{opportunité}. \\ \vspace{0.25cm}
+
+   Les entreprises dont les gestionnaires font de \textbf{meilleures prévisions macroéconomiques} sont plus \textbf{productives} et plus \textbf{rentables}.
+   \vspace{0.1cm}
+   \begin{itemize}
+      \footnotesize
+      \setlength\itemsep{0.1cm}
+      \item[\textcolor{HECgray}{$\bullet$}] {\color{HECgray} Tanaka, Bloom, David \& Koga, \textit{J.\ Monetary Econ.}, 2020}
+      \item[\textcolor{HECgray}{$\bullet$}] {\color{HECgray} Bloom, Kawakubo, Meng, Mizen, Riley, Senga \& Van Reenen, \textit{ReStat}, 2025}
+   \end{itemize}
+   \vspace{0.15cm}
+   \begin{bizimplication}
+      Comprendre la macro n'est pas un luxe intellectuel, c'est un \textbf{avantage concurrentiel}. Et le \textbf{jargon macro} sera au c\oe ur de vos conversations de gestionnaires.
+   \end{bizimplication}
+\end{frame}
+
+\begin{frame}{Un monde complexe et incertain}
+   \begin{tikzpicture}[remember picture, overlay]
+      \setcounter{newshl}{0}
+      % The Globe and Mail, 2026-10-28; headline supplied by the user.
+      \newsheadline[globeandmail]{The Globe and Mail}{\href{https://www.theglobeandmail.com/business/article-bank-of-canada-raises-interest-rate-october-2026/}{\guillemotleft~BoC hikes rate to 2.5\% to contain oil-price shock~\guillemotright}}
+      % Financial Times, 2026-08-26; verified in the publisher's search results on 2026-10-15.
+      \newsheadline[ft]{Financial Times}{\href{https://www.ft.com/content/9cb63980-cd43-419d-a7e5-42039b9fd01e?syn-25a6b1a6=1}{\guillemotleft~The multiplying risks of financing data centres~\guillemotright}}
+      % Bloomberg, 2026-09-23.
+      \newsheadline[bloomberg]{Bloomberg}{\href{https://www.bloomberg.com/news/articles/2026-09-23/us-treasury-five-year-yields-breach-5-for-first-time-since-2007}{\guillemotleft~US Bond-Market Slide Deepens, Pushing Yields to Two-Decade Highs~\guillemotright}}
+      % Reuters, 2026-10-07; syndicated by The Edge Malaysia.
+      \newsheadline[reuters]{Reuters}{\href{https://theedgemalaysia.com/node/820812}{\guillemotleft~Oil rises as investors weigh supply threats~\guillemotright}}
+      % La Presse, 2026-10-06; verified in the publisher's page metadata on 2026-10-15.
+      % Section kicker omitted: Étude de la Banque du Canada.
+      \newsheadline[lapresse]{La Presse}{\href{https://www.lapresse.ca/affaires/economie/2026-10-06/etude-de-la-banque-du-canada/la-replique-tarifaire-du-canada-alimente-l-inflation.php}{\guillemotleft~La réplique tarifaire du Canada alimente l'inflation~\guillemotright}}
+      % Le Devoir, 2026-10-09; current title and canonical URL verified on the publisher's page on 2026-10-15.
+      \newsheadline[ledevoir]{Le Devoir}{\href{https://www.ledevoir.com/economie/1015754/economie-quebecoise-perdu-49-000-emplois-septembre}{\guillemotleft~L'économie québécoise a perdu 49\,000 emplois en septembre~\guillemotright}}
+      \headlinesoverlay{Où en sommes-nous\,?}
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Après une récession très inhabituelle\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{can_unemployment.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Un vieil ennemi est de retour\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{can_inflation_longrun.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Une réponse vigoureuse\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{policy_rates.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Et finalement, un retour à la normale\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{canada_inflation_recent.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Le retour du protectionnisme\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{us_tariff_rate.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Un avenir incertain\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{canada_employment_exports.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Et le très long terme\,?}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{hockey_stick_world.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item \textbf{Aperçu du cours et logistique}
+      \item Mesurer l'économie : le PIB
+      \item Comparer le PIB dans le temps
+      \item Comparer le PIB entre pays
+      \item Au-delà du PIB
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Aperçu du cours et logistique}
+% ============================================================================
+
+\begin{frame}{Objectifs du cours}
+   \textbf{Non, je ne ferai pas de vous des économistes\ldots mais à la fin du cours, vous :}
+   \vspace{0.3cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.3cm}
+      \item Serez \textbf{moins intimidé(e)s} par le jargon macro et aurez des conversations \textbf{objectives et cohérentes} sur la macro
+      \item Serez capables d'\textbf{interpréter les nouvelles économiques} de manière critique (entraîner votre détecteur de \guillemotleft~BS~\guillemotright, signal vs.\ bruit)
+      \item Serez familier avec les grandes \textbf{tendances macro}
+   \end{enumerate}
+   \vspace{0.25cm}
+   \begin{defbox}[Ce que ce cours n'est \textbf{pas}\,!]
+      Boule de cristal. Technique. Abstrait. Idéologique.
+   \end{defbox}
+\end{frame}
+
+\begin{frame}{Thèmes abordés}
+   \begin{enumerate}
+      \setlength\itemsep{0.35cm}
+      \item \textbf{Mesurer l'économie} \\
+      {\small PIB, inflation et niveau de vie}
+      \item \textbf{Croissance de long terme} \\
+      {\small Pourquoi certains pays sont-ils plus riches que d'autres\,?}
+      \item \textbf{Marchés du travail et du capital} \\
+      {\small Emploi, épargne, investissement, inégalités et IA}
+      \item \textbf{Cycles économiques} \\
+      {\small Pourquoi y a-t-il des expansions et des récessions\,?}
+      \item \textbf{Politique monétaire \& budgétaire} \\
+      {\small Pourquoi et comment combattre les récessions\,?}
+   \end{enumerate}
+\end{frame}
+
+\begin{frame}{Matériel pédagogique}
+   \textbf{ZoneCours (ZC)}
+   \vspace{0.1cm}
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item Diapositives et articles publiés avant chaque séance
+      \item Exercices et solutions
+   \end{itemize}
+   \vspace{0.3cm}
+   \textbf{Manuel}
+   \vspace{0.1cm}
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item Vincent \& Yared (Pearson Revel) : non obligatoire
+      \item ZC : référence pour les cours + exercices
+   \end{itemize}
+   \vspace{0.3cm}
+   \textbf{Suivez l'actualité macroéconomique}
+   \vspace{0.1cm}
+   \begin{itemize}
+      \item \textit{The Economist, The Financial Times, The Wall Street Journal, Bloomberg, La Presse Affaires, Reuters, Les Échos, etc.}
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Évaluation}
+   \renewcommand{\arraystretch}{1.6}
+   \begin{tabularx}{\textwidth}{@{}X r@{}}
+      \toprule
+      \textbf{Évaluation} & \textbf{Pondération} \\
+      \midrule
+      \textbf{Projet de session : Taux sous pression} & \textbf{30\,\%} \\
+      \textbf{Quiz} {\small (début de la séance 4, 15 min, à livre fermé)} & \textbf{10\,\%} \\
+      \textbf{Examen final} {\small (2 heures)} & \textbf{50\,\%} \\
+      \textbf{Contribution, préparation et professionnalisme} & \textbf{10\,\%} \\
+      \bottomrule
+   \end{tabularx}
+   \begin{defbox}[Modalités et calendrier]
+      \small Consignes et exercices sur \textbf{ZoneCours}. Date de l'examen final sur \textbf{HEC en ligne}.
+   \end{defbox}
+\end{frame}
+
+\begin{frame}[t]{Projet de session : Taux sous pression}
+   \small
+   \textbf{En équipe attitrée}, prévoyez la décision de la BdC du \textbf{\mbox{9 décembre 2026}}.
+   \vspace{0.1cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.1cm}
+      \item \textbf{Prévoir et justifier} \\
+      Une variation précise du taux directeur, appuyée sur au moins deux éléments du \textit{Rapport sur la politique monétaire} du 28 octobre et les données récentes.
+      \item \textbf{Présenter et questionner} \\
+      Présenter votre analyse (7 min), puis répondre à deux questions (4 min). Jouer aussi les journalistes auprès d'une autre équipe.
+      \item \textbf{Réagir à une nouvelle hypothétique} \\
+      Délibérer (3 min), puis justifier votre prévision et votre degré de confiance, révisés ou maintenus (2 min).
+   \end{enumerate}
+   \vspace{-0.2cm}
+   \begin{keyinsight}[]
+      \small \textbf{PDF :} 29 novembre, 23\,h\,59. \quad \textbf{Présentations :} 2 décembre 2026.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Le briefing macroéconomique : préparation}
+   \small
+   Fin des séances 1 à 4 : \textbf{deux groupes formés au hasard}. \\
+   \vspace{0.15cm}
+   Pour la séance suivante, chacun prépare \textbf{individuellement} le rôle de son groupe.
+   \vspace{-0.2cm}
+   \tcbset{height=5.3cm, colback=HEClightgray, colframe=HEClightgray,
+      colbacktitle=HECgreen!5, coltitle=HECnavy, fonttitle=\bfseries,
+      boxrule=0pt, arc=8pt, left=10pt, right=10pt, top=6pt, bottom=6pt,
+      toptitle=4pt, bottomtitle=4pt}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+         \begin{tcolorbox}[title={\strut Le regard critique}]
+            \raggedright
+            \textbf{Repérer une limite} \\
+            Une limite ou un angle mort absent des diapositives.
+            \par\vspace{0.1cm}
+            \textbf{La mettre en contexte} \\
+            Une situation où cette limite importe.
+            \par\vspace{0.1cm}
+            \textbf{Nuancer l'analyse} \\
+            Ce que cette limite change dans l'analyse.
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+         \begin{tcolorbox}[title={\strut La macro dans l'actualité}]
+            \raggedright
+            \textbf{Choisir une nouvelle} \\
+            Du dernier mois environ, avec source et date.
+            \par\vspace{0.1cm}
+            \textbf{La relier au cours} \\
+            Un concept de la séance précédente.
+            \par\vspace{0.1cm}
+            \textbf{Expliquer le mécanisme} \\
+            Une analyse économique au-delà du résumé.
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Le briefing macroéconomique : en classe}
+   \small
+   \textbf{Séances 2 à 5 : 8 à 10 minutes.} À la séance 4, immédiatement après le quiz.\par
+   \vspace{0.15cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.25cm}
+      \item \textbf{4 interventions : 1 minute chacune} \\
+      Deux personnes par groupe, tirées au sort parmi les présents non encore désignés; sans remise sur les séances 2 à 5.
+      \item \textbf{Compléments : 30 secondes, 4 maximum par séance} \\
+      Après chaque intervention, une autre personne apporte une idée nouvelle. Deux groupes; priorité à ceux qui ont moins parlé. Puis synthèse.
+   \end{enumerate}
+   \vspace{0.1cm}
+   \begin{warning}[Préparation et absences]
+      \small \textbf{Défaut de préparation constaté :} 2,5 points déduits sur 10 (plafond : 10). \\
+      Hésitation ou interprétation imparfaite ne signifie pas défaut de préparation. \\
+      \textbf{Absence justifiée :} aucune pénalité; tirage ultérieur si non encore désigné.
+   \end{warning}
+\end{frame}
+
+\begin{frame}[t]{Contribution, préparation et professionnalisme}
+   \small
+   \textbf{\textcolor{HECnavy}{Votre contribution (10\,\%)}}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item Préparation à chaque séance
+      \item \textbf{Seules les interventions pertinentes donnent des points.} Des interventions hors sujet ne rapportent aucun point et peuvent entraîner une \textbf{déduction}.
+      \item Écoute, présence, ponctualité et professionnalisme
+   \end{itemize}
+   \vspace{0.35cm}
+   \textbf{\textcolor{HECnavy}{En classe}}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item Carton d'identification visible à chaque cours
+      \item Appareils électroniques rangés; seules les tablettes à plat sont permises
+      \item Limiter les allées et venues
+   \end{itemize}
+\end{frame}
+
+% ============================================================================
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Aperçu du cours et logistique}
+      \item \textbf{Mesurer l'économie : le PIB}
+      \item Comparer le PIB dans le temps
+      \item Comparer le PIB entre pays
+      \item Au-delà du PIB
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Mesurer l'économie : le PIB}
+% ============================================================================
+
+\begin{frame}{Qu'est-ce que le PIB\,?}\examtag
+   \begin{defbox}[Produit intérieur brut (PIB)]
+      \textbf{Valeur marchande} totale de tous les biens et services \textbf{finaux} produits \textbf{dans un pays} au cours d'une \textbf{période donnée}.
+   \end{defbox}
+   \vspace{0.3cm}
+   \textbf{Mots clés :}
+   \vspace{0.15cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item \textbf{Valeur marchande :} mesurée en dollars (ou dans une autre devise)
+      \item \textbf{Finaux :} exclut les biens intermédiaires (évite le double comptage)
+      \item \textbf{Dans un pays :} production en sol canadien
+      \item \textbf{Période donnée :} un flux, pas un stock (trimestriel ou annuel)
+   \end{itemize}
+\end{frame}
+
+\begin{frame}[t]{Trois façons de mesurer le PIB}\examtag
+
+   \small
+   \noindent%
+   \begin{minipage}[t]{0.33\textwidth}
+      \textbf{\textcolor{HECnavy}{1. Dépenses}}\\[4pt]
+      Dépenses des acheteurs :
+      \vspace{-0.2cm}
+      \begin{equation*}
+         Y = C + I + G + NX
+      \end{equation*}
+      \vspace{-0.8cm}
+      \begin{itemize}
+         \footnotesize
+         \item $C$ : consommation
+         \item $I$ : investissement
+         \item $G$ : dép.\ gouv.
+         \item $NX$ : export.\ nettes
+      \end{itemize}
+   \end{minipage}%
+   \begin{minipage}[t]{0.33\textwidth}
+      \textbf{\textcolor{HECnavy}{2. Revenus}}\\[4pt]
+      Qui gagne\,?
+      \vspace{0.1cm}
+      \begin{itemize}
+         \footnotesize
+         \item Salaires
+         \item Profits des entreprises
+         \item Revenus locatifs
+         \item Revenus d'intérêts
+      \end{itemize}
+   \end{minipage}%
+   \hspace{-0.5cm}
+   \begin{minipage}[t]{0.33\textwidth}
+      \textbf{\textcolor{HECnavy}{3. Valeur ajoutée}}\\[4pt]
+      Qui produit\,?
+      \vspace{0.1cm}
+      \begin{itemize}
+         \footnotesize
+         \item Valeur ajoutée par étape
+         \item Revenus $-$ intrants
+      \end{itemize}
+   \end{minipage}
+   \vspace{0.2cm}
+   \begin{keyinsight}
+      Chaque dollar dépensé est un dollar gagné est un dollar de valeur créée
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Exemple : la valeur ajoutée évite le double comptage}\examtag
+   \footnotesize
+   \begin{tcolorbox}[
+      colback=white, colframe=HECnavy, colbacktitle=HECnavy,
+      title=\textbf{Exemple}, fonttitle=\footnotesize, boxrule=0.5pt, arc=8pt,
+      top=3pt, bottom=3pt, left=6pt, right=6pt
+   ]
+      Une entreprise embauche des employés pour travailler dans une usine d'engrais qui verse 0,50\,\$ en salaires. L'entreprise vend l'engrais à Dwight, un agriculteur, pour 0,80\,\$. Dwight l'utilise pour produire des betteraves, qu'il vend à Jim pour 1\,\$. Jim mange les betteraves.
+      \vspace{0.1cm}
+
+      \renewcommand{\arraystretch}{1.1}
+      \centering
+      \begin{tabularx}{\linewidth}{X r >{\hspace{0.15cm}}X r >{\hspace{0.15cm}}X r}
+         \rowcolor{HECnavy!10}
+         \textbf{Production} & & \textbf{Revenus} & & \textbf{Dépenses} & \\
+         \hline
+         Manuf.\ & 0,80 & Salaires & 0,50 & Consommation & 1,00 \\
+         Agriculture & 0,20 & Profits (entreprise) & 0,30 & & \\
+         & & Profits (Dwight) & 0,20 & & \\
+         \hline
+         \textbf{Total} & \textbf{1,00} & \textbf{Total} & \textbf{1,00} & \textbf{Total} & \textbf{1,00}
+      \end{tabularx}
+   \end{tcolorbox}
+   \vspace{0.02cm}
+   \begin{keyinsight}
+      Production $=$ \textbf{valeur ajoutée} (recettes $-$ intrants interm.), pas le chiffre d'affaires.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{L'approche par les dépenses : $Y = C + I + G + NX$}\examtag
+   \begin{figure}
+      \centering
+      \includegraphics[height=0.8\textheight]{gdp_decomposition_canada.pdf}
+   \end{figure}
+\end{frame}
+
+% ── Consommation ───────────────────────────────────────────────────────
+
+\begin{frame}[t]{Consommation ($C$)}\examtag
+   \textbf{Dépenses des ménages} en biens et services finaux :
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.2cm}
+      \item \textbf{Biens durables} --- voitures, meubles, électroménagers (longue vie utile)
+      \item \textbf{Biens non durables} --- alimentation, vêtements, essence (courte vie utile)
+      \item \textbf{Services} --- loyer, soins de santé, coiffure, éducation
+   \end{itemize}
+   \vspace{0.3cm}
+   \begin{keyinsight}
+      Les services représentent plus de 60\,\% de la consommation au Canada. Ce virage vers les services caractérise les économies avancées.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{Part de la consommation dans le PIB au Canada}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{consumption_share_gdp.pdf}
+   \end{figure}
+\end{frame}
+
+% ── Investissement ────────────────────────────────────────────────────
+
+\begin{frame}[t]{Investissement ($I$)}\examtag
+   \textbf{Dépenses en biens destinés à produire dans le futur :}
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.2cm}
+      \item \textbf{Capital fixe des entreprises} --- machines, équipements, usines, logiciels
+      \item \textbf{Résidentiel} --- construction de nouveaux logements
+      \item \textbf{Stocks} --- biens invendus entreposés
+   \end{itemize}
+   \vspace{0.3cm}
+   \begin{warning}[Confusion fréquente]
+      Dans le jargon macroéconomique, \guillemotleft~investissement~\guillemotright\ $=$ \textbf{formation de capital physique}, pas l'achat de titres financiers. Acheter un camion de livraison $=$ investissement; acheter des actions de Tesla, non.
+   \end{warning}
+\end{frame}
+
+\begin{frame}[t]{Exemple : investissement}\examtag
+   \footnotesize
+   \begin{tcolorbox}[
+      colback=white, colframe=HECnavy, colbacktitle=HECnavy,
+      title=\textbf{Exemple}, fonttitle=\footnotesize, boxrule=0.5pt, arc=8pt,
+      top=3pt, bottom=3pt, left=6pt, right=6pt
+   ]
+      General Motors produit une fourgonnette, qu'elle vend pour 1\,000\,\$ à la Michael Scott Paper Company. Le coût de production comprend des salaires de 600\,\$.
+      \vspace{0.1cm}
+
+      \renewcommand{\arraystretch}{1.1}
+      \centering
+      \begin{tabularx}{\linewidth}{X r >{\hspace{0.15cm}}X r >{\hspace{0.15cm}}X r}
+         \rowcolor{HECnavy!10}
+         \textbf{Production} & & \textbf{Revenus} & & \textbf{Dépenses} & \\
+         \hline
+         Manuf.\ & 1\,000 & Salaires & 600 & Investissement & 1\,000 \\
+         & & Profits & 400 & & \\
+         \hline
+         \textbf{Total} & \textbf{1\,000} & \textbf{Total} & \textbf{1\,000} & \textbf{Total} & \textbf{1\,000}
+      \end{tabularx}
+   \end{tcolorbox}
+   \vspace{0.05cm}
+   \begin{keyinsight}
+      Une entreprise qui achète un bien en capital $=$ \textbf{investissement}, pas de la consommation.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Exemple : stocks (année 1)}\examtag
+   \footnotesize
+   \begin{tcolorbox}[
+      colback=white, colframe=HECnavy, colbacktitle=HECnavy,
+      title=\textbf{Exemple}, fonttitle=\footnotesize, boxrule=0.5pt, arc=8pt,
+      top=3pt, bottom=3pt, left=6pt, right=6pt
+   ]
+      Dunder Mifflin produit 500 tonnes de papier d'une valeur de 400\,\$ et les entrepose en attendant des acheteurs. Le coût de production comprend 500\,\$ en salaires.
+      \vspace{0.1cm}
+
+      \renewcommand{\arraystretch}{1.1}
+      \centering
+      \begin{tabularx}{\linewidth}{X r >{\hspace{0.15cm}}X r >{\hspace{0.15cm}}X r}
+         \rowcolor{HECnavy!10}
+         \textbf{Production} & & \textbf{Revenus} & & \textbf{Dépenses} & \\
+         \hline
+         Manuf.\ & 400 & Salaires & 500 & Investissement & 400 \\
+         & & Excédent d'exploit. & (100) & & \\
+         \hline
+         \textbf{Total} & \textbf{400} & \textbf{Total} & \textbf{400} & \textbf{Total} & \textbf{400}
+      \end{tabularx}
+   \end{tcolorbox}
+   \vspace{0.05cm}
+   \begin{keyinsight}
+      Biens invendus $=$ \textbf{investissement en stocks}. Le PIB capte toute la production, même sans qu'une vente ait lieu. L'excédent d'exploitation est attribué à l'année de production.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Exemple : stocks (année 2)}\examtag
+   \footnotesize
+   \begin{tcolorbox}[
+      colback=white, colframe=HECnavy, colbacktitle=HECnavy,
+      title=\textbf{Exemple}, fonttitle=\footnotesize, boxrule=0.5pt, arc=8pt,
+      top=3pt, bottom=3pt, left=6pt, right=6pt
+   ]
+      L'année suivante, Dunder Mifflin vend finalement son papier d'une valeur de 400\,\$.
+      \vspace{0.1cm}
+
+      \renewcommand{\arraystretch}{1.1}
+      \centering
+      \begin{tabularx}{\linewidth}{X r >{\hspace{0.15cm}}X r >{\hspace{0.15cm}}X r}
+         \rowcolor{HECnavy!10}
+         \textbf{Production} & & \textbf{Revenus} & & \textbf{Dépenses} & \\
+         \hline
+         & & & & Consommation & 400 \\
+         & & & & Investissement & (400) \\
+         \hline
+         \textbf{Total} & \textbf{0} & \textbf{Total} & \textbf{0} & \textbf{Total} & \textbf{0}
+      \end{tabularx}
+   \end{tcolorbox}
+   \vspace{0.05cm}
+   \begin{keyinsight}
+      Vente à partir des stocks : $C$ augmente, $I$ diminue $\to$ PIB $=$ 0. La production avait déjà été comptée à l'année~1.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Exemple : épargner sous son matelas}\examtag
+   \footnotesize
+   \begin{tcolorbox}[
+      colback=white, colframe=HECnavy, colbacktitle=HECnavy,
+      title=\textbf{Exemple}, fonttitle=\footnotesize, boxrule=0.5pt, arc=8pt,
+      top=3pt, bottom=3pt, left=6pt, right=6pt
+   ]
+      Dunder Mifflin verse 100\,\$ en salaires à Michael Scott pour produire 100\,\$ de papier. Michael dépense 70\,\$ en biens de consommation et cache 30\,\$ sous son matelas.
+      \vspace{0.1cm}
+
+      \renewcommand{\arraystretch}{1.1}
+      \centering
+      \begin{tabularx}{\linewidth}{X r >{\hspace{0.15cm}}X r >{\hspace{0.15cm}}X r}
+         \rowcolor{HECnavy!10}
+         \textbf{Production} & & \textbf{Revenus} & & \textbf{Dépenses} & \\
+         \hline
+         Manuf.\ & 100 & Salaires & 100 & Consommation & 70 \\
+         & & & & Investissement & 30 \\
+         \hline
+         \textbf{Total} & \textbf{100} & \textbf{Total} & \textbf{100} & \textbf{Total} & \textbf{100}
+      \end{tabularx}
+   \end{tcolorbox}
+   \vspace{0.05cm}
+   \begin{keyinsight}
+      Michael ne dépense que 70\,\$ $\to$ 30\,\$ de papier restent invendus dans l'entrepôt et sont comptabilisés comme \textbf{investissement en stocks}. Dunder Mifflin aurait aussi pu vendre ce papier à l'étranger ($NX$). Dans tous les cas, l'identité $Y = C + I + G + NX$ tient.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{Part de l'investissement dans le PIB au Canada}
+   \vspace{-0.2cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{investment_share_gdp.pdf}
+   \end{figure}
+   \vspace{-0.4cm}
+   \footnotesize L'investissement est la composante la plus \textbf{volatile} --- il chute fortement en récession.
+\end{frame}
+
+% ── Dépenses gouvernementales ───────────────────────────────────────────────
+
+\begin{frame}[t]{Dépenses gouvernementales ($G$)}\examtag
+   \small
+   Le gouvernement est un producteur \textbf{majeur} de biens et services :
+   \vspace{0.05cm}
+   \begin{itemize}
+      \footnotesize
+      \setlength\itemsep{0.05cm}
+      \item Défense, éducation, santé, police, justice, pompiers, etc.
+      \item Infrastructures (routes, ponts, transport en commun) selon NIPA ($G$) vs.\ SNA ($I$)
+   \end{itemize}
+   \vspace{0.15cm}
+   \begin{defbox}[Évalué au coût]
+      Souvent sans prix de marché, donc $G$ est mesuré par le \textbf{coût des intrants}.
+   \end{defbox}
+   \vspace{0.1cm}
+   \begin{warning}[Transferts $\neq$ dépenses gouvernementales]
+      Les transferts (assurance-emploi, pensions, aide sociale) ne font \textbf{pas} partie de $G$ : ils redistribuent le revenu existant, sans nouvelle production.
+   \end{warning}
+\end{frame}
+
+\begin{frame}{Part de $G$ dans le PIB au Canada}
+   \vspace{-0.2cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{government_share_gdp.pdf}
+   \end{figure}
+   \vspace{-0.4cm}
+   \footnotesize Dépenses en hausse lors des récessions, mais en baisse tendancielle depuis les années 1990.
+\end{frame}
+
+% ── Exportations et importations ───────────────────────────────────────────────
+
+\begin{frame}[t]{Exportations et importations ($NX$)}\examtag
+   $C$, $I$ et $G$ incluent les dépenses en biens \textbf{étrangers} (importations).\\[4pt]
+   Puisque le PIB mesure la production \textit{domestique}, il faut une correction :
+   \vspace{0.1cm}
+   \begin{equation*}
+      Y = \underbrace{C + I + G}_{\text{dépenses totales}} + \underbrace{X - M}_{\text{export.\ nettes}}
+   \end{equation*}
+   \vspace{-0.3cm}
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item $X$ (exportations) : production domestique vendue à l'étranger
+      \item $M$ (importations) : production étrangère déjà comptée dans $C$, $I$, $G$
+   \end{itemize}
+   \vspace{0.15cm}
+   \begin{defbox}[Ouverture commerciale]
+      $(X + M) / Y$ mesure l'importance du commerce pour une économie.
+   \end{defbox}
+\end{frame}
+
+\begin{frame}{Part du commerce dans le PIB au Canada}
+   \vspace{-0.2cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{trade_share_gdp.pdf}
+   \end{figure}
+   \vspace{-0.4cm}
+   \footnotesize Le Canada est très ouvert. Le commerce a culminé au début des années 2000, après l'ALENA.
+\end{frame}
+
+\begin{frame}[t]{Entraîner votre détecteur de \guillemotleft~BS~\guillemotright}\examtag
+   \footnotesize
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.42\textwidth}
+         \includegraphics[width=\linewidth, height=0.65\textheight, keepaspectratio]{misleading_GDP_accounting.png}\\[-2pt]
+         {\scriptsize\textcolor{HECgray}{Source: \textit{The Economist}, 2025}}
+      \end{column}
+      \hspace{-2cm}
+      \begin{column}{0.54\textwidth}
+         Au T1 2025, le PIB américain a reculé. On a blâmé les importations : \guillemotleft~le déficit commercial a retranché 5~pp à la croissance~\guillemotright.
+         \vspace{0.15cm}
+         \begin{warning}[C'est trompeur]
+            \footnotesize
+            Les importations entrent dans le calcul du PIB \textbf{deux fois} : \textit{ajoutées} dans $C$/$I$/$G$, puis \textit{soustraites} dans $NX$.\\[8pt]
+            Les consommateurs et entreprises qui devancent leurs importations avant les tarifs : $C$ ou $I$ augmente et $NX$ diminue du même montant.
+         \end{warning}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Expansion et récession : comparer les composantes}
+   \vspace{-0.2cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth, height=0.79\textheight, keepaspectratio]{gdp_component_cycles.pdf}
+   \end{figure}
+   \vspace{-0.25cm}
+   \footnotesize Au-dessus de 0 : niveau supérieur à sa \textbf{propre tendance}. $I$ inclut les stocks.
+\end{frame}
+
+\begin{frame}{PIB par les dépenses : comparaison internationale}
+   \vspace{-0.15cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth, height=0.62\textheight, keepaspectratio]{gdp_decomposition_4countries.pdf}
+   \end{figure}
+   \vspace{-0.25cm}
+   \begin{keyinsight}[Différents modèles de croissance]
+      Chine : investissement ($I$ = 40\,\%). É.-U.\ : consommation ($C$ = 68\,\%).
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Ce que le PIB ne mesure \textit{pas}}
+   Le PIB ne comptabilise que les \textbf{transactions marchandes}. Beaucoup d'activité économique est omise :
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item \textbf{Production domestique} --- cuisine, garde d'enfants, réparations à domicile
+      \item \textbf{Bénévolat} --- services communautaires, organismes de bienfaisance
+      \item \textbf{Économie souterraine} --- revenus non déclarés, travail informel
+   \end{itemize}
+   \vspace{0.2cm}
+   \begin{keyinsight}[Sexe, drogues et PIB]
+      En 2014, l'Italie a intégré au PIB des estimations du trafic de drogues, de la prostitution et de la contrebande de cigarettes : son PIB de 2011 a été révisé à la hausse d'environ \textbf{1\,\%}.
+      \par\hfill{\scriptsize\textit{\color{black!50}\href{https://www.istat.it/wp-content/uploads/2014/09/Summary-of-the-ESA-2010-revision-of-National-Accounts-Year-2011_EN.pdf}{ISTAT, septembre 2014}}}
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{Peut-on se fier aux chiffres du PIB\,?}
+   \centering
+   \includegraphics[height=0.75\textheight, keepaspectratio]{china_transparency.png}
+\end{frame}
+
+\begin{frame}[t]{Manipulation du PIB : trois mises en garde}
+   \small
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item \textbf{Chine :} séries statistiques discontinuées, provinces alignant leurs chiffres sur les cibles centrales\ldots Les autocraties surestiment la croissance de $\sim$35\,\% en moyenne.
+         \\{\scriptsize\textcolor{HECgray}{Martinez, ``How Much Should We Trust the Dictator's GDP Growth Estimates?'' \textit{JPE}, 2022}}
+      \item \textbf{Venezuela :} banque centrale muette sur le PIB et l'inflation de 2016 à 2019; à la reprise, elle a révélé une contraction cumulative de $\sim$47\,\%
+         \\{\scriptsize\textcolor{HECgray}{IMF World Economic Outlook; Banco Central de Venezuela, 2019}}
+      \item \textbf{Grèce :} déficit de 2009 déclaré à 3,7\,\% du PIB, révisé à 15,4\,\% --- 4$\times$ le chiffre initial, contribuant au déclenchement de la crise de la dette européenne
+         \\{\scriptsize\textcolor{HECgray}{European Commission, Report on Greek Government Deficit and Debt Statistics, 2010}}
+   \end{itemize}
+   \begin{bizimplication}[Vérification diligente]
+      \footnotesize Restez critiques des statistiques officielles. Vérifiez avec des données alternatives.
+   \end{bizimplication}
+\end{frame}
+
+\begin{frame}[t]{Quand les données manquent à l'appel\ldots}
+   \footnotesize
+   \begin{itemize}
+      \setlength\itemsep{0.3cm}
+      \item \textbf{Lumières nocturnes par satellite :} luminosité $\approx$ activité économique --- permet d'estimer le PIB pour les pays aux données lacunaires,
+         {\scriptsize\textcolor{HECgray}{(Henderson et al., \textit{AER}, 2012).}}
+      \item \textbf{Données portuaires :} volumes d'expédition, tirant d'eau AIS, douanes, débit de conteneurs révèlent des flux que les statistiques sous-estiment.
+      \item \textbf{Apprentissage automatique :} algorithmes détectant les pétroliers qui coupent leurs transpondeurs pour contourner les sanctions (\guillemotleft~dark shipping~\guillemotright),
+         {\scriptsize\textcolor{HECgray}{(Fernández-Villaverde et al., NBER WP 33486, 2025).}}
+      \item \textbf{Prix en ligne :} prix de détail collectés sur le web, suivant l'inflation au quotidien --- ont révélé la manipulation de l'IPC argentin,
+         {\scriptsize\textcolor{HECgray}{(Cavallo \& Rigobon, \textit{JEP}, 2016).}}
+      \item \textbf{Géolocalisation des téléphones :} la fréquentation des commerces et des restaurants permet de suivre l’activité économique en temps réel.
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Quand l'obscurité nous éclaire\ldots}
+   \centering
+   \includegraphics[height=0.75\textheight, keepaspectratio]{korea_space.png}
+\end{frame}
+
+\begin{frame}[t]{Quand l'obscurité nous éclaire\ldots}
+   \centering
+   \includegraphics[height=0.8\textheight, keepaspectratio]{gdp_manipulation.png}
+\end{frame}
+
+% ============================================================================
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Aperçu du cours et logistique}
+      \item {\color{gray!50}Mesurer l'économie : le PIB}
+      \item \textbf{Comparer le PIB dans le temps}
+      \item Comparer le PIB entre pays
+      \item Au-delà du PIB
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Comparer le PIB dans le temps}
+% ============================================================================
+
+\begin{frame}{Croissance du PIB nominal au Canada}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{gdp_nominal_canada.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Croissance du PIB nominal vs.\ réel au Canada}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{gdp_nominal_real_canada.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{PIB et prix}\examtag
+   \begin{defbox}
+      \vspace{-0.5cm}
+      \begin{itemize}
+         \setlength\itemsep{0.15cm}
+         \item \textbf{PIB nominal} = production évaluée aux prix \textit{courants}
+         \item \textbf{PIB réel} = production évaluée à prix \textit{constants} (année de référence)
+         \item \textbf{Déflateur du PIB} = $\frac{\text{PIB nominal}}{\text{PIB réel}} \times 100$
+      \end{itemize}
+   \end{defbox}
+   \vspace{0.05cm}
+   \begin{keyinsight}
+      Le PIB nominal est contaminé par les variations de prix. Le PIB réel isole les variations de quantité, mesurant la vraie croissance de la \textit{production}.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Et si la hausse des prix reflète une qualité supérieure\,?}
+   \small
+   Une hausse de prix peut aussi refléter une \textbf{amélioration de qualité} :
+   \vspace{0.15cm}
+   % Honda US MSRP, LX sedan: 2005 4-speed automatic vs. 2025 CVT; destination excluded in both years.
+   % https://hondanews.com/en-US/releases/release-28b2994dde0c36d818b2ff004c34c274-2005-honda-civic-prices-and-epa-data
+   % https://hondanews.com/en-US/honda-automobiles/releases/new-2025-honda-civic-pricing-and-fuel-economy-ratings-confirmed-begins-arriving-at-dealers-today
+   % CADTH 2021, Appendix 1, Table 8: public drug costs, 76 kg, first-year protocol, before confidential rebates.
+   % These are theoretical protocol costs, not mean actual spending or the patient's out-of-pocket payment.
+   % https://canjhealthtechnol.ca/index.php/cjht/article/download/pc0232r/297?inline=1
+   % CheckMate 067 randomized trial: 10-year overall survival 19% ipilimumab vs. 43% nivolumab + ipilimumab.
+   % https://pmc.ncbi.nlm.nih.gov/articles/12080919/
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item \textbf{Honda Civic LX automatique :} \textbf{16\,410\,\$US} (2005) à \textbf{24\,250\,\$US} (2025) --- avec désormais freinage anticollision, régulateur adaptatif et maintien dans la voie
+      \item \textbf{Mélanome avancé :} Yervoy seul vs.\ Yervoy + Opdivo : \textbf{116K à 216K\,\$CA} la première année (coût théorique) --- mais survie à dix ans de \textbf{19\,\% à 43\,\%} dans l'essai clinique
+   \end{itemize}
+   {\scriptsize\color{HECgray} Sources : Honda (hors destination); CADTH (tarifs publics avant remises, 2021); CheckMate 067 (2024).\par}
+   \vspace{0.1cm}
+   % Bils & Klenow (2001), 66 US durable goods, 1980--1996: estimated annual quality growth 3.7%,
+   % with 2.2 percentage points unmeasured; 3.7 / (3.7 - 2.2) = 2.47. Not an economy-wide or current estimate.
+   % https://www.aeaweb.org/articles?id=10.1257/aer.91.4.1006
+   \begin{keyinsight}
+      Les agences statistiques \textbf{corrigent pour la qualité}, mais imparfaitement : Bils \& Klenow estiment une amélioration de la qualité \textbf{d'environ 2,5 fois celle mesurée}. Surestimer le \textbf{déflateur du PIB} revient à sous-estimer la croissance du PIB réel.
+      \mbox{}\hfill{\scriptsize\textcolor{HECgray}{\href{https://www.aeaweb.org/articles?id=10.1257/aer.91.4.1006}{Bils \& Klenow (\textit{AER}, 2001)}}}
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{L'inflation est de retour\ldots}
+   \begin{tikzpicture}[remember picture, overlay]
+      \setcounter{newshl}{0}
+      % Le Devoir, 2026-10-14; current visible article headline verified in browser on 2026-10-15.
+      \newsheadline[ledevoir]{Le Devoir}{\href{https://www.ledevoir.com/economie/1016729/inflation-pese-toujours-plus-menages-americains-approche-elections}{\guillemotleft~L’inflation américaine s’accélère à l’approche des élections~\guillemotright}}
+      % Financial Times, 2026-10-14; headline and date verified on publisher home / markets pages.
+      \newsheadline[ft]{Financial Times}{\href{https://www.ft.com/content/b06d00da-9df7-405b-9410-b5485c267397}{\guillemotleft~Global diesel prices set to rise again, warns IEA~\guillemotright}}
+      % The Wall Street Journal, 2026-10-14; visible article headline and date verified.
+      \newsheadline[wsj]{The Wall Street Journal}{\href{https://www.wsj.com/economy/cpi-inflation-report-september-2026-b2037469}{\guillemotleft~Broad Pickup in Prices Lifted Inflation to 3.7\% in September~\guillemotright}}
+      % The New York Times, 2026-10-14; publisher RSS headline and timestamp verified via WeSearch provenance.
+      % https://wesearch.press/s/5-costs-americans-are-paying-more-for-as-inflation-rises-621319c4
+      \newsheadline[nyt]{The New York Times}{\href{https://www.nytimes.com/2026/10/14/business/prices-inflation-food-airfare-car-rentals.html}{\guillemotleft~5 Costs Americans Are Paying More for as Inflation Rises~\guillemotright}}
+      % The Washington Post, 2026-10-07; visible article headline and date verified.
+      \newsheadline[washpost]{The Washington Post}{\href{https://www.washingtonpost.com/business/2026/10/07/datacenter-boom-is-pushing-prices-higher-fed-officials-said/}{\guillemotleft~Data center boom is pushing prices higher, according to Fed officials~\guillemotright}}
+      % Reuters, 2026-09-02; headline and date verified on the syndicated original Reuters dispatch.
+      \newsheadline[reuters]{Reuters}{\href{https://ca.investing.com/news/economy-news/bank-of-canada-holds-key-rate-says-multiple-hikes-might-be-needed-4826387}{\guillemotleft~Bank of Canada holds key rate, says multiple hikes might be needed~\guillemotright}}
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Qu'est-ce que l'inflation\,?}\examtag
+   \begin{defbox}[Inflation]
+      Le taux de variation en \% du \textbf{niveau général des prix} entre deux périodes.
+   \end{defbox}
+
+   \begin{equation*}
+      \pi_t = \frac{P_t - P_{t - 1}}{P_{t - 1}} = \%\Delta P \quad \text{où $P_t =$ niveau des prix au temps $t$}
+   \end{equation*}
+
+   \vspace{0.3cm}
+
+   \textbf{Question clé :} comment mesurer $P_t$\,?
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item \textbf{Déflateur du PIB :} prix de tous les biens produits domestiquement (large)
+      \item \textbf{Indice des prix à la consommation (IPC) :} prix d'un panier de biens de consommation (le plus courant)
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Inflation récente au Canada}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.75\textheight, keepaspectratio]{inflation_cpi_deflator_canada.pdf}
+   \end{figure}
+\end{frame}
+
+% Canada : l'IPPI est un indice de prix à la production (PPI), limité aux
+% biens fabriqués au Canada; l'IPC (CPI) couvre les achats des ménages.
+% Les paniers diffèrent : l'écart ne mesure ni les marges ni un effet causal.
+\begin{frame}[t]{Canada : prix à la production et à la consommation}
+   \vspace{-0.15cm}
+   \begin{center}
+      \includegraphics[width=0.95\textwidth]{inflation_ppi_cpi_canada.pdf}
+   \end{center}
+   \vspace{-0.25cm}
+   \begin{bizimplication}[Pour vos prix et vos marges]
+      \small\RaggedRight Suivre les prix de vos fournisseurs et votre \textbf{capacité à ajuster vos prix}.\\ La transmission des hausses de coûts aux clients \textbf{n'est pas automatique}.
+   \end{bizimplication}
+\end{frame}
+
+\begin{frame}{Inflation globale vs.\ de base}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.75\textheight, keepaspectratio]{inflation_headline_core_canada.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Indicateurs d'inflation à haute fréquence}
+   \small
+   Collecter \textbf{des millions de prix en ligne chaque jour} : alternative en temps réel à l'IPC
+   \vspace{0.1cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.92\textwidth, height=0.72\textheight, keepaspectratio]{inflation_highfreq_cavallo.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Biais des nouveaux produits et le prix de la lumière}
+   \small
+   Quand un \textbf{nouveau} produit apparaît, il n'a pas de prédécesseur. Comment mesurer sa contribution à l'inflation\,?
+   \vspace{0.25cm}
+   \begin{keyinsight}[Le prix de la lumière (Nordhaus, 1997)]
+      \vspace{-0.5cm}
+      \begin{itemize}
+         \item Qu'achetons-nous avec une bougie, une lampe à kérosène, une ampoule\,?
+         \item Nous achetons de la \textbf{lumière} --- des lumens\,!
+         \item Des bougies aux fluocompactes, le prix par lumen a été divisé par $\sim$3\,500.
+         \item Mais les prix suivent les \textbf{produits} (bougies, lampes), pas les lumens.
+         \item Chaque saut technologique \textbf{réinitialise} la comparaison; révolution invisible.
+      \end{itemize}
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Aperçu du cours et logistique}
+      \item {\color{gray!50}Mesurer l'économie : le PIB}
+      \item {\color{gray!50}Comparer le PIB dans le temps}
+      \item \textbf{Comparer le PIB entre pays}
+      \item Au-delà du PIB
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Comparer le PIB entre pays}
+% ============================================================================
+
+\begin{frame}{L'économie mondiale en un coup d'œil}
+   \vspace{-0.2cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth, height=0.75\textheight, keepaspectratio]{gdp_ppp_world.pdf}
+   \end{figure}
+   \vspace{-0.3cm}
+   \footnotesize La Chine a dépassé les É.-U.\ en termes de PPA --- mais que signifie \guillemotleft~PPA~\guillemotright\,?
+\end{frame}
+
+\begin{frame}[t]{Comment comparer des unités différentes\,?}
+   \small
+
+   \textbf{Deux façons de convertir le PIB en devise commune :}
+   \vspace{0.15cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.15cm}
+      \item \textbf{Taux de change du marché :}  $\smallquad e^N = \mathdollar_D / \mathdollar_F$
+      \vspace{0.1cm}
+      \begin{itemize}
+         \setlength\itemsep{0.1cm}
+         \item Largement disponibles et mis à jour fréquemment
+         \item Problème : très volatils, et ignorent les différences de niveaux de prix
+      \end{itemize}
+      \item \textbf{Parité de pouvoir d'achat (PPA) :} $\smallquad e^{PPA} = P_D / P_F$
+      \vspace{0.1cm}
+      \begin{itemize}
+         \setlength\itemsep{0.1cm}
+         \item Meilleures comparaisons de niveaux de vie
+         \item Un dollar achète plus à Lagos qu'à New York
+         \item Les biens/services sont-ils comparables d'un pays à l'autre\,?
+         \item Mis à jour moins fréquemment
+         \item Taux de change réel : $e^R = e^N / e^{PPA}$
+      \end{itemize}
+   \end{enumerate}
+\end{frame}
+
+\begin{frame}{Prix plus élevés dans les pays riches (effet Balassa-Samuelson)}
+   \vspace{-0.2cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth, height=0.8\textheight, keepaspectratio]{gdp_per_capita_vs_price_level.pdf}
+   \end{figure}
+\end{frame}
+
+% Slides Big Mac désactivées temporairement; retirer les préfixes % pour les rétablir.
+% \begin{frame}{L'indice Big Mac}
+%    \small
+%    \vspace{-0.1cm}
+%    \begin{columns}[c]
+%       \begin{column}{0.58\textwidth}
+%          \begin{figure}
+%             \centering
+%             \includegraphics[width=\textwidth, height=0.82\textheight, keepaspectratio]{big_mac_index.pdf}
+%          \end{figure}
+%       \end{column}
+%       \begin{column}{0.39\textwidth}
+%          Un Big Mac est le même produit partout --- même recette.\\[6pt]
+%          Si c'est le même bien, il \textit{devrait} coûter le même prix une fois converti en devise commune.\\[6pt]
+%          Si un Big Mac converti en dollars coûte \textbf{plus cher} qu'aux É.-U., la devise locale est \textbf{surévaluée} : le marché vous fait payer trop de dollars pour l'obtenir.\\[10pt]
+%          {\footnotesize Publié par \textit{The Economist} depuis 1986 --- mi-sérieux, mi-amusant.}
+%       \end{column}
+%    \end{columns}
+% \end{frame}
+
+% \begin{frame}[t]{Indice Big Mac positif : une devise trop forte}
+%    \small
+%    \textbf{Exemple fictif :} un Big Mac coûte \textbf{7,50\,\$CAD} au Canada et \textbf{5\,\$USD} aux É.-U.
+%    \vspace{0.2cm}
+%    \begin{enumerate}
+%       \setlength\itemsep{0.2cm}
+%       \item Au taux du marché, 1\,\$CAD = 0,80\,\$USD. Le Big Mac canadien coûte donc:
+%       \begin{equation*}
+%          7,50\,\$\text{CAD} \times \frac{0,80\,\$\text{USD}}{\$\text{CAD}} = 6,00\,\$\text{USD}.
+%       \end{equation*}
+%       \item Il est 20\,\% plus cher que le Big Mac américain : l'indice vaut +20\,\%.
+%       \item Pour coûter 5\,\$USD, il faudrait que 1\,\$CAD ne vaille plus que 0,67\,\$USD : le dollar canadien devrait \textbf{se déprécier}.
+%    \end{enumerate}
+%    \vspace{-0.1cm}
+%    \begin{keyinsight}[L'intuition]
+%       Si égaliser les prix exige une \textbf{dépréciation}, la devise est \textbf{surévaluée}.
+%    \end{keyinsight}
+%    \vspace{0.05cm}
+%    {\footnotesize\color{HECgray}Un repère de PPA : les écarts de salaires, de loyers et de taxes comptent aussi.\par}
+% \end{frame}
+
+\begin{frame}[t]{PIB réel vs.\ PIB réel par habitant}
+   \small
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item Le \textbf{PIB réel} mesure la taille totale de l'économie
+      \item Le \textbf{PIB réel par habitant} mesure le niveau de vie moyen
+   \end{itemize}
+   \vspace{0.1cm}
+   \begin{bizimplication}[Stratégie de marché]
+      \small Vous vendez des sacs à main Hermès (luxe). Viser un pays au PIB élevé ou au PIB par habitant élevé\,? Et si vous êtes COSTCO (biens abordables à faibles marges)\,?
+   \end{bizimplication}
+   \vspace{0.1cm}
+   \begin{bizimplication}[Rémunération]
+      \small Vos employés demandent une hausse car \guillemotleft~l'économie croît~\guillemotright. Le PIB a progressé de 15\,\% en 10 ans. Bon argument pour de meilleurs salaires\,?
+   \end{bizimplication}
+\end{frame}
+
+\begin{frame}{Le Canada suit le rythme des États-Unis\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{gdp_canada_usa.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Jusqu'à ce qu'on ajuste pour la démographie\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{gdp_per_capita_canada_usa.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{PIB vs.\ PIB par habitant à travers le monde}
+   \vspace{-0.2cm}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth, height=0.78\textheight, keepaspectratio]{gdp_vs_gdp_per_capita.pdf}
+   \end{figure}
+   \vspace{-0.3cm}
+   \footnotesize Grande économie $\neq$ population riche. L'Inde a un PIB massif mais un PIB par habitant modeste.
+\end{frame}
+
+\begin{frame}[t]{PIB vs.\ revenu national brut (RNB)}
+   \small
+   \begin{defbox}[PIB vs.\ RNB]
+      \textbf{PIB} = production sur le \textit{territoire} (peu importe qui perçoit les revenus) \\[3pt]
+      \textbf{RNB} = revenu des \textit{résidents} (peu importe où la production a lieu)
+   \end{defbox}
+   \vspace{0.05cm}
+   \footnotesize
+   \begin{itemize}
+      \setlength\itemsep{0.05cm}
+      \item PIB $>$ RNB $\Rightarrow$ des profits quittent le pays (ex.\ filiales étrangères)
+      \item PIB $<$ RNB $\Rightarrow$ des revenus entrent (ex.\ envois de fonds des expatriés)
+      \item Pour la plupart des pays, PIB $\approx$ RNB
+   \end{itemize}
+   \vspace{0.1cm}
+   \begin{bizimplication}
+      \footnotesize Si vous évaluez le \textbf{pouvoir d'achat} d'un marché, le RNB par habitant est souvent plus révélateur que le PIB par habitant.
+   \end{bizimplication}
+\end{frame}
+
+\begin{frame}{L'économie des farfadets}
+   \begin{figure}
+      \centering
+      \includegraphics[height=0.75\textheight, keepaspectratio]{gdp_gni_ratio.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Aperçu du cours et logistique}
+      \item {\color{gray!50}Mesurer l'économie : le PIB}
+      \item {\color{gray!50}Comparer le PIB dans le temps}
+      \item {\color{gray!50}Comparer le PIB entre pays}
+      \item \textbf{Au-delà du PIB}
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Au-delà du PIB}
+% ============================================================================
+
+\begin{frame}[t]{Tout ce qui est comptable sauf ce qui compte\,?}
+   \small
+   Le PIB est utile mais incomplet. Il omet :
+   \vspace{0.25cm}
+   \begin{itemize}
+      \setlength\itemsep{0.25cm}
+      \item \textbf{Inégalités :} le PIB peut croître même si la majorité s'appauvrit
+      \item \textbf{Loisir :} travailler 80h/sem.\ augmente le PIB, peut-être pas le bien-être
+      \item \textbf{Santé :} espérance de vie, santé mentale, morbidité
+      \item \textbf{Environnement :} pollution, épuisement des ressources, climat
+      \item \textbf{Liberté politique :} démocratie, droits de la personne, corruption
+      \item \textbf{Sécurité :} criminalité, conflits, terrorisme
+      \item \textbf{Autres dimensions\,?}
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{}
+   \small
+   \begin{quotation}
+      Our gross national product, now, is over \$800 billion dollars a year, but that gross national product–if we judge the United States of America by that–that gross national product counts air pollution and cigarette advertising, and ambulances to clear our highways of carnage. It counts special locks for our doors and the jails for the people who break them. It counts the destruction of the redwood and the loss of our natural wonder in chaotic sprawl. It counts napalm and counts nuclear warheads and armored cars for the police to fight the riots in our cities. It counts Whitman's rifle and Speck's knife, and the television programs which glorify violence in order to sell toys to our children. Yet the gross national product does not allow for the health of our children, the quality of their education or the joy of their play. It does not include the beauty of our poetry or the strength of our marriages, the intelligence of our public debate or the integrity of our public officials. It measures neither our wit nor our courage, neither our wisdom nor our learning, neither our compassion nor our devotion to our country, it measures everything in short, except that which makes life worthwhile. And it can tell us everything about America except why we are proud that we are Americans.
+      \mbox{}\hfill{\scriptsize\textcolor{HECgray}{Robert F. Kennedy, 1968}}
+   \end{quotation}
+\end{frame}
+
+\begin{frame}{Indice de développement humain (IDH)}
+   Indice développé par l'ONU avec trois ingrédients :
+   \vspace{0.15cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item \textbf{Santé :} espérance de vie à la naissance
+      \item \textbf{Éducation :} scolarité moyenne (adultes) + scolarité attendue (enfants)
+      \item \textbf{Niveau de vie :} RNB par habitant (ajusté en PPA)
+   \end{itemize}
+   \vspace{0.5cm}
+   Quels sont les \textbf{avantages et inconvénients} vs.\ le PIB par habitant\,?
+   \vspace{0.15cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item Capte plus de dimensions du bien-être, pas seulement le revenu
+      \item Pondération et échelle arbitraires
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{IDH vs.\ PIB par habitant}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{hdi_vs_gdp_per_capita.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Au-delà du PIB : Jones \& Klenow (2016)}
+   \small
+   \textbf{Idée clé :} le PIB par habitant omet des dimensions importantes du bien-être
+   \vspace{0.05cm}
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item Combien de conso. supp. faut-il aux É.-U.\ pour égaler le bien-être du pays $X$\,?
+      \item Intègre \textbf{consommation}, \textbf{espérance de vie}, \textbf{loisir} et \textbf{inégalités} en unités équiv.
+      \item Fondé sur la théorie économique, pas sur des pondérations ad hoc
+   \end{itemize}
+   \vspace{0.1cm}
+   \begin{keyinsight}[Résultats clés]
+      \vspace{-0.5cm}
+      \begin{itemize}
+         \setlength\itemsep{0.1cm}
+         \item \textbf{Europe de l'Ouest : bien-être plus proche des É.-U.\ que le PIB} \\
+         {\small Loisirs, longue vie, égalité}
+         \item \textbf{Pays pauvres : bien-être \textit{encore plus faible} que le PIB} \\
+         {\small Vie courte, faible conso./loisir, inégalités}
+      \end{itemize}
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{Au-delà du PIB : bien-être vs.\ PIB par habitant}
+   \begin{figure}
+      \centering
+      \includegraphics[width=\textwidth]{beyond_gdp.pdf}
+   \end{figure}
+   \vspace{-0.3cm}
+   \footnotesize Au-dessus de la droite à 45$^{\circ}$ $\to$ bien-être supérieur au PIB. En dessous $\to$ bien-être inférieur.
+\end{frame}
+
+\begin{frame}{}
+   \centering
+   \vspace{1.5cm}
+   {\Large\textbf{Qu'est-ce que vous retenez de cette séance\,?}}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Et pour la suite\,?}
+% ============================================================================
+
+\courseroadmap{1}
+
+\end{document}

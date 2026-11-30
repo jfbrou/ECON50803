@@ -1,14 +1,14 @@
-# ECON50803 -- Environnement macroéconomique (MBA, HEC Montréal)
+# ECON 50803 — Environnement macroéconomique (MBA, HEC Montréal)
 
 ## Next-semester working copy
 
 This checkout is the `next-semester` branch. Revise Sessions 1 and 2 here, in
-`Slides/S1/s1.tex` and `Slides/S2/s2.tex`, and build each PDF from its session directory. The sibling `ECON50803`
+`slides/s1/s1.tex` and `slides/s2/s2.tex`, and build each PDF from its session directory. The sibling `ECON50803`
 checkout on `main` is the official current-semester version: do not edit or
 build there as part of next-semester work.
 
 - Keep edited sources, regenerated figures, tables, and PDFs inside this
-  worktree. `Slides/Figures` is an independent directory, not a link to the
+  worktree. `slides/figures` is an independent directory, not a link to the
   official figures.
 - Preserve the main-only guards in `.github/workflows/build-slides.yml`.
   Never merge or push draft revisions to `main` until explicitly authorized.
@@ -16,7 +16,7 @@ build there as part of next-semester work.
   Do not edit the external sibling `latex-common` or `plot-common` repositories
   for draft work. The plotting helper may be imported read-only; implement any
   draft-specific adjustments here instead.
-- Ignored links in `Slides/Data` point to existing Dropbox source data. Treat
+- Ignored links in `slides/data` point to existing Dropbox source data. Treat
   them as read-only inputs. Put new or refreshed datasets in a separate Dropbox
   `ECON50803-next-semester` location and link them locally; never overwrite the
   current-semester source data through a shared link.
@@ -32,81 +32,13 @@ New MBA macroeconomics course taught in **French** by Professor Jean-Félix Brou
 - Updated to 2026 data and events
 - Combines MBA-level framing with undergraduate analytical depth
 
-## Course Structure
+## Course structure, paths and builds
 
-6 sessions (Vincent had 5 in 2025):
+Use [README.md](README.md) for the six current séance titles, the five exercise sets, term codes, lowercase paths, and compilation commands. The main decks are in `slides/s1/` through `slides/s6/`. Each deck reads the shared `slides/preamble.tex` and `slides/latexmkrc`. Exercise sources and both PDF editions are in `exercices/`.
 
-| Session | Topic | Vincent Session |
-|---------|-------|-----------------|
-| S1 | PIB, inflation, niveau de vie | Séance 1 |
-| S2 | Croissance de long terme | Séance 1 (part 4) + Séance 2 |
-| S3 | Marché du travail, inégalités, IA | Séance 2 + Séance 3 |
-| S4 | Monnaie, inflation, cycles | Séance 3 + Séance 4 |
-| S5 | Politique monétaire et budgétaire | Séance 4 + Séance 5 |
-| S6 | Marchés financiers, international | Séance 5 + Séance 6 |
+The five-theme closing roadmap in `slides/preamble.tex` deliberately uses the short S1 title « Mesurer l’économie ». S6 is a separate deck on international trade and the open economy. Match the titles on the exercise covers to the full titles in the decks.
 
-## File Structure
-
-```
-ECON50803/
-├── AGENTS.md              # This file
-├── Slides/
-│   ├── preamble.tex       # Shared Beamer template (all sessions import this)
-│   ├── Figures/            # All figures (French labels) + static images + logos/
-│   ├── Tables/             # Shared tables directory
-│   ├── Data/               # Shared data files (e.g., tariff_data.xlsx)
-│   ├── S1/
-│   │   ├── s1.tex          # Session 1 slides
-│   │   └── figures_s1.py   # Figure generation script (outputs to Figures/)
-│   ├── S2/
-│   │   ├── s2.tex          # Session 2 slides
-│   │   └── figures_s2.py   # Figure generation script (outputs to Figures/)
-│   ├── S3/
-│   │   ├── s3.tex          # Session 3 slides
-│   │   └── figures_s3.py   # Figure generation script (outputs to Figures/)
-│   ├── S4/ … S6/           # Sessions 4-6 (to be created)
-├── Exercices/
-│   ├── exercices_preamble.tex       # Shared preamble (commands, styling, answer toggle)
-│   ├── exercices_s1.tex             # Session 1 exercises
-│   ├── exercices_s1.pdf             # Compiled (without solutions)
-│   ├── exercices_s1_solutions.pdf   # Compiled (with solutions)
-│   ├── exercices_s2.tex … s5.tex    # Sessions 2-5 exercises
-│   └── Nicolas Vincent/             # Vincent's past exercises/exams (git-ignored)
-├── Articles/                        # Supplementary reading PDFs
-├── .github/workflows/
-│   └── build-slides.yml             # CI: compile slides + deploy to GitHub Pages
-```
-
-## Compilation
-
-Each slide session compiles independently from its session directory:
-
-```bash
-cd Slides/S1 && pdflatex s1.tex
-```
-
-Exercise handouts compile from the Exercices/ directory:
-
-```bash
-cd Exercices && pdflatex exercices_s1.tex                                          # without solutions
-cd Exercices && pdflatex -jobname=exercices_s1_solutions "\def\showanswers{1}\input{exercices_s1.tex}"  # with solutions
-```
-
-All exercise `.tex` files include `% !TEX root` magic comments for VS Code LaTeX Workshop compatibility.
-
-Build artifacts (`.aux`, `.log`, `.nav`, `.out`, `.snm`, `.toc`, `.fls`, `.fdb_latexmk`) are git-ignored.
-
-## GitHub Pages
-
-**URL:** https://jfbrou.github.io/ECON50803/
-
-The landing page is auto-generated by `.github/workflows/build-slides.yml` on every push to `main`. It:
-1. Compiles all slide sessions from LaTeX source
-2. Collects pre-compiled exercise PDFs from `Exercices/`
-3. Collects article PDFs from `Articles/`
-4. Generates a landing page with sections: Diapositives, Exercices (with inline solution links), Articles
-
-Exercise PDFs must be committed pre-compiled (the CI does not compile them).
+GitHub Pages builds on pushes to `main`. Its workflow compiles all six decks and passes the fresh output to `.github/pages/build.py`. The public collection includes the ten precompiled exercise PDFs, the labelled articles, and both distributed project URLs. Local assessments, reference archives and draft fiches are private. Keep existing Dropbox targets and their local exclusions when moving inputs.
 
 ## Nicolas Vincent's 2025 Slides (Reference Material)
 
@@ -175,7 +107,7 @@ Exercise PDFs must be committed pre-compiled (the CI does not compile them).
 - Use `\small` or `\footnotesize` when content is dense
 - Placeholder figures use gray `tcolorbox` with `arc=8pt` (rounded corners) and a centered italic label
 - Footer shows "ECON 50803 | Environnement macroéconomique" + slide number
-- `\graphicspath{{../Figures/}}` -- Set in preamble
+- `\graphicspath{{../figures/}}` -- Set in preamble
 - TODO comments mark figure placeholders that need actual images
 
 ## How to Adapt Vincent's Slides for Each Session
@@ -208,7 +140,9 @@ Exercise PDFs must be committed pre-compiled (the CI does not compile them).
 - Course logistics slides (grading, ZoneCours) -- handle these separately
 - Redundant agenda slides between each sub-section
 
-## Session-Specific Notes
+## Adaptation history
+
+The following counts and descriptions record earlier teaching versions. The README lists the current deliverables.
 
 ### Session 1 (completed)
 - 79 pages, covers GDP + inflation + living standards + 2026 landscape
@@ -259,10 +193,10 @@ Exercise PDFs must be committed pre-compiled (the CI does not compile them).
 | Vincent S3 sl.1-40 (growth/productivity) | In Vincent's S3 | Already covered in our S2 | Clean separation: growth in S2, labor in S3 |
 
 ### Session 4 (completed)
-- 62 pages, 4 sections covering business cycles + AD-AS model + recession anatomy
+- 62 pages, 4 sections covering business cycles + DA-OA model + recession anatomy
 - Section 1: Cyclical facts — GDP growth, unemployment, confidence, yield curve, Phillips curve
 - Section 2: Trend and fluctuations — HP filter, output gap, potential GDP
-- Section 3: AD-AS model — aggregate demand, aggregate supply, equilibrium, shifts, demand vs supply shocks
+- Section 3: DA-OA model — aggregate demand, aggregate supply, equilibrium, shifts, demand vs supply shocks
 - Section 4: Anatomy of a recession — spark/transmission/fuel/firewall framework, COVID case study, Iran oil shock (2026) case study
 - 14 matplotlib figures generated by `figures_s4.py`
 - Ends with promise: "Séance 5 : Politique monétaire et budgétaire"
@@ -283,7 +217,7 @@ Exercise PDFs must be committed pre-compiled (the CI does not compile them).
 
 | What | Vincent | Our version | Why |
 |------|---------|-------------|-----|
-| AD-AS in S5 | 18 slides (sl.6-24) | Skipped entirely | Already covered in our S4 |
+| DA-OA in S5 | 18 slides (sl.6-24) | Skipped entirely | Already covered in our S4 |
 | Pandemic case study in S5 | Full replay | Brief callback only | S4 has the full version |
 | Phillips curve | Absent | 2 slides (SR + LR) | Key concept for understanding MP limits |
 | Taylor rule | Absent | 1 slide, intuition only | Helps students understand systematic MP |
@@ -296,9 +230,9 @@ Exercise PDFs must be committed pre-compiled (the CI does not compile them).
 | American Rescue Plan | Absent | 1 slide | Most debated fiscal expansion in recent history |
 | Iran oil shock | Absent | Callback from S4 | Illustrates supply shock dilemma for policy |
 
-### Session 6 (to be created)
-- Review Vincent's slides for the corresponding session
-- Follow the same template and conventions as S1-S5
+### Session 6
+
+- The deck covers trade openness, saving and investment, global imbalances, tariffs and geoeconomics. Its source and PDF are in `slides/s6/`.
 
 ## Exercise Handouts
 
