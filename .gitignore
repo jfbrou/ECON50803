@@ -1,3 +1,7 @@
+# Local publication and LaTeX work directories
+/_site/
+/build/
+
 # macOS
 .DS_Store
 
@@ -15,26 +19,24 @@
 *.blg
 *.vrb
 
-# Evaluations (exams, quizzes, grades)
-Evaluations/
-Resources/
-
-# Resources
-Resources/*
-Exercices/Nicolas Vincent/
+# Private course materials and unpublished reference sheets
+/evaluations/
+/resources/
+/notes/fiche_s[34]_chocs.*
+/exercices/nicolas vincent/
 
 # Large data files
-Slides/Data/PatentSimilarityImportanceBreakthrough_forPost2022.csv
+slides/data/PatentSimilarityImportanceBreakthrough_forPost2022.csv
 
 # Python
-__pycache__/
+__pycache__
 *.h5
 
 # Environment
 .env
 
 # Local cache for historical Session 3 figures
-/Slides/Data/s3_closed_economy_shocks.csv
+/slides/data/s3_closed_economy_shocks.csv
 
 # Local copy of the public Econvitals figure data
-/Slides/Data/s3_ai_furman_*.csv
+/slides/data/s3_ai_furman_*.csv

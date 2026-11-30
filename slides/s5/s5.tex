@@ -1,0 +1,1679 @@
+\documentclass[aspectratio=169]{beamer}
+\input{../preamble.tex}
+\showexamtagstrue
+
+\title{Politique monétaire et budgétaire}
+\author{Jean-Félix Brouillette}
+\date{Séance 5}
+
+% Match the DA-OA axes and label margins in the Session 4 diagrams.
+\tikzset{
+   s5 policy diagram/.style={
+      x={6.15cm / 9}, y={4.85cm / 6},
+      execute at begin picture={
+         \path[use as bounding box] (-0.60cm,-0.45cm) rectangle (6.60cm,5.30cm);
+      }
+   }
+}
+
+\begin{document}
+
+% ============================================================================
+\titleframe
+% ============================================================================
+
+% --- Opening hook: newspaper headlines ---
+{
+\setbeamertemplate{footline}{}
+\begin{frame}{Les décideurs face à la tempête}
+   \begin{tikzpicture}[remember picture, overlay,
+      every node/.append style={yshift={-0.2cm - 0.35cm * \hlrow}}]
+      \setcounter{newshl}{0}
+      \newsheadline[wsj]{The Wall Street Journal}{\href{https://www.wsj.com/economy/central-banking/bank-of-canada-raised-rates-to-mitigate-inflation-risk-minutes-say-1bece759}{\guillemotleft~Bank of Canada Raised Rates to Mitigate Inflation Risk, Minutes Say~\guillemotright}}
+      \newsheadline[bloomberg]{Bloomberg}{\href{https://www.advisorhub.com/fed-minutes-show-almost-all-officials-expect-more-rate-hikes/}{\guillemotleft~Fed Minutes Show Almost All Officials Expect More Rate Hikes~\guillemotright}}
+      \newsheadline[globeandmail]{The Globe and Mail}{\href{https://www.theglobeandmail.com/business/article-carney-tax-mega-deduction-investment-summit/}{\guillemotleft~Ottawa plans ‘mega deduction’ tax incentive to spur investment~\guillemotright}}
+      \newsheadline[reuters]{Reuters}{\href{https://www.investing.com/news/economy-news/us-starts-2027-fiscal-year-with-record-october-budget-deficit-of-404-billion-5023006}{\guillemotleft~US starts 2027 fiscal year with record October budget deficit of \$404 billion~\guillemotright}}
+      \newsheadline[ledevoir]{Le Devoir}{\href{https://www.ledevoir.com/economie/1025279/inflation-stagne-3-1-octobre-canada}{\guillemotleft~L’inflation a stagné à 3,1\,\% en octobre au Canada~\guillemotright}}
+      \newsheadline[washpost]{The Washington Post}{\href{https://www.washingtonpost.com/business/2026/11/16/inflation-warsh-ai-federal-reserve/5c1170ba-e1e2-11f1-a99e-b3e3805c6b8b_story.html}{\guillemotleft~Fed Chairman Warsh grapples with AI’s potential economic impact, steers clear of its inflation risk~\guillemotright}}
+   \end{tikzpicture}
+\end{frame}
+}
+
+\begin{frame}{Un instrument puissant\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{overnight_rate_ca.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{\ldots qui touche tout le monde}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{overnight_vs_mortgage.pdf}
+   \end{figure}
+\end{frame}
+
+% ============================================================================
+% PLAN
+% ============================================================================
+
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item \textbf{Pourquoi combattre les récessions\,?}
+      \item La politique monétaire conventionnelle
+      \item Défis et limites de la politique monétaire
+      \item La politique monétaire non conventionnelle
+      \item La politique budgétaire et la dette publique
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Pourquoi combattre les récessions\,?}
+% ============================================================================
+
+\begin{frame}[t]{Pourquoi ne pas laisser les prix faire leur boulot\,?}\examtag
+   \footnotesize
+   \vspace{0.25cm}
+   \begin{columns}[T]
+      \begin{column}{0.45\textwidth}
+         \textbf{\textcolor{HECnavy}{Récession} ($Y < Y_{\text{POT}}$)}
+         \vspace{0.05cm}
+         \begin{enumerate}
+            \setlength\itemsep{0.05cm}
+            \item Chômage élevé
+            \item Travailleurs abondants
+            \item Baisse des salaires nominaux
+            \item Baisse des coûts de production
+            \item Hausse des profits et de l'offre
+            \item[\textcolor{HECnavy}{$\to$}] \textbf{L’OA se déplace vers la droite}
+         \end{enumerate}
+      \end{column}
+      \begin{column}{0.45\textwidth}
+         \textbf{\textcolor{HECcoral}{Surchauffe} ($Y > Y_{\text{POT}}$)}
+         \vspace{0.05cm}
+         \begin{enumerate}
+            \setlength\itemsep{0.05cm}
+            \item Chômage faible
+            \item Travailleurs rares
+            \item Hausse des salaires nominaux
+            \item Hausse des coûts de production
+            \item Baisse des profits et de l'offre
+            \item[\textcolor{HECcoral}{$\to$}] \textbf{L’OA se déplace vers la gauche}
+         \end{enumerate}
+      \end{column}
+   \end{columns}
+   \vspace{0.1cm}
+   \begin{keyinsight}
+      Le déplacement de la courbe d’\textbf{offre agrégée à court terme (OA)} ramène la production à $Y_{\text{POT}}$. Alors pourquoi intervenir\,? Parce que cet ajustement a un \textbf{coût} --- voyons lequel.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Pourquoi ne pas laisser la nature guérir d'elle-même\,?}\examtag
+   \vspace{0.2cm}
+   \begin{columns}[T]
+      \begin{column}{0.47\textwidth}
+         \textbf{\textcolor{HECnavy}{L'ajustement est lent}}
+         \vspace{0.15cm}
+         \begin{itemize}
+            \setlength\itemsep{0.15cm}
+            \item Prix : durée moyenne de 8 mois
+            \item Salaires : durée moyenne d'1 an
+            \item Ajustement complet : \textbf{2 à 3 ans}
+         \end{itemize}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+         \textbf{\textcolor{HECcoral}{Les récessions sont coûteuses}}
+         \vspace{0.15cm}
+         \begin{itemize}
+            \setlength\itemsep{0.15cm}
+            \item Chômage massif, faillites
+            \item Hystérèse : effets \textbf{permanents}
+            \item La perte d’emploi nuit à la santé\\[-1pt]
+                  \hfill{\scriptsize\textcolor{HECgray}{\href{https://doi.org/10.1162/qjec.2009.124.3.1265}{Sullivan et von Wachter (2009)}}}
+         \end{itemize}
+      \end{column}
+   \end{columns}
+   \vspace{0.22cm}
+   \begin{keyinsight}[Diplômer en récession]
+      Les diplômés qui entrent sur le marché du travail en récession subissent des revenus initiaux inférieurs de \textbf{10 à 20\,\%}, un écart qui met \textbf{8 à 15 ans} à se refermer.\\
+      \mbox{}\hfill{\scriptsize\textcolor{HECgray}{Oreopoulos et al.\ (\textit{AEJ: Applied}, 2012)\,; Schwandt \& von Wachter (\textit{JLE}, 2019)}}
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Deux institutions, deux leviers}\examtag
+   \vspace{0.3cm}
+   \begin{columns}[T]
+      \begin{column}{0.47\textwidth}
+         \centering
+         \textcolor{HECnavy}{\large\textbf{Politique monétaire}}\\[3pt]
+         \textcolor{HECgray}{Banque centrale}\\[8pt]
+         \small
+         \begin{itemize}
+            \setlength\itemsep{0.15cm}
+            \item Taux d'intérêt directeur
+            \item Décision rapide (8 annonces/an)
+            \item \textbf{Indépendante} du gouvernement
+            \item Agit sur la DA via $C$ et $I$
+         \end{itemize}
+      \end{column}
+      \begin{column}{0.06\textwidth}
+         \centering
+         \vspace{0.8cm}
+         {\Large\textcolor{HECgray}{vs.\,}}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+         \centering
+         \textcolor{HECgreen}{\large\textbf{Politique budgétaire}}\\[3pt]
+         \textcolor{HECgray}{Gouvernement}\\[8pt]
+         \small
+         \begin{itemize}
+            \setlength\itemsep{0.15cm}
+            \item Dépenses ($G$), impôts ($T$), transferts
+            \item Processus législatif (lent)
+            \item Décision \textbf{politique}
+            \item Agit sur la DA via $G$, $C$ et $I$
+         \end{itemize}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Pourquoi combattre les récessions\,?}
+      \item \textbf{La politique monétaire conventionnelle}
+      \item Défis et limites de la politique monétaire
+      \item La politique monétaire non conventionnelle
+      \item La politique budgétaire et la dette publique
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{La politique monétaire conventionnelle}
+% ============================================================================
+
+\begin{frame}[t]{2007--\,? : L'ère des banquiers centraux}
+   \begin{figure}
+      \centering
+      \begin{tikzpicture}
+         \node[rounded corners=8pt, inner sep=0pt, clip] {%
+            \includegraphics[width=0.95\textwidth]{central_bankers.png}%
+         };
+      \end{tikzpicture}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{La Banque du Canada : rôles}
+   \small
+   \vspace{0.2cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.25cm}
+      \item \textbf{Politique monétaire} --- maintenir l'inflation basse, stable et prévisible
+      \item \textbf{Stabilité financière} --- partenariat avec les organismes de réglementation
+      \item \textbf{Émission de la monnaie} --- conception/émission des billets (\$ numérique\,?)
+      \item \textbf{Gestion financière} --- trésorier du gouv. fédéral (services bancaires)
+      \item \textbf{Systèmes de paiement} --- supervision de l'infrastructure de paiement
+   \end{enumerate}
+   \vspace{0.1cm}
+   \begin{keyinsight}[Indépendance]
+      La BdC est une institution publique \textbf{indépendante} du gouvernement sur le plan opérationnel (objectifs clairs). C'est cette indépendance qui fonde sa \textbf{crédibilité}.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{Un objectif clair et mesurable : cible d'inflation de 2\,\%}\examtag
+   \small
+   \begin{defbox}[Entente BdC--Gouvernement]
+      Cible de \textbf{2\,\%} d'inflation (depuis 1991), avec une fourchette de \textbf{1 à 3\,\%}. Renouvelée tous les 5 ans (dernière fois en 2021).
+   \end{defbox}
+   \vspace{0.25cm}
+   \textbf{Et ailleurs dans le monde\,?}
+   \vspace{0.1cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item Réserve fédérale (États-Unis) : \guillemotleft~plein emploi et stabilité des prix~\guillemotright
+      \item Banque centrale européenne (zone euro) : cible d'inflation (2 \%)
+      \item Banque populaire de Chine : prix, croissance, et stabilité de la devise
+   \end{itemize}
+\end{frame}
+
+{
+\setbeamertemplate{footline}{}
+\begin{frame}{Les taux directeurs font les manchettes}
+   \begin{tikzpicture}[remember picture, overlay,
+      every node/.append style={yshift={-0.2cm - 0.35cm * \hlrow}}]
+      \setcounter{newshl}{0}
+      \newsheadline[lapresse]{La Presse}{\href{https://www.lapresse.ca/affaires/economie/2026-10-28/premiere-hausse-en-trois-ans/la-banque-du-canada-augmente-son-taux-directeur.php}{\guillemotleft~La Banque du Canada augmente son taux directeur~\guillemotright}}
+      \newsheadline[washpost]{The Washington Post}{\href{https://www.washingtonpost.com/business/2026/10/28/federal-reserve-held-interest-rates-steady/}{\guillemotleft~Federal Reserve holds interest rates steady~\guillemotright}}
+      \newsheadline[reuters]{Reuters}{\href{https://www.investing.com/news/economy-news/ecb-keeps-rates-unchanged-but-points-to-mounting-inflation-risk-4983925}{\guillemotleft~ECB keeps rates unchanged but points to mounting inflation risk~\guillemotright}}
+      \newsheadline[ft]{Financial Times}{\href{https://getchip.uk/knowledge-hub/bank-of-england-raises-interest-rates-to-4-in-bid-to-tame-inflation}{\guillemotleft~Bank of England raises interest rates to 4\% in bid to tame inflation~\guillemotright}}
+      \newsheadline[bloomberg]{Bloomberg}{\href{https://www.bloomberg.com/news/articles/2026-11-17/rba-raised-rates-as-price-risks-remained-to-upside-minutes-show}{\guillemotleft~RBA Raised Rates as Price Risks Remained to Upside, Minutes Show~\guillemotright}}
+      \newsheadline[wsj]{The Wall Street Journal}{\href{https://www.wsj.com/pro/central-banking/bank-of-mexico-cuts-benchmark-interest-rate-in-split-decision-4d430430}{\guillemotleft~Bank of Mexico Cuts Benchmark Interest Rate in Split Decision~\guillemotright}}
+   \end{tikzpicture}
+\end{frame}
+}
+
+\begin{frame}[t]{L'instrument : le taux directeur}\examtag
+   \small
+   \vspace{0.15cm}
+   \begin{defbox}[Taux directeur (taux à un jour)]
+      Taux auquel les banques commerciales s'échangent des fonds pour \textbf{24h}.
+   \end{defbox}
+   \vspace{0.05cm}
+   \begin{itemize}
+      \setlength\itemsep{0.12cm}
+      \item La BdC annonce une \textbf{cible} pour ce taux, 8 fois par année (dates fixes)
+      \item Elle l'atteint en ajustant l'\textbf{offre de liquidités} dans le système bancaire
+      \item Depuis la décision du 28 octobre 2026, la cible est de \textbf{2,50\,\%}.
+   \end{itemize}
+   \vspace{0.05cm}
+   \begin{bizimplication}
+      Quand la BdC baisse le taux, votre marge de crédit coûte moins cher \textbf{le lendemain}. L'hypothèque suit en quelques semaines (propagation).
+   \end{bizimplication}
+\end{frame}
+
+% --- Bank circle TikZ command (reused on two slides) ---
+\newcommand{\bankcircle}{%
+   \begin{tikzpicture}[scale=0.9,
+      bank/.style={rectangle, rounded corners=6pt, draw=HECnavy!40,
+                   fill=HECnavy!10, minimum width=1.6cm, minimum height=0.7cm,
+                   align=center, font=\small\bfseries, text=HECnavy, inner sep=4pt}]
+      % Circle path (radius=2.0cm)
+      \draw[HECnavy!25, thick] (0,0) circle (2.0cm);
+      % Center label
+      \node[font=\footnotesize, text=HECgray, align=center] at (0,0) {Taux à\\un jour};
+      % 6 banks at 60° intervals (starting from top)
+      \node[bank] (rbc)  at (90:2.6cm)  {RBC};
+      \node[bank] (td)   at (30:2.6cm)  {TD};
+      \node[bank] (bmo)  at (330:2.6cm) {BMO};
+      \node[bank] (bn)   at (270:2.6cm) {BN};
+      \node[bank] (cibc) at (210:2.6cm) {CIBC};
+      \node[bank] (desj) at (150:2.6cm) {Desj.};
+   \end{tikzpicture}%
+}
+
+\begin{frame}[t]{Le marché interbancaire à un jour}\examtag
+   \small
+   \begin{columns}[T]
+      \begin{column}{0.53\textwidth}
+         \vspace{0.1cm}
+         \begin{defbox}[Taux à un jour]
+            \footnotesize\raggedright
+            Taux d’intérêt sur les prêts d’une nuit entre banques. Il varie avec l’offre et la demande de \textbf{liquidités}.
+         \end{defbox}
+         \vspace{0.08cm}
+         \begin{keyinsight}[Un jour de paie]
+            \footnotesize\raggedright
+            Une entreprise cliente de TD paie ses employés qui ont un compte chez RBC.
+
+            \vspace{0.12cm}
+            TD doit verser \textbf{3~M\$} à RBC, mais ne dispose que de \textbf{2~M\$} de liquidités. BMO peut lui prêter le \textbf{million manquant} pour la nuit.
+         \end{keyinsight}
+      \end{column}
+      \begin{column}{0.44\textwidth}
+         \centering
+         \vspace{0.2cm}
+         \bankcircle
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Politique monétaire \textcolor{HECgreen}{expansionniste}}\examtag
+   \small
+   \centering
+   \vspace{0.15cm}
+   \begin{tikzpicture}[scale=1.2,
+      bank/.style={rectangle, rounded corners=6pt, draw=HECnavy!40,
+                   fill=HECnavy!10, minimum width=1.4cm, minimum height=0.65cm,
+                   align=center, font=\small\bfseries, text=HECnavy, inner sep=3pt}]
+      % BdC box (left)
+      \node[rectangle, rounded corners=8pt, draw=HECcoral, line width=1pt,
+            fill=HECcoral!12, minimum width=2.6cm, minimum height=1.4cm,
+            align=center, font=\small\bfseries, text=HECcoral]
+            (bdc) at (-5.0,0) {Banque du\\Canada};
+      % Top arrow: liquidités BdC → banks (green, right)
+      \draw[-{Stealth[length=7pt]}, HECgreen, very thick]
+            ([yshift=5pt]bdc.east) -- ++(3.0,0)
+            node[midway, above=3pt, font=\footnotesize, text=HECgreen]
+            {Liquidités (\$)};
+      % Bottom arrow: achat d'obligations banks → BdC (HECnavy, left)
+      \draw[-{Stealth[length=7pt]}, HECnavy!60, very thick]
+            ([yshift=-5pt]bdc.east) ++(3.0,0) -- ([yshift=-5pt]bdc.east)
+            node[midway, below=3pt, font=\footnotesize, text=HECnavy!60]
+            {Achat d'obligations};
+      % Bank circle (right)
+      \draw[HECnavy!25, thick] (1.8,0) circle (1.8cm);
+      \node[font=\small\bfseries, text=HECgreen, align=center] at (1.8,0.15) {Taux à un jour};
+      \node[font=\Large\bfseries, text=HECgreen] at (1.8,-0.45) {$\downarrow$};
+      \node[bank] at ($(1.8,0)+(90:2.35cm)$)  {RBC};
+      \node[bank] at ($(1.8,0)+(30:2.35cm)$)  {TD};
+      \node[bank] at ($(1.8,0)+(330:2.35cm)$) {BMO};
+      \node[bank] at ($(1.8,0)+(270:2.35cm)$) {BN};
+      \node[bank] at ($(1.8,0)+(210:2.35cm)$) {CIBC};
+      \node[bank] at ($(1.8,0)+(150:2.35cm)$) {Desj.};
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{Politique monétaire \textcolor{HECcoral}{restrictive}}\examtag
+   \small
+   \centering
+   \vspace{0.15cm}
+   \begin{tikzpicture}[scale=1.2,
+      bank/.style={rectangle, rounded corners=6pt, draw=HECnavy!40,
+                   fill=HECnavy!10, minimum width=1.4cm, minimum height=0.65cm,
+                   align=center, font=\small\bfseries, text=HECnavy, inner sep=3pt}]
+      % BdC box (left)
+      \node[rectangle, rounded corners=8pt, draw=HECcoral, line width=1pt,
+            fill=HECcoral!12, minimum width=2.6cm, minimum height=1.4cm,
+            align=center, font=\small\bfseries, text=HECcoral]
+            (bdc) at (-5.0,0) {Banque du\\Canada};
+      % Top arrow: vente d'obligations BdC → banks (HECnavy, right)
+      \draw[-{Stealth[length=7pt]}, HECnavy!60, very thick]
+            ([yshift=5pt]bdc.east) -- ++(3.0,0)
+            node[midway, above=3pt, font=\footnotesize, text=HECnavy!60]
+            {Vente d'obligations};
+      % Bottom arrow: liquidités banks → BdC (coral, left)
+      \draw[-{Stealth[length=7pt]}, HECcoral, very thick]
+            ([yshift=-5pt]bdc.east) ++(3.0,0) -- ([yshift=-5pt]bdc.east)
+            node[midway, below=3pt, font=\footnotesize, text=HECcoral]
+            {Liquidités (\$)};
+      % Bank circle (right)
+      \draw[HECnavy!25, thick] (1.8,0) circle (1.8cm);
+      \node[font=\small\bfseries, text=HECcoral, align=center] at (1.8,0.15) {Taux à un jour};
+      \node[font=\Large\bfseries, text=HECcoral] at (1.8,-0.45) {$\uparrow$};
+      \node[bank] at ($(1.8,0)+(90:2.35cm)$)  {RBC};
+      \node[bank] at ($(1.8,0)+(30:2.35cm)$)  {TD};
+      \node[bank] at ($(1.8,0)+(330:2.35cm)$) {BMO};
+      \node[bank] at ($(1.8,0)+(270:2.35cm)$) {BN};
+      \node[bank] at ($(1.8,0)+(210:2.35cm)$) {CIBC};
+      \node[bank] at ($(1.8,0)+(150:2.35cm)$) {Desj.};
+   \end{tikzpicture}
+\end{frame}
+
+% Banque du Canada, décision du 28 octobre 2026, en vigueur le 29 octobre.
+% https://www.banqueducanada.ca/2026/10/fad-communique-2026-10-28/
+\begin{frame}{Le système de plancher}\examtag
+   \centering
+   \begin{tikzpicture}[scale=0.9]
+      % Light shading for the 30 pb band
+      \fill[HECnavy!5] (0,2.5) rectangle (8.0,5.0);
+      % Bank rate (ceiling)
+      \draw[HECcoral, very thick] (0,5.0) -- (8.0,5.0);
+      \node[right, font=\footnotesize, HECcoral] at (8.0,5.0) {Taux d'escompte (2,75\,\%)};
+      % Target rate -- 5 pb above deposit rate
+      \draw[HECnavy, very thick, dashed] (0,2.92) -- (8.0,2.92);
+      \node[right, font=\footnotesize\bfseries, HECnavy] at (8.0,2.92) {Taux cible (2,50\,\%)};
+      % Deposit rate (the floor)
+      \draw[HECgreen, very thick] (0,2.5) -- (8.0,2.5);
+      \node[right, font=\footnotesize, HECgreen] at (8.0,2.5) {Taux de dépôt (2,45\,\%)};
+      % Spread annotation
+      \draw[{Stealth}-{Stealth}, thick, HECgray] (-0.5,2.5) -- (-0.5,5.0);
+      \node[left, font=\footnotesize, HECgray] at (-0.5,3.75) {30 pb};
+      % Explanation
+      \node[font=\footnotesize, HECgray, align=center, text width=9cm] at (4.0,1.0) {Le taux à un jour reste dans la fourchette\\ car aucune banque n'emprunte au-dessus ni ne dépose en dessous};
+      % Axes
+      \draw[econaxis] (0,0) -- (9,0);
+      \draw[econaxis] (0,0) -- (0,5.8) node[above, font=\small] {Taux d'intérêt};
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}{Le taux directeur depuis 1996}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{overnight_rate_ca.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Du taux directeur aux taux du marché}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{transmission_taux.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Le mécanisme de transmission}\examtag
+   \centering
+   \vspace{0.1cm}
+   \begin{tikzpicture}[
+      box/.style={rectangle, rounded corners=8pt, draw=HECnavy, line width=0.8pt,
+                  fill=HEClightgray, minimum width=2.8cm, minimum height=1cm,
+                  align=center, font=\small, inner sep=5pt}]
+      % 4 nodes on an ellipse (wider horizontally)
+      \node[box] (td)  at (0, 2.6)  {Taux directeur};
+      \node[box] (tm)  at (3.8, 0)  {Taux du marché};
+      \node[box] (dep) at (0,-2.6)  {$C$, $I$, $NX$};
+      \node[box] (pib) at (-3.8, 0) {PIB $+$ inflation};
+      % Curved arrows (clockwise, bend left = outward curvature)
+      \draw[flowarrow] (td) to[bend left=25]
+         node[above right=-2pt, pointlabel, text=HECnavy] {Prêts, obligations} (tm);
+      \draw[flowarrow] (tm) to[bend left=25]
+         node[right=1pt, pointlabel, text=HECnavy] {Coût d'emprunt} (dep);
+      \draw[flowarrow] (dep) to[bend left=25]
+         node[below left=-2pt, pointlabel, text=HECnavy] {Demande agrégée} (pib);
+      % Feedback arrow (dashed, closes the loop)
+      \draw[flowarrow, HECgray, dashed] (pib) to[bend left=25]
+         node[left=1pt, pointlabel, text=HECgray] {Rétroaction} (td);
+      % Delay annotation
+      \node[font=\scriptsize, HECcoral, align=center] at (0,0) {Délai total : \textbf{6 à 8 trimestres}};
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{Politique expansionniste : le choc initial}\examtag
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
+            \draw[refline] (0,1.75) node[left, pointlabel] {$P_1$} -- (2.0833,1.75);
+            \draw[refline] (2.0833,1.75) -- (2.0833,0) node[below, pointlabel] {$Y_1$};
+            \draw[original] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECgray] {DA};
+            \draw[demand, HECnavy] (0,3) -- (5,0)
+               node[below, curvelabel, text=HECnavy] {DA$'$};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA};
+            \draw[shiftarrow, HECnavy] (4.3367,1.3) -- (3.1633,1.3);
+            \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (2.0833,1.75) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{warning}[Court terme (CT)]
+            \small\raggedright
+            La DA se déplace vers la gauche. La production et les prix baissent. Le PIB passe sous son potentiel ($Y_1 < Y_{\text{POT}}$).
+         \end{warning}
+         {\footnotesize\textcolor{HECgray}{La banque centrale peut intervenir pour accélérer la reprise.}}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Politique expansionniste : la réponse de la BdC}\examtag
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,1.75) node[left, pointlabel] {$P_1$} -- (2.0833,1.75);
+            \draw[refline] (2.0833,1.75) -- (2.0833,0) node[below, pointlabel] {$Y_1$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
+            \draw[original] (0,3) -- (5,0)
+               node[below, curvelabel, text=HECgray] {DA$'$};
+            \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECnavy] {DA$''$};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA};
+            \draw[shiftarrow, HECnavy] (3.1633,1.3) -- (4.3367,1.3);
+            \filldraw[eqpoint=HECgray] (2.0833,1.75) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Baisse du taux directeur]
+            \small\raggedright
+            Le crédit coûte moins cher. $C$, $I$ et $NX$ augmentent, ce qui déplace la DA vers la droite.
+         \end{bizimplication}
+         \begin{keyinsight}[Retour au potentiel]
+            \small\raggedright
+            Le PIB revient à son potentiel et l’inflation à sa cible avant que les salaires ne doivent~s’ajuster.
+         \end{keyinsight}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}{Choc de demande : deux objectifs compatibles}\examtag
+   \centering
+   Un choc de demande fait évoluer le PIB et l’inflation dans le même sens.
+   \par\vspace{0.5cm}
+   \begin{tikzpicture}[
+      card/.style={rounded corners=8pt, align=center, inner sep=9pt,
+                   font=\small, text=HECtext},
+      policy/.style={card, fill=HECnavy!7, minimum width=7.2cm},
+      objective/.style={card, fill=HECgreen!7, text width=4.6cm,
+                        minimum height=1.35cm}]
+      \node[policy] (rate) at (0,0) {
+         \textcolor{HECnavy}{\textbf{Ajuster le taux directeur}}\\[4pt]
+         Demande en baisse $\to$ baisse du taux\\
+         Demande en hausse $\to$ hausse du taux
+      };
+      \node[objective] (activity) at (-2.92,-2.87) {
+         \textcolor{HECnavy}{\textbf{Stabiliser la production}}\\[3pt]
+         PIB vers son potentiel
+      };
+      \node[objective] (inflation) at (2.92,-2.87) {
+         \textcolor{HECnavy}{\textbf{Stabiliser l’inflation}}\\[3pt]
+         Inflation vers sa cible
+      };
+      \coordinate (branch) at ([yshift=-0.67cm]rate.south);
+      \draw[HECnavy, line width=1.2pt] (rate.south) -- (branch);
+      \draw[flowarrow] (branch) -| (activity.north);
+      \draw[flowarrow] (branch) -| (inflation.north);
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{Choc d’offre négatif : un arbitrage}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
+            \draw[refline] (0,2.87) node[left, pointlabel] {$P_1$} -- (2.05,2.87);
+            \draw[refline] (2.05,2.87) -- (2.05,0) node[below, pointlabel] {$Y_1$};
+            \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECnavy] {DA};
+            \draw[original] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECgray] {OA};
+            \draw[supply, HECcoral] (0,1.64) -- (6.8,5.72)
+               node[right, curvelabel, text=HECcoral] {OA$'$};
+            \draw[shiftarrow, HECcoral] (5.3,3.84) -- (5.3,4.66);
+            \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (2.05,2.87) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{warning}[Le dilemme]
+            \small\raggedright
+            Le PIB baisse et les prix montent. En déplaçant la DA, la Banque peut atténuer l’un de ces effets au prix d’accentuer l’autre.
+         \end{warning}
+         {\footnotesize
+         \renewcommand{\arraystretch}{1.1}
+         \begin{tabular}{@{}lcc@{}}
+            & PIB ($Y$) & Prix ($P$) \\[2pt]
+            \hline\\[-6pt]
+            $\uparrow$ taux directeur & $\downarrow$ & $\downarrow$ \\[2pt]
+            $\downarrow$ taux directeur & $\uparrow$ & $\uparrow$ \\[2pt]
+         \end{tabular}}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Option 1 : politique restrictive (stabiliser $P$)}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,2.87) node[left, pointlabel] {$P_1$} -- (2.05,2.87);
+            \draw[refline] (2.05,2.87) -- (2.05,0) node[below, pointlabel] {$Y_1$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (1.1,2.3);
+            \draw[refline] (1.1,2.3) -- (1.1,0) node[below, pointlabel] {$Y_2$};
+            \draw[original] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECgray] {DA};
+            \draw[demand, HECnavy] (0,2.96) -- (4.9333,0)
+               node[below, curvelabel, text=HECnavy] {DA$'$};
+            \draw[supply, HECcoral] (0,1.64) -- (6.8,5.72)
+               node[right, curvelabel, text=HECcoral] {OA$'$};
+            \draw[shiftarrow, HECnavy] (4.65,1.18) -- (3.19,1.18);
+            \filldraw[eqpoint=HECgray] (2.05,2.87) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (1.1,2.3) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Stabiliser les prix]
+            \small\raggedright
+            La hausse du taux directeur déplace la DA vers la gauche. Les prix reviennent à $P_0$ et la récession s’aggrave ($Y_2 < Y_1$).
+         \end{bizimplication}
+         \begin{warning}[Resserrement en 2022–2023]
+            \small\raggedright
+            La Banque du Canada et la Fed ont privilégié la lutte contre l’inflation.
+         \end{warning}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Option 2 : politique expansionniste (stabiliser $Y$)}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,2.87) node[left, pointlabel] {$P_1$} -- (2.05,2.87);
+            \draw[refline] (2.05,2.87) -- (2.05,0) node[below, pointlabel] {$Y_1$};
+            \draw[refline] (0,3.44) node[left, pointlabel] {$P_2$} -- (3,3.44);
+            \draw[original] (0,4.1) -- (6.8333,0)
+               node[below, curvelabel, text=HECgray] {DA};
+            \draw[demand, HECnavy] (0,5.24) -- (8.45,0.17)
+               node[pos=0.88, above right, curvelabel, text=HECnavy] {DA$''$};
+            \draw[supply, HECcoral] (0,1.64) -- (6.8,5.72)
+               node[right, curvelabel, text=HECcoral] {OA$'$};
+            \draw[shiftarrow, HECnavy] (5.09,1.18) -- (6.55,1.18);
+            \filldraw[eqpoint=HECgray] (2.05,2.87) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (3,3.44) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Stabiliser la production]
+            \small\raggedright
+            La baisse du taux directeur déplace la DA vers la droite. Le PIB revient à son potentiel, à un prix plus élevé ($P_2 > P_1$).
+         \end{bizimplication}
+         \begin{warning}[Anticipations d’inflation]
+            \small\raggedright
+            Les attentes d’inflation élevée peuvent se répercuter sur les prix et les salaires.
+         \end{warning}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+% ============================================================================
+
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Pourquoi combattre les récessions\,?}
+      \item {\color{gray!50}La politique monétaire conventionnelle}
+      \item \textbf{Défis et limites de la politique monétaire}
+      \item La politique monétaire non conventionnelle
+      \item La politique budgétaire et la dette publique
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{Défis et limites de la politique monétaire}
+% ============================================================================
+
+\begin{frame}[t]{Défi \#1 : l'incertitude}\examtag
+   \small
+   \vspace{0.2cm}
+   \textbf{$Y_{\text{POT}}$ n'est pas directement observable.} Il faut l'\textbf{estimer}.
+   \vspace{0.15cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item Quelle est la taille de l'\textbf{écart de production}\,?
+      \item L'économie est-elle en récession ou simplement en \textbf{ralentissement}\,?
+      \item Les données arrivent avec \textbf{retard} et sont souvent \textbf{révisées}
+      \item Risque d'en faire trop ou pas assez\ldots
+   \end{itemize}
+   \vspace{0.1cm}
+   \begin{warning}[Analogie]
+      On blâme les économistes de ne pas avoir été en mesure de prévoir la Grande Récession de 2008--2009. Pourtant, on ne blâme pas les médecins de ne pas avoir su prévoir la pandémie de COVID-19\ldots
+   \end{warning}
+\end{frame}
+
+\begin{frame}[t]{Défi \#2 : les délais de transmission}\examtag
+   \small
+   \vspace{0.2cm}
+   \textbf{Consensus :} 6 à 8 trimestres entre la décision et l'effet maximal sur l'inflation.
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.2cm}
+      \item La BdC doit donc agir en fonction de ses \textbf{prévisions}, pas de la situation actuelle
+      \item Les prévisions sont \textbf{imparfaites} --- c'est loin d'être une science exacte
+      \item Métaphore : \guillemotleft~conduire en regardant dans le rétroviseur~\guillemotright
+   \end{itemize}
+   \vspace{0.2cm}
+   \begin{keyinsight}
+      C'est pour cette raison que les banques centrales répètent que leurs décisions sont \guillemotleft~\textit{forward-looking}~\guillemotright\ et dépendent des \guillemotleft~données à venir~\guillemotright.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}[t]{La banque centrale sous la douche}
+   \small
+   \vspace{-0.25cm}
+   \begin{columns}[T]
+      \begin{column}{0.45\textwidth}
+         \vspace{0.3cm}
+         \begin{itemize}
+            \setlength\itemsep{0.25cm}
+            \item L'eau est \textbf{trop froide}
+            \item On tourne le robinet au max\,!
+            \item 30 secondes plus tard : \textbf{brûlant\,!}
+            \item On corrige dans l'autre sens\ldots
+            \item 30 secondes plus tard : \textbf{glacial\,!}
+         \end{itemize}
+      \end{column}
+      \begin{column}{0.50\textwidth}
+         \centering
+         \begin{tikzpicture}
+            \node[rounded corners=8pt, inner sep=0pt, clip] {%
+               \includegraphics[width=0.92\linewidth]{homer.png}%
+            };
+         \end{tikzpicture}
+      \end{column}
+   \end{columns}
+   \vspace{0.1cm}
+   \begin{warning}
+      \footnotesize Certains critiques accusent les banques centrales de \textbf{générer} les cycles économiques en sur-corrigeant à répétition. C'est exagéré, mais le risque de sur-correction est réel.
+   \end{warning}
+\end{frame}
+
+\begin{frame}{L'erreur de 2021--22 : trop bas, trop longtemps}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{inflation_vs_rate_2019.pdf}
+   \end{figure}
+\end{frame}
+
+% --- Chocs et relance pendant la pandémie ---
+
+\begin{frame}[t]{2020 : le choc de demande}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
+            \draw[refline] (0,1.7) node[left, pointlabel] {$P_1$} -- (2,1.7);
+            \draw[refline] (2,1.7) -- (2,0) node[below, pointlabel] {$Y_1$};
+            \draw[original] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECgray] {DA$_{2019}$};
+            \draw[demand, HECnavy] (0,2.9) -- (4.8333,0)
+               node[below, curvelabel, text=HECnavy] {DA$_{2020}$};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA$_{2019}$};
+            \draw[shiftarrow, HECnavy] (4.5567,1.15) -- (3.2767,1.15);
+            \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (2,1.7) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         {\tcbset{equal height group=s5-pandemic-shock}
+         \begin{warning}[Choc de demande]
+            \small\raggedright
+            La consommation, l’investissement et le commerce~intl. reculent.
+         \end{warning}}
+         \vspace{0.12cm}
+         {\tcbset{equal height group=s5-pandemic-effects}
+         \begin{bizimplication}[Effets dans le modèle]
+            \small
+            \textbf{\textcolor{HECnavy}{DA vers la gauche}}
+            \par\medskip
+            \begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{0.4cm}}X@{}}
+               PIB & $\downarrow$ \\[3pt]
+               Prix & $\downarrow$
+            \end{tabularx}
+         \end{bizimplication}}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{2020 : le double choc}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,1.7) node[left, pointlabel] {$P_1$} -- (2,1.7);
+            \draw[refline] (2,1.7) -- (2,0) node[below, pointlabel] {$Y_1$};
+            \draw[refline] (0,2.1) node[left, pointlabel] {$P_2$} -- (1.3333,2.1);
+            \draw[refline] (1.3333,2.1) -- (1.3333,0) node[below, pointlabel] {$Y_2$};
+            \draw[demand, HECnavy] (0,2.9) -- (4.8333,0)
+               node[above right, curvelabel, text=HECnavy] {DA$_{2020}$};
+            \draw[original] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECgray] {OA$_{2019}$};
+            \draw[supply, HECcoral] (0,1.3) -- (6.8,5.38)
+               node[right, curvelabel, text=HECcoral] {OA$_{2020}$};
+            \draw[shiftarrow, HECcoral] (5.3,3.824) -- (5.3,4.336);
+            \filldraw[eqpoint=HECgray] (2,1.7) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (1.3333,2.1) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         {\tcbset{equal height group=s5-pandemic-shock}
+         \begin{warning}[Choc d’offre]
+            \small\raggedright
+            Les fermetures et les ruptures d’approvisionnement limitent la production.
+         \end{warning}}
+         \vspace{0.12cm}
+         {\tcbset{equal height group=s5-pandemic-effects}
+         \begin{bizimplication}[Effets dans le modèle]
+            \small
+            \textbf{\textcolor{HECnavy}{OA vers la gauche}}
+            \par\medskip
+            \begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{0.4cm}}X@{}}
+               PIB & $\downarrow$ davantage \\[3pt]
+               Prix & $\uparrow$ après le choc d’offre
+            \end{tabularx}
+         \end{bizimplication}}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{2021 : la relance dépasse la cible}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,2.1) node[left, pointlabel] {$P_2$} -- (1.3333,2.1);
+            \draw[refline] (1.3333,2.1) -- (1.3333,0) node[below, pointlabel] {$Y_2$};
+            \draw[refline] (0,3.4) node[left, pointlabel] {$P_3$} -- (3.5,3.4);
+            \draw[refline] (3.5,3.4) -- (3.5,0) node[below, pointlabel] {$Y_3$};
+            \draw[original] (0,2.9) -- (4.8333,0)
+               node[below, curvelabel, text=HECgray] {DA$_{2020}$};
+            \draw[demand, HECnavy] (0,5.5) -- (8.55,0.37)
+               node[pos=0.88, above right, curvelabel, text=HECnavy] {DA$_{2021}$};
+            \draw[supply, HECcoral] (0,1.3) -- (6.8,5.38)
+               node[right, curvelabel, text=HECcoral] {OA$_{2020}$};
+            \draw[shiftarrow, HECnavy] (3.72,1.3) -- (6.22,1.3);
+            \filldraw[eqpoint=HECgray] (1.3333,2.1) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (3.5,3.4) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         {\tcbset{equal height group=s5-pandemic-shock}
+         \begin{warning}[Relance de la demande]
+            \small\raggedright
+            Les aides publiques et un taux directeur près de zéro soutiennent la demande.
+         \end{warning}}
+         \vspace{0.12cm}
+         {\tcbset{equal height group=s5-pandemic-effects}
+         \begin{bizimplication}[Effets dans le modèle]
+            \small
+            \textbf{\textcolor{HECnavy}{DA vers la droite}}
+            \par\medskip
+            \begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{0.4cm}}X@{}}
+               PIB & $\uparrow$ au-delà du potentiel \\[3pt]
+               Prix & $\uparrow$
+            \end{tabularx}
+         \end{bizimplication}}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Le resserrement le plus rapide en 40 ans}
+   \small
+   \textbf{Réaction des banques centrales face à l'inflation :}
+   \vspace{0.15cm}
+   \begin{columns}[T]
+      \begin{column}{0.47\textwidth}
+         \quad \textbf{Banque du Canada :}
+         \begin{itemize}
+            \setlength\itemsep{0.1cm}
+            \item Mars 2022 : première hausse
+            \item Juil.\ 2022 : hausse \guillemotleft~jumbo~\guillemotright\ \textbf{100 pb}
+            \item Juil.\ 2023 : pic à \textbf{5,00\,\%}
+            \item De 0,25\,\% à 5\,\% en 16 mois
+         \end{itemize}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+         \quad \textbf{Fed (réserve fédérale) :}
+         \begin{itemize}
+            \setlength\itemsep{0.1cm}
+            \item Mars 2022 : première hausse
+            \item De 0--0,25\,\% à \textbf{5,25--5,50\,\%}
+            \item 11 hausses en 16 mois
+            \item Plus agressif depuis Volcker (1981)
+         \end{itemize}
+      \end{column}
+   \end{columns}
+   \vspace{0.15cm}
+   \begin{warning}
+      Quand l'inflation a décollé (mi-2021), les effets de la relance de 2020 n'étaient pas encore visibles. Quand les hausses de taux ont commencé, il était déjà tard.
+   \end{warning}
+\end{frame}
+
+\begin{frame}{Le resserrement le plus rapide en 40 ans}
+   \vspace{-0.1cm}
+   \begin{center}
+      \includegraphics[width=0.92\textwidth]{boc_tightening_cycles.pdf}
+   \end{center}
+\end{frame}
+
+\begin{frame}{Défi \#3 --- Pourquoi la crédibilité compte}\examtag
+   \centering
+   \begin{tikzpicture}[
+      card/.style={rounded corners=8pt, minimum width=12.2cm, minimum height=2.06cm},
+      concept/.style={anchor=west, inner sep=0pt, align=left, font=\small, text=HECnavy},
+      detail/.style={anchor=west, inner sep=0pt, text width=7.5cm, align=flush left, font=\small, text=HECtext}]
+      \node[card, fill=HECnavy!7] (independence) at (0,1.49) {};
+      \node[card, fill=HECgreen!8] (credibility) at (0,-1.49) {};
+
+      \node[concept] at ([xshift=0.4cm]independence.west)
+         {\textbf{Indépendance}\\[3pt]{\footnotesize Pouvoir agir}};
+      \node[concept] at ([xshift=0.4cm]credibility.west)
+         {\textbf{Crédibilité}\\[3pt]{\footnotesize Influencer les attentes}};
+      \draw[HECnavy!18] ([xshift=3.86cm,yshift=0.55cm]independence.west)
+         -- ([xshift=3.86cm,yshift=-0.55cm]independence.west);
+      \draw[HECgreen!42] ([xshift=3.86cm,yshift=0.55cm]credibility.west)
+         -- ([xshift=3.86cm,yshift=-0.55cm]credibility.west);
+
+      \node[detail] at ([xshift=4.25cm]independence.west)
+         {La Banque peut relever son taux pour freiner l’inflation, même si le gouvernement préférerait soutenir l’activité avant une élection.};
+      \node[detail] at ([xshift=4.25cm]credibility.west)
+         {Si les entreprises et les salariés croient au retour de l’inflation à 2\,\%, ils peuvent prévoir des hausses de prix et de salaires plus modérées dès aujourd’hui.};
+
+      \draw[flowarrow] ([xshift=1.35cm,yshift=-3pt]independence.south west)
+         -- ([xshift=1.35cm,yshift=3pt]credibility.north west)
+         node[midway, right=6pt, font=\footnotesize, text=HECnavy] {favorise};
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{2022 : inflation trop élevée}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
+            \draw[demand, HECnavy] (0,5.54) -- (8.55,0.41)
+               node[pos=0.88, above right, curvelabel, text=HECnavy] {DA};
+            \draw[supply, HECcoral] (0,1.94) -- (6.25,5.69)
+               node[right, curvelabel, text=HECcoral] {OA};
+            \filldraw[eqpoint=HECnavy] (3,3.74) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Des coûts élevés]
+            \small\raggedright
+            Le PIB est à son potentiel. Les coûts de production élevés continuent d’alimenter l’inflation.
+         \end{bizimplication}
+         {\footnotesize\textcolor{HECgray}{La réaction de l’OA dépendra des anticipations d’inflation.}}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Le resserrement : que se passe-t-il si OA ne bouge pas\,?}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
+            \draw[refline] (0,3.02) node[left, pointlabel] {$P_1$} -- (1.8,3.02);
+            \draw[refline] (1.8,3.02) -- (1.8,0) node[below, pointlabel] {$Y_1$};
+            \draw[original] (0,5.54) -- (8.55,0.41)
+               node[pos=0.88, above right, curvelabel, text=HECgray] {DA};
+            \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
+               node[below, curvelabel, text=HECnavy] {DA$'$};
+            \draw[supply, HECcoral] (0,1.94) -- (6.25,5.69)
+               node[right, curvelabel, text=HECcoral] {OA};
+            \draw[shiftarrow, HECnavy] (6.71,1.38) -- (4.75,1.38);
+            \filldraw[eqpoint=HECgray] (3,3.74) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (1.8,3.02) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Anticipations élevées]
+            \small\raggedright
+            Le resserrement réduit la DA. Avec des anticipations d’inflation élevées, l’OA reste fixe et le PIB passe sous son potentiel.
+         \end{bizimplication}
+         \begin{warning}[Épisode Volcker (1981)]
+            \small\raggedright
+            La Fed porte son taux à 20\,\%. Une forte récession suit.
+         \end{warning}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Le resserrement : que se passe-t-il si OA s'ajuste\,?}\examtag
+   \small
+   \vspace{0.1cm}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
+            \draw[original] (0,5.54) -- (8.55,0.41)
+               node[pos=0.88, above right, curvelabel, text=HECgray] {DA};
+            \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
+               node[below, curvelabel, text=HECnavy] {DA$'$};
+            \draw[original] (0,1.94) -- (6.25,5.69)
+               node[right, curvelabel, text=HECgray] {OA};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA$'$};
+            \draw[shiftarrow, HECnavy] (6.71,1.38) -- (4.75,1.38);
+            \draw[shiftarrow, HECcoral] (5.3,4.96) -- (5.3,3.84);
+            \filldraw[eqpoint=HECgray] (3,3.74) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Anticipations en baisse]
+            \small\raggedright
+            Le resserrement réduit la DA. Si l’inflation attendue baisse, l’OA se déplace vers la droite.
+         \end{bizimplication}
+         \begin{keyinsight}[Atterrissage en douceur]
+            \small\raggedright
+            L’inflation baisse et le PIB peut rester à son potentiel.
+         \end{keyinsight}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Deux chemins vers la désinflation}\examtag
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
+            \draw[refline] (0,3.02) node[left, pointlabel] {$P_1$} -- (1.8,3.02);
+            \draw[refline] (1.8,3.02) -- (1.8,0) node[below, pointlabel] {$Y_1$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
+            \draw[original] (0,1.94) -- (6.25,5.69)
+               node[right, curvelabel, text=HECgray] {OA};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA$'$};
+            \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECnavy] {DA$'$};
+            % Trajet graduel le long de l'ancienne OA, puis de la nouvelle DA.
+            \draw[shiftarrow, HECcoral] (2.84,3.644) -- (1.96,3.116);
+            \draw[shiftarrow, HECcoral] (1.96,2.924) -- (2.84,2.396);
+            % Trajet direct lorsque les anticipations s'ajustent.
+            \draw[shiftarrow, HECgreen!75!black, dashed] (3.14,3.67)
+               .. controls (3.91,3.34) and (3.65,2.84) .. (3.13,2.416);
+            \filldraw[eqpoint=HECgray] (3,3.74) circle (2.5pt);
+            \filldraw[eqpoint=HECcoral] (1.8,3.02) circle (3pt);
+            \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{warning}[Ajustement graduel]
+            \small\raggedright
+            La DA recule et le PIB passe sous son potentiel. Il y revient quand l’OA s’ajuste.
+         \end{warning}
+         \begin{keyinsight}[Ajustement rapide]
+            \small\raggedright
+            L’inflation attendue baisse. L’OA s’ajuste et le PIB peut rester à son potentiel.
+         \end{keyinsight}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{L'atterrissage en douceur}
+   \framesubtitle{L'art de ralentir sans provoquer une récession}
+   \small
+   \vspace{0.2cm}
+   \textbf{2023--2025 : un relatif succès\,?}
+   \vspace{0.15cm}
+   \begin{itemize}
+      \setlength\itemsep{0.15cm}
+      \item Inflation ramenée de 8\,\% à $\sim$2\,\% au Canada
+      \item Hausse du chômage \textbf{modérée} (pas de récession technique)
+      \item Équilibre délicat entre \guillemotleft~trop~\guillemotright\ et \guillemotleft~pas assez~\guillemotright
+   \end{itemize}
+   \vspace{0.15cm}
+   \textbf{Repères historiques}
+   \vspace{0.1cm}
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item 1981 : Volcker tue l'inflation mais provoque une récession majeure
+      \item 1994 : Greenspan réussit un atterrissage en douceur (rare)
+      \item 2022--25 : la plupart des pays ont évité la récession (pour l'instant)
+   \end{itemize}
+\end{frame}
+
+\begin{frame}{Défi \#4 : la trappe de liquidité}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth]{policy_rates_global.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Défi \#4 : la trappe de liquidité}\examtag
+   \small
+   \vspace{-0.25cm}
+   \begin{defbox}[Borne inférieure zéro]
+      \footnotesize Si le taux directeur descend à 0\,\%, les ménages et les banques peuvent toujours détenir de la \textbf{monnaie physique}, qui génère 0\,\% de rendement. Le taux ne peut donc pas descendre beaucoup en dessous de zéro --- sinon, tout le monde retire ses dépôts.
+   \end{defbox}
+   \begin{itemize}
+      \setlength\itemsep{0.1cm}
+      \item En 2009 et en 2020, la BdC, la Fed et la BCE ont atteint $\sim$0\,\%
+      \item L'économie avait \textbf{encore besoin} de stimulation\ldots
+      \item Certaines BC ont tenté des \textbf{taux négatifs} (BCE: $-$0,5\,\%, Suède, Japon) --- effet limité
+   \end{itemize}
+   \vspace{0.05cm}
+   \begin{keyinsight}
+      \footnotesize Quand le taux directeur est à zéro, l'outil principal de la politique monétaire est \textbf{paralysé} (\guillemotleft~pousser sur une corde~\guillemotright). Il faut se tourner vers des outils \textbf{non conventionnels}\ldots
+   \end{keyinsight}
+\end{frame}
+
+% ============================================================================
+
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Pourquoi combattre les récessions\,?}
+      \item {\color{gray!50}La politique monétaire conventionnelle}
+      \item {\color{gray!50}Défis et limites de la politique monétaire}
+      \item \textbf{La politique monétaire non conventionnelle}
+      \item La politique budgétaire et la dette publique
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{La politique monétaire non conventionnelle}
+% ============================================================================
+
+\begin{frame}[t]{Quand la boîte à outils conventionnelle est vide}
+   \vspace{0.3cm}
+   \textbf{Trois outils non conventionnels :}
+   \vspace{0.3cm}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.30\textwidth}
+         \begin{tcolorbox}[colback=HECgreen!8, colframe=HECgreen, boxrule=0.5pt, arc=8pt,
+            top=4pt, bottom=4pt, left=6pt, right=6pt,
+            equal height group=toolbox]
+            \centering\footnotesize\textbf{Indications prospectives}\\(\textit{forward guidance})\\[3pt]
+            Communiquer ses intentions futures pour influencer les anticipations
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.30\textwidth}
+         \begin{tcolorbox}[colback=HECnavy!8, colframe=HECnavy, boxrule=0.5pt, arc=8pt,
+            top=4pt, bottom=4pt, left=6pt, right=6pt,
+            equal height group=toolbox]
+            \centering\footnotesize\textbf{Assouplissement quantitatif}\\(\textit{quantitative easing})\\[3pt]
+            Acheter des titres à plus longue échéance pour affecter directement les taux long terme
+         \end{tcolorbox}
+      \end{column}
+      \begin{column}{0.30\textwidth}
+         \begin{tcolorbox}[colback=HECcoral!8, colframe=HECcoral, boxrule=0.5pt, arc=8pt,
+            top=4pt, bottom=4pt, left=6pt, right=6pt,
+            equal height group=toolbox]
+            \centering\footnotesize\textbf{Taux d'intérêt négatifs}\\[3pt]
+            Expérimentés par la BCE et la BoJ pour forcer les banques commerciales à faire des prêts aux ménages et aux entreprises
+         \end{tcolorbox}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Qu’est-ce qui détermine le taux à 10 ans\,?}\examtag
+   \framesubtitle{Rappel de la séance 4}
+   \vspace{0.25cm}
+   Comparons une obligation à 10 ans à dix placements successifs à 1 an.
+
+   \vspace{0.18cm}
+   \begin{defbox}[Anticipations et prime de terme]
+      \small\raggedright
+      Le rendement à 10 ans se décompose ainsi :
+      {\large
+      \begin{equation*}
+         i_{t,10} \approx \underbrace{\frac{i_{t,1} + \mathbb{E}_t[i_{t + 1,1}] + \cdots + \mathbb{E}_t[i_{t + 9,1}]}{10}}_{\text{Moyenne des taux à 1 an anticipés}} + \underbrace{\theta_{t,10}\vphantom{\frac{1}{10}}}_{\text{Prime de terme}}
+      \end{equation*}
+      }
+      La prime de terme reflète le risque de taux d’une obligation longue.
+   \end{defbox}
+
+   \smallskip
+   {\scriptsize\hfill\href{https://www.bankofcanada.ca/wp-content/uploads/2025/01/review-policy-actions-during-pandemic.pdf}{Banque du Canada, revue des mesures exceptionnelles, p. 26}\par}
+\end{frame}
+
+\begin{frame}[t]{Indications prospectives (\textit{forward guidance})}\examtag
+   \small
+   \vspace{0.2cm}
+   \textbf{Idée :} la banque centrale s'engage publiquement à garder son taux directeur bas pour \guillemotleft~aussi longtemps que nécessaire~\guillemotright.
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.2cm}
+      \item Si les marchés s’attendent à ce que le taux directeur reste bas plus longtemps, la \textbf{moyenne des taux courts anticipés} baisse.
+      \item Les taux longs peuvent baisser dès aujourd’hui et soutenir la consommation et l’investissement.
+      \item Exemple : le \textit{dot plot} de la Fed (projections des membres du FOMC)
+   \end{itemize}
+   \vspace{0.15cm}
+   \begin{warning}
+      Si la banque centrale ne respecte pas sa promesse, elle perd sa crédibilité --- c'est une carte qu'on ne peut jouer qu'\textbf{une seule fois}.
+   \end{warning}
+\end{frame}
+
+\begin{frame}{Le \textit{dot plot} de la Fed}
+   \begin{figure}
+      \centering
+      \includegraphics[height=0.80\textheight]{fed_dot_plot.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}{Un outil risqué\ldots}
+   \begin{figure}
+      \centering
+      \includegraphics[height=0.8\textheight]{unreliable_boyfriend.png}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Assouplissement quantitatif}\examtag
+   \small
+   \vspace{0.2cm}
+   \begin{defbox}[Assouplissement quantitatif]
+      La banque centrale achète des titres à plus \textbf{longue échéance} sur les marchés secondaires, pour agir \textbf{directement} sur les taux de long terme.
+   \end{defbox}
+   \vspace{0.15cm}
+   \textbf{Mécanisme :}
+   \vspace{0.1cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.1cm}
+      \item La BdC achète des obligations à longue échéance. Leur prix augmente.
+      \item Le secteur privé porte moins de risque de taux. La \textbf{prime de terme} peut diminuer.
+      \item Des taux longs plus bas soutiennent la consommation et l’investissement.
+   \end{enumerate}
+   \vspace{0.25cm}
+   \textbf{Utilisé en :} 2008--14 (Fed, BCE), 2020--22 (Fed, BdC, BCE)
+\end{frame}
+
+\begin{frame}{La valeur des actifs détenus par la BdC}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{boc_balance_sheet.pdf}
+   \end{figure}
+\end{frame}
+
+\begin{frame}[t]{Taux d'intérêt négatifs}\examtag
+   \small
+   \begin{defbox}[Taux d'intérêt négatifs]
+      La banque centrale impose un taux d'intérêt \textbf{négatif} sur les réserves des banques commerciales : au lieu de recevoir un intérêt, elles \textbf{paient} pour \guillemotleft~parker~\guillemotright~leur argent à la banque centrale.
+   \end{defbox}
+   \vspace{0.1cm}
+   \textbf{Objectif :} forcer les banques à \textbf{prêter} plutôt qu'à accumuler des réserves.
+   \vspace{0.1cm}
+   \footnotesize
+   \begin{itemize}
+      \setlength\itemsep{0.05cm}
+      \item BCE : $-0{,}5\,\%$ (2014--2022)
+      \item Banque du Japon : $-0{,}1\,\%$ (2016--2024)
+      \item Suède : $-0{,}5\,\%$ (2015--2019)
+      \item Suisse : $-0{,}75\,\%$ (2015--2022)
+      \item Danemark : $-0{,}75\,\%$ (2012--2022)
+   \end{itemize}
+   \vspace{0.05cm}
+   {\scriptsize\textcolor{HECgray}{Ni la BdC ni la Fed n'ont adopté de taux négatifs.}}
+\end{frame}
+
+\begin{frame}[t]{Le plancher de 0\,\% et la monnaie numérique}
+   \small
+   \vspace{0.2cm}
+   \textbf{Pourquoi les taux ne peuvent pas descendre beaucoup plus bas\,?}
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.2cm}
+      \item L'argent comptant offre un rendement de \textbf{0\,\%} --- c'est un plancher naturel
+      \item Taux très négatifs $\to$ les gens retirent leur argent et le stockent physiquement
+      \item En pratique, le plancher se situe autour de $-0{,}75\,\%$
+   \end{itemize}
+   \vspace{0.3cm}
+   \textbf{La solution radicale :} les \textbf{monnaies numériques} de banque centrale
+   \vspace{0.2cm}
+   \begin{itemize}
+      \setlength\itemsep{0.2cm}
+      \item Sans argent comptant, plus d'option de fuite vers le cash
+      \item La BC pourrait imposer des taux \textbf{profondément négatifs} en récession sévère
+   \end{itemize}
+\end{frame}
+
+% ============================================================================
+
+\begin{frame}{Plan}
+   \begin{enumerate}
+      \setlength\itemsep{0.5cm}
+      \item {\color{gray!50}Pourquoi combattre les récessions\,?}
+      \item {\color{gray!50}La politique monétaire conventionnelle}
+      \item {\color{gray!50}Défis et limites de la politique monétaire}
+      \item {\color{gray!50}La politique monétaire non conventionnelle}
+      \item \textbf{La politique budgétaire et la dette publique}
+   \end{enumerate}
+\end{frame}
+
+% ============================================================================
+\sectionframe{La politique budgétaire et la dette publique}
+% ============================================================================
+
+\begin{frame}[t]{L'autre levier : le gouvernement}\examtag
+   \small
+   \textbf{Trois canaux pour stimuler la demande agrégée :}
+   \vspace{0.2cm}
+   \begin{enumerate}
+      \setlength\itemsep{0.2cm}
+      \item \textbf{Dépenses publiques ($G \uparrow$)} --- effet direct sur le PIB (infrastructure, défense, santé)
+      \item \textbf{Transferts aux ménages} --- effet indirect via $C$ (chèques, assurance-emploi)
+      \item \textbf{Baisses d'impôts ($T \downarrow$)} --- effet indirect via $C$ et $I$ (revenu disponible $\uparrow$)
+   \end{enumerate}
+   \vspace{0.2cm}
+   Certains de ces canaux agissent comme des \textbf{stabilisateurs automatiques} : l'assurance-emploi et l'impôt progressif ajustent $T$ et les transferts \textbf{sans décision politique}.
+   \vspace{0.15cm}
+   \begin{keyinsight}[Différence fondamentale]
+      $G$ entre \textbf{directement} dans le PIB ($Y = C + I + G + NX$). Les transferts et baisses d'impôts ne stimulent le PIB que si les ménages \textbf{dépensent} l'argent reçu.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{Relancer l’économie par les dépenses publiques}\examtag
+   \begin{columns}[c]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,1.75) node[left, pointlabel] {$P_1$} -- (2.0833,1.75);
+            \draw[refline] (2.0833,1.75) -- (2.0833,0) node[below, pointlabel] {$Y_1$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
+            \draw[original] (0,3) -- (5,0)
+               node[below, curvelabel, text=HECgray] {DA$'$};
+            \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECnavy] {DA$''$};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA};
+            \draw[shiftarrow, HECnavy] (3.1633,1.3) -- (4.3367,1.3);
+            \filldraw[eqpoint=HECgray] (2.0833,1.75) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Le levier budgétaire]
+            \small\raggedright
+            Le gouvernement augmente ses achats ($G \uparrow$). La DA se déplace vers la droite.
+         \end{bizimplication}
+         \vspace{0.12cm}
+         \begin{keyinsight}[Effets à court terme]
+            \small
+            \begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{0.4cm}}X@{}}
+               PIB & $\uparrow$ jusqu’au potentiel \\[3pt]
+               Prix & $\uparrow$
+            \end{tabularx}
+         \end{keyinsight}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Comparaison : politique monétaire vs.\ budgétaire}\examtag
+   \small
+   \vfill
+   \renewcommand{\arraystretch}{1.75}
+   \centering
+   \begin{tabularx}{\textwidth}{>{\bfseries\small}l >{\small}X >{\small\raggedright\arraybackslash}p{0.42\textwidth}}
+      \toprule
+      & \textbf{Politique monétaire} & \textbf{Politique budgétaire} \\
+      \midrule
+      Décideur & Banque centrale & Gouvernement \\
+      Rapidité & Rapide (8 annonces/an) & Lente (processus législatif) \\
+      Indépendance & Oui & Non (politique) \\
+      Canal & Taux $\to$ $C$, $I$, $NX$ & $G$ direct + $C, I$ via transferts/impôts \\
+      Précision & Faible (effets diffus) & Peut cibler des secteurs \\
+      Limite & Délai, incert., borne zéro & \textcolor{HECcoral}{\textbf{Endettement}} \\
+      \bottomrule
+   \end{tabularx}
+   \vfill
+\end{frame}
+
+{
+\setbeamertemplate{footline}{}
+\begin{frame}{Pourquoi s’inquiéter de la dette publique\,?}
+   \begin{tikzpicture}[remember picture, overlay,
+      every node/.append style={yshift={-0.2cm - 0.35cm * \hlrow}}]
+      \setcounter{newshl}{0}
+      \newsheadline[citynews]{CityNews}{\href{https://toronto.citynews.ca/2026/11/17/ottawas-spending-up-331-6-billion-under-carney-budget-watchdog-says/}{\guillemotleft~\ldots\ the cost of Ottawa’s borrowing goes beyond the~deficit~\guillemotright}}
+      \newsheadline[bloomberg]{Bloomberg}{\href{https://news.bloomberglaw.com/health-law-and-business/us-records-404-billion-deficit-in-first-month-of-fiscal-year}{\guillemotleft~US Logs \$404 Billion Deficit in First Month of Fiscal Year~\guillemotright}}
+      \newsheadline[globalnews]{Global News}{\href{https://globalnews.ca/news/12138651/budget-2026-mark-carney/}{\guillemotleft~Carney’s ‘ambitious’ but ‘risky’ budget eyes~investment\ldots~\guillemotright}}
+      \newsheadline[washpost]{The Washington Post}{\href{https://www.washingtonpost.com/politics/2026/11/11/one-month-shutdown-congress-is-far-deal-fund-government/}{\guillemotleft~One month from shutdown, Congress is far from a deal\ldots~\guillemotright}}
+      \newsheadline[lapresse]{La Presse}{\href{https://www.lapresse.ca/actualites/politique/2026-11-17/infrastructures-quebecoises/le-trou-de-65-milliards-explique.php}{\guillemotleft~Infrastructures québécoises · Le trou de 65 milliards expliqué~\guillemotright}}
+      \newsheadline[lemonde]{Le Monde}{\href{https://www.lemonde.fr/politique/article/2026/11/04/finances-publiques-le-derapage-du-deficit-en-2026-officialise_6806225_823448.html}{\guillemotleft~Le dérapage du déficit public français à 5,4\,\% du PIB en 2026 officialisé~\guillemotright}}
+   \end{tikzpicture}
+\end{frame}
+}
+
+\begin{frame}{Le cercle vicieux de la dette}\examtag
+   \small
+   \vspace{0.3cm}
+   \centering
+   \begin{tikzpicture}[
+      box/.style={rectangle, rounded corners=8pt, draw=HECnavy, line width=0.8pt,
+                  fill=HEClightblue, minimum width=3.0cm, minimum height=1.0cm,
+                  align=center, font=\small, text=HECnavy, inner sep=5pt},
+      arr/.style={-{Stealth[length=6pt]}, HECcoral, line width=1.4pt}]
+      % 4 nodes in a square layout
+      \node[box] (dette)   at ( 0, 2.2) {Dette\\augmente};
+      \node[box] (risque)  at ( 3.8, 0) {Risque de\\défaut};
+      \node[box] (taux)    at ( 0,-2.2) {Taux plus\\élevés};
+      \node[box] (deficit) at (-3.8, 0) {Déficits\\importants};
+      % Curved arrows (clockwise)
+      \draw[arr] (dette)   to[bend left=25] (risque);
+      \draw[arr] (risque)  to[bend left=25] (taux);
+      \draw[arr] (taux)    to[bend left=25] (deficit);
+      \draw[arr] (deficit) to[bend left=25] (dette);
+      % Annotation labels outside the curved arrows
+      \node[font=\scriptsize, text=HECgray, anchor=west] at (3.2,1.6) {Investisseurs inquiets};
+      \node[font=\scriptsize, text=HECgray, anchor=west] at (3.2,-1.6) {Rendements exigés $\uparrow$};
+      \node[font=\scriptsize, text=HECgray, anchor=east] at (-3.2,-1.6) {Service de la dette $\uparrow$};
+      \node[font=\scriptsize, text=HECgray, anchor=east] at (-3.2,1.6) {Emprunts additionnels};
+   \end{tikzpicture}
+\end{frame}
+
+\begin{frame}[t]{Déficit vs dette : flux vs stock}\examtag
+   \small
+   \vspace{-0.25cm}
+   \begin{columns}[T]
+      \begin{column}{0.47\textwidth}
+         \begin{defbox}[Déficit budgétaire]
+            \footnotesize
+            Recettes $<$ Dépenses en une année.\\[4pt]
+            Le déficit est un \textbf{flux} : il mesure le déséquilibre \textit{pendant} une période.
+         \end{defbox}
+      \end{column}
+      \begin{column}{0.47\textwidth}
+         \begin{defbox}[Dette publique]
+            \footnotesize
+            Accumulation des déficits passés.\\[4pt]
+            La dette est un \textbf{stock} : elle mesure le total \textit{à un moment donné}.
+         \end{defbox}
+      \end{column}
+   \end{columns}
+   \vspace{0.3cm}
+   \centering
+   Relation fondamentale\,:\\[4pt]
+   {\large $\text{Dette}_{t} = \text{Dette}_{t - 1} + \text{Déficit}_{t}$}
+   \vspace{0.15cm}
+   \begin{keyinsight}
+      On mesure souvent la dette en \textbf{\,\% du PIB} pour la comparer entre pays et dans le temps. Un pays qui croît rapidement peut absorber plus de dette.
+   \end{keyinsight}
+\end{frame}
+
+\begin{frame}{La dette publique à travers le monde}
+   \begin{figure}
+      \centering
+      \includegraphics[width=0.95\textwidth, height=0.78\textheight, keepaspectratio]{debt_to_gdp.pdf}
+   \end{figure}
+\end{frame}
+
+% Adapté d’ECON20852, séance 6, sur l’évolution du ratio dette/PIB.
+\begin{frame}{Le poids de la dette dépend aussi de la croissance}\examtag
+   \small\raggedright
+   \(r\) désigne le taux moyen sur la dette et \(g\) la croissance du PIB. Les deux sont nominaux.
+
+   \smallskip
+   Dette et PIB valent 100 au départ. Le PIB passe à 105 (\(g = 5\,\%\)). L’État emprunte uniquement pour payer les intérêts.
+
+   \vspace{0.18cm}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+         \begin{keyinsight}[\(r = 3\,\% < g\)]
+            \centering
+            La dette monte à 103.
+            \par\smallskip
+            \(\dfrac{103}{105} \simeq 98\,\%\)
+            \par\smallskip
+            \textbf{Le ratio dette/PIB baisse.}
+         \end{keyinsight}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+         \begin{warning}[\(r = 7\,\% > g\)]
+            \centering
+            La dette monte à 107.
+            \par\smallskip
+            \(\dfrac{107}{105} \simeq 102\,\%\)
+            \par\smallskip
+            \textbf{Le ratio dette/PIB monte.}
+         \end{warning}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}{Que cache le ratio de dette brute\,?}
+   \begingroup
+   \tcbset{equal height group=s5-debt-assets-and-holders}
+   \begin{columns}[T,onlytextwidth]
+      \begin{column}{0.48\textwidth}
+         \begin{bizimplication}[Quels actifs l’État détient-il\,?]
+            \small\raggedright
+            La \textbf{dette nette} retranche certains actifs financiers de la dette brute, comme les dépôts et les obligations détenues.
+
+            \medskip
+            Une réserve de liquidités aide à payer les échéances. Des actifs réservés aux retraites offrent moins de marge immédiate.
+         \end{bizimplication}
+         {\scriptsize\hfill\href{https://www.imf.org/en/publications/weo/frequently-asked-questions}{FMI, définition de la dette nette}}
+      \end{column}
+      \begin{column}{0.48\textwidth}
+         \begin{bizimplication}[Qui détient les titres\,?]
+            \small\raggedright
+            \textbf{Japon.} Les résidents détiennent \textbf{87\,\%} des obligations et bons du Trésor, dont \textbf{41\,\%} du total pour la Banque du Japon.
+
+            \medskip
+            Les non-résidents détiennent \textbf{52\,\%} des bons à court terme. La dépendance aux capitaux étrangers varie selon l’échéance.
+         \end{bizimplication}
+         {\scriptsize\hfill\href{https://www.mof.go.jp/english/policy/jgbs/reference/Others/holdings01.pdf}{Ministère des Finances du Japon, juin 2026}}
+      \end{column}
+   \end{columns}
+   \endgroup
+\end{frame}
+
+% --- Complémentarité politique monétaire / budgétaire ---
+
+\begin{frame}[t]{Complémentarité des politiques}\examtag
+   \framesubtitle{Étape 1 --- Resserrement budgétaire}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
+            \draw[refline] (0,1.64) node[left, pointlabel] {$P_1$} -- (1.9,1.64);
+            \draw[refline] (1.9,1.64) -- (1.9,0) node[below, pointlabel] {$Y_1$};
+            \draw[original] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECgray] {DA};
+            \draw[demand, HECnavy] (0,2.78) -- (4.6333,0)
+               node[below, curvelabel, text=HECnavy] {DA$'$};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA};
+            \draw[shiftarrow, HECnavy] (4.88,1.02) -- (3.19,1.02);
+            \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (1.9,1.64) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Décision budgétaire]
+            \small\raggedright
+            Le gouvernement réduit ses dépenses (\(G \downarrow\)) ou relève les impôts (\(T \uparrow\)).
+         \end{bizimplication}
+         \vspace{0.12cm}
+         \begin{warning}[DA vers la gauche]
+            \small\raggedright
+            Le PIB passe sous son potentiel et les prix baissent.
+         \end{warning}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Complémentarité des politiques}\examtag
+   \framesubtitle{Étape 2 --- Assouplissement monétaire}
+   \begin{columns}[T]
+      \begin{column}{0.55\textwidth}
+         \centering
+         \begin{tikzpicture}[s5 policy diagram]
+            \draw[potline] (3,0) -- (3,5.45)
+               node[above, curvelabel] {$Y_{\text{POT}}$};
+            \draw[refline] (0,1.64) node[left, pointlabel] {$P_1$} -- (1.9,1.64);
+            \draw[refline] (1.9,1.64) -- (1.9,0) node[below, pointlabel] {$Y_1$};
+            \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
+            \draw[original] (0,2.78) -- (4.6333,0)
+               node[below, curvelabel, text=HECgray] {DA$'$};
+            \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
+               node[above right, curvelabel, text=HECnavy] {DA$''$};
+            \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
+               node[right, curvelabel, text=HECcoral] {OA};
+            \draw[shiftarrow, HECnavy] (3.19,1.02) -- (4.88,1.02);
+            \filldraw[eqpoint=HECgray] (1.9,1.64) circle (2.5pt);
+            \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
+            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
+            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+         \end{tikzpicture}
+      \end{column}
+      \begin{column}{0.42\textwidth}
+         \begin{bizimplication}[Décision monétaire]
+            \small\raggedright
+            La baisse du taux directeur soutient la consommation et l’investissement.
+         \end{bizimplication}
+         \vspace{0.12cm}
+         \begin{keyinsight}[DA vers la droite]
+            \small\raggedright
+            Le PIB revient à son potentiel et les prix remontent.
+         \end{keyinsight}
+      \end{column}
+   \end{columns}
+\end{frame}
+
+\begin{frame}[t]{Canada : assainissement budgétaire et baisse des taux}
+   \centering
+   \vspace{0.18cm}
+   \includegraphics[width=\textwidth, height=0.89\textheight, keepaspectratio]{s5_canada_1990s_fiscal_monetary.pdf}
+\end{frame}
+
+{
+\setbeamertemplate{footline}{}
+\begin{frame}[plain]
+   \begin{tikzpicture}[remember picture, overlay]
+      \node[inner sep=0pt] at (current page.center) {%
+         \includegraphics[width=\paperwidth]{the_end.png}%
+      };
+   \end{tikzpicture}
+\end{frame}
+}
+
+\end{document}
