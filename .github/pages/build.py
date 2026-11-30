@@ -75,9 +75,7 @@ def assemble(site):
 
 
 def main():
-    build = ROOT / "build"
-    build.mkdir(exist_ok=True)
-    with TemporaryDirectory(dir=build) as scratch:
+    with TemporaryDirectory(dir=SITE.parent, prefix=".pages-") as scratch:
         release = Path(scratch) / "site"
         previous = Path(scratch) / "previous"
         assemble(release)
