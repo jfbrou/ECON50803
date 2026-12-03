@@ -169,7 +169,7 @@ def _diminishing_returns(xlabel, fixed_label, filename):
     ax.set_xticks([0, 30, 60, 90])
     ax.set_xticklabels([0, 30, 60, 90], fontsize=14)
 
-    ax.text(68, f(68) + 12, r'$F(K, L)$',
+    ax.text(68, f(68) + 12, r'$F(K,L)$',
             fontsize=17, color=palette[0], fontstyle='italic')
     ax.text(0.98, 0.05, fixed_label,
             fontsize=14, color=palette[7], ha='right',
@@ -181,13 +181,13 @@ def _diminishing_returns(xlabel, fixed_label, filename):
 
 def production_function():
     print('Figure 2a: Diminishing returns to labor')
-    _diminishing_returns('Travail ($L$)', r'$K$ fixe, $A$ fixe',
+    _diminishing_returns('Quantité de travail ($L$)', r'$K$ fixe, $A$ fixe',
                          'production_function.pdf')
 
 
 def production_function_capital():
     print('Figure 2b: Diminishing returns to capital')
-    _diminishing_returns('Capital ($K$)', r'$L$ fixe, $A$ fixe',
+    _diminishing_returns('Stock de capital ($K$)', r'$L$ fixe, $A$ fixe',
                          'production_function_capital.pdf')
 
 
@@ -798,7 +798,7 @@ def _plot_convergence(data, start, filename, global_sample=False,
         raise ValueError(f'Convergence axes would clip country observations: {filename}')
     ax.set_yticks(yticks)
     ax.set_yticklabels([f'{y:g}'.replace('.', ',') + r'\%' for y in yticks], fontsize=12)
-    ax.set_ylabel(f'Croissance du PIB/hab. ({start}--{PWT_END_YEAR})',
+    ax.set_ylabel(rf'Croissance annuelle moyenne du PIB réel par hab. (\%, {start}--{PWT_END_YEAR})',
                   fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
     style_axes(ax)
@@ -1467,8 +1467,8 @@ def _plot_canada_us_accounting(per_capita):
 
     ax.set_xticks(x)
     ax.set_xticklabels([p[0] for p in periods], fontsize=13)
-    ylabel = ('Croissance du PIB/hab. (pp/an)' if per_capita
-              else 'Croissance du PIB (pp/an)')
+    ylabel = ('Contributions à la croissance du PIB réel par habitant (pp/an)' if per_capita
+              else 'Contributions à la croissance du PIB réel (pp/an)')
     ax.set_ylabel(ylabel, fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
     lower, upper = (-0.5, 2.5) if per_capita else (-0.5, 3.5)
@@ -1518,7 +1518,7 @@ def growth_decomp_asian_tigers():
                 fontweight='bold')
     ax.set_xticks(x)
     ax.set_xticklabels([label for _, label in countries], fontsize=12)
-    ax.set_ylabel('Croissance du PIB/hab. (pp/an)', fontsize=11,
+    ax.set_ylabel('Contributions à la croissance du PIB réel par habitant (pp/an)', fontsize=11,
                   rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
     ax.set_ylim(0, 10)
@@ -2363,9 +2363,9 @@ def zimbabwe_botswana():
     ax.yaxis.set_label_coords(0, 1.02)
     upper = int(np.ceil(max(zwe.max(), bwa.max()) / 5000) * 5000)
     ax.set_ylim(0, upper)
-    ax.set_yticks(range(0, upper + 1, 5000))
-    ax.set_yticklabels([f'{y:,}'.replace(',', r'\,') for y in range(0, upper + 1, 5000)],
-                       fontsize=11)
+    yticks = range(0, upper + 1, 5000)
+    ax.set_yticks(yticks, labels=[rf'{y // 1000}\,k' if y else '0' for y in yticks],
+                  fontsize=11)
 
     style_axes(ax)
     ax.legend(frameon=False, fontsize=11, loc='upper left')

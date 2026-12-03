@@ -18,6 +18,7 @@ __all__ = shared.__all__
 
 def french_label(label):
     """Localize numeric labels while preserving source titles and dataset versions."""
+    label = str(label)
     if label.lstrip().startswith(("Source", "PWT", "Penn World Table")):
         return label
     # TeX dimensions in labels must keep a period as their decimal marker.

@@ -508,11 +508,11 @@ def gdp_decomposition_canada():
          + dy['Investment in inventories'].mean())
     X = dy['Exports of goods and services'].mean()
     M = dy['Less: imports of goods and services'].mean()
-    NX = X - M
+    XN = X - M
     Y = dy['Gross domestic product at market prices'].mean()
 
-    shares = [C / Y, I / Y, G / Y, np.abs(NX) / Y]
-    labels = ['$C$', '$I$', '$G$', '$NX$']
+    shares = [C / Y, I / Y, G / Y, np.abs(XN) / Y]
+    labels = ['$C$', '$I$', '$G$', '$XN$']
     colors = [palette[0], palette[2], palette[1], palette[3]]
 
     fig, ax = plt.subplots(figsize=(7, 5))
@@ -521,9 +521,9 @@ def gdp_decomposition_canada():
 
     # Place percentage labels at wedge centroids
     pct_labels = [f'{100*s:.0f}\\%' for s in shares]
-    # NX label shows sign
-    nx_sign = '$-$' if NX < 0 else ''
-    pct_labels[3] = f'{nx_sign}{100*np.abs(NX)/Y:.0f}\\%'
+    # XN label shows sign
+    nx_sign = '$-$' if XN < 0 else ''
+    pct_labels[3] = f'{nx_sign}{100*np.abs(XN)/Y:.0f}\\%'
 
     wedges, texts = ax.pie(
         shares, labels=labels, colors=colors,
@@ -539,7 +539,7 @@ def gdp_decomposition_canada():
             y = 0.55 * np.sin(ang)
             ax.text(x, y, pct, fontsize=18, fontweight='bold',
                     color='white', ha='center', va='center')
-        else:  # NX — label outside with leader line
+        else:  # XN — label outside with leader line
             ax.annotate(pct,
                         xy=(0.95 * np.cos(ang), 0.95 * np.sin(ang)),
                         xytext=(1.35 * np.cos(ang), 1.35 * np.sin(ang)),
@@ -548,8 +548,8 @@ def gdp_decomposition_canada():
                                         lw=0.8))
 
     add_source(ax, f'Source: StatCan ({year}; prix courants)')
-    if NX < 0:
-        ax.text(0.5, -0.06, '$NX < 0$ : aire représentée en valeur absolue.',
+    if XN < 0:
+        ax.text(0.5, -0.06, '$XN < 0$ : aire représentée en valeur absolue.',
                 transform=ax.transAxes, ha='center', fontsize=8, color=palette[7])
     save(fig, 'gdp_decomposition_canada.pdf')
 
@@ -569,7 +569,7 @@ def gdp_decomposition_4countries():
         'C': 'NE.CON.PRVT.ZS',
         'I': 'NE.GDI.TOTL.ZS',
         'G': 'NE.CON.GOVT.ZS',
-        'NX': 'NE.RSB.GNFS.ZS',
+        'XN': 'NE.RSB.GNFS.ZS',
     }
     countries = {
         'CAN': 'Canada',
@@ -583,7 +583,7 @@ def gdp_decomposition_4countries():
     data = {name: {comp: panel.loc[iso, ind] for comp, ind in indicators.items()}
             for iso, name in countries.items()}
 
-    colors = [palette[0], palette[2], palette[1], palette[3]]  # C, I, G, NX
+    colors = [palette[0], palette[2], palette[1], palette[3]]  # C, I, G, XN
     fig, axes = plt.subplots(1, 4, figsize=(14, 4.5))
     fig.patch.set_alpha(0.0)
     fig.subplots_adjust(top=0.85)
@@ -591,11 +591,11 @@ def gdp_decomposition_4countries():
     for ax, (name, comps) in zip(axes, data.items()):
         ax.patch.set_alpha(0.0)
         C, I, G = comps['C'], comps['I'], comps['G']
-        NX = comps.get('NX', 0) or 0
-        nx_sign = '$-$' if NX < 0 else ''
-        shares = [C, I, G, np.abs(NX)]
+        XN = comps.get('XN', 0) or 0
+        nx_sign = '$-$' if XN < 0 else ''
+        shares = [C, I, G, np.abs(XN)]
         labels = ['$C$', '$I$', '$G$',
-                  f'$NX$\n{nx_sign}{np.abs(NX):.1f}\\%']
+                  f'$XN$\n{nx_sign}{np.abs(XN):.1f}\\%']
 
         wedges, texts = ax.pie(
             shares, labels=labels, colors=colors,
@@ -616,7 +616,7 @@ def gdp_decomposition_4countries():
 
         ax.set_title(f'\\textbf{{{name}}}', fontsize=20, pad=20)
 
-    fig.suptitle(f'Source: Banque mondiale ({year}; prix courants; aire de NX en valeur absolue)',
+    fig.suptitle(f'Source: Banque mondiale ({year}; prix courants; aire de XN en valeur absolue)',
                  x=0.99, y=0.99, fontsize=12, color=palette[0], ha='right', va='top')
     save(fig, 'gdp_decomposition_4countries.pdf')
 
@@ -676,7 +676,7 @@ def trade_share_gdp():
                    + df['Less: imports of goods and services'].abs())
     ratio = df['Trade'] / df['Gross domestic product at market prices']
     _gdp_share_plot(df['REF_DATE'], ratio,
-                    ylabel=r'$(X + M) / Y$',
+                    ylabel=r'Ouverture commerciale $(X + M) / Y$',
                     ylim=(0.30, 0.70), ytick_step=0.10,
                     fname='trade_share_gdp.pdf')
 
@@ -1076,7 +1076,7 @@ def gdp_per_capita_vs_price_level():
     ax.set_yticks(np.arange(0.2, 1.2 + 0.01, 0.2))
     ax.set_yticklabels([f'{x:.1f}' for x in np.arange(0.2, 1.2 + 0.01, 0.2)],
                        fontsize=11)
-    ax.set_ylabel(r'$P\,/\,P^{US}$', fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r'Niveau des prix relatif (É.-U. = 1)', fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     style_axes(ax)
@@ -1215,7 +1215,7 @@ def _gdp_growth_plot(real_g, nom_g, show_real, fname):
     yticks = np.arange(ymin, ymax + 0.001, 0.05)
     ax.set_yticks(yticks)
     ax.set_yticklabels([f'{100*x:.0f}' + r'\%' for x in yticks], fontsize=11)
-    ax.set_ylabel(r"Croissance du PIB", fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r"Croissance du PIB (\%)", fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     for start, end in recessions_ca:
@@ -1561,7 +1561,7 @@ def hdi_vs_gdp_per_capita():
     ax.set_yticks(np.arange(0.3, 1.01, 0.1))
     ax.set_yticklabels([f'{x:.1f}' for x in np.arange(0.3, 1.01, 0.1)],
                        fontsize=11)
-    ax.set_ylabel('IDH', fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel('Indice de développement humain (IDH)', fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     style_axes(ax)

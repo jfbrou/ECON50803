@@ -17,11 +17,13 @@
 \newcommand{\sThreeCapitalMarketSetup}{%
    \path[use as bounding box] (-1,-1.4) rectangle (8.95,7.05);
    \draw[HECgreen!60!black, densely dashed, line width=0.65pt]
-      (0,2.4) node[left, pointlabel] {\(r^{W}\)} -- (7.7,2.4);
+      (0,2.4) node[left, pointlabel] {\(r^{\text{M}}\)} -- (7.7,2.4);
 }
 \newcommand{\sThreeCapitalMarketAxes}[1]{%
-   \draw[econaxis] (0,0) -- (8,0) node[right] {\footnotesize \(#1\)};
-   \draw[econaxis] (0,0) -- (0,6.55) node[above] {\(r\)};
+   \draw[econaxis] (0,0) -- (8,0)
+      node[right=1pt, inner sep=0pt, font=\scriptsize] {\(#1\)};
+   \draw[econaxis] (0,0) -- (0,6.55)
+      node[axe niveau] {Taux d’intérêt réel (\(r\))};
 }
 
 % The curves are anchored at the quantities read at the world rate.
@@ -29,13 +31,13 @@
 \newcommand{\sThreeDomesticCapitalMarket}[1]{%
    \sThreeCapitalMarketSetup
    \ifnum#1>0
-      \draw[refline] (3.1,0) node[below, pointlabel, text=HECnavy] {\(S\)} -- (3.1,2.4);
+      \draw[refline] (3.1,0) node[below, pointlabel, text=HECnavy] {\(E\)} -- (3.1,2.4);
    \fi
    \ifnum#1>1
       \draw[refline] (4.9,0) node[below, pointlabel, text=HECcoral] {\(I\)} -- (4.9,2.4);
    \fi
    \draw[supply, HECnavy, line cap=round]
-      (0,0.54) -- (7.35,4.95) node[right, curvelabel] {\(S\)};
+      (0,0.54) -- (7.35,4.95) node[right, curvelabel] {\(E\)};
    \draw[demand, HECcoral, line cap=round]
       (0,5.34) -- (7.35,0.93) node[right, curvelabel] {\(I\)};
    \ifnum#1>0
@@ -45,22 +47,22 @@
       \filldraw[eqpoint=HECcoral] (4.9,2.4) circle (2.8pt);
    \fi
    \ifnum#1>2
-      \draw[econbrace, HECcoral] (3.1,-0.55) -- (4.9,-0.55)
-         node[midway, below=7pt, pointlabel, text=HECnavy] {\(CA < 0\)};
+      \draw[econbrace, HECcoral] (3.1,-0.77) -- (4.9,-0.77)
+         node[midway, below=7pt, pointlabel, text=HECnavy] {\(CC < 0\)};
    \fi
-   \sThreeCapitalMarketAxes{S, I}
+   \sThreeCapitalMarketAxes{E, I}
 }
 
 % Both world curves are anchored at the equilibrium (4,2.4).
 \newcommand{\sThreeWorldCapitalMarket}{%
    \sThreeCapitalMarketSetup
-   \draw[refline] (4,0) node[below, pointlabel, text=HECnavy] {\(S^{W} = I^{W}\)} -- (4,2.4);
+   \draw[refline] (4,0) node[below, pointlabel, text=HECnavy] {\(E^{\text{M}} = I^{\text{M}}\)} -- (4,2.4);
    \draw[supply, HECnavy, line cap=round]
-      (0,0.20) -- (7.35,4.2425) node[right, curvelabel] {\(S^{W}\)};
+      (0,0.20) -- (7.35,4.2425) node[right, curvelabel] {\(E^{\text{M}}\)};
    \draw[demand, HECcoral, line cap=round]
-      (0,4.60) -- (7.35,0.5575) node[right, curvelabel] {\(I^{W}\)};
+      (0,4.60) -- (7.35,0.5575) node[right, curvelabel] {\(I^{\text{M}}\)};
    \filldraw[eqpoint=HECgreen!60!black] (4,2.4) circle (2.8pt);
-   \sThreeCapitalMarketAxes{S^{W}, I^{W}}
+   \sThreeCapitalMarketAxes{E^{\text{M}}, I^{\text{M}}}
 }
 
 \newcommand{\sThreeCapitalMarketPanels}[1]{%
@@ -217,9 +219,9 @@
                   minimum height=1cm, align=center, font=\small\bfseries},
       arr/.style={-{Stealth[length=5pt]}, thick, HECgray}
    ]
-      \node[box, fill=HECgreen!10] (E) {Employés\\($E$)};
-      \node[box, fill=HECcoral!10, right=2.5cm of E] (U) {Chômeurs\\($U$)};
-      \node[box, fill=HEClightgray, below=1.5cm of $(E)!0.5!(U)$] (I) {Inactifs\\($I$)};
+      \node[box, fill=HECgreen!10] (E) {Employés\\($N_E$)};
+      \node[box, fill=HECcoral!10, right=2.5cm of E] (U) {Chômeurs\\($N_C$)};
+      \node[box, fill=HEClightgray, below=1.5cm of $(E)!0.5!(U)$] (I) {Inactifs\\($N_I$)};
 
       \draw[arr, bend left=15] (E) to node[above, font=\scriptsize] {licenciement/départ} (U);
       \draw[arr, bend left=15] (U) to node[above, font=\scriptsize] {embauche} (E);
@@ -244,17 +246,17 @@
 
    \begin{tcolorbox}[ratiorow]
       \noindent\makebox[0.40\linewidth][l]{\bfseries\color{HECnavy}Taux de participation}%
-      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{E + U}{\text{Population en âge de travailler}} \times 100\)}
+      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{N_E + N_C}{\text{Population en âge de travailler}} \times 100\)}
    \end{tcolorbox}
    \vspace{0.14cm}
    \begin{tcolorbox}[ratiorow, colback=HECgreen!7, colframe=HECgreen!7]
       \noindent\makebox[0.40\linewidth][l]{\bfseries\color{HECnavy}Taux d'emploi}%
-      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{E}{\text{Population en âge de travailler}} \times 100\)}
+      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{N_E}{\text{Population en âge de travailler}} \times 100\)}
    \end{tcolorbox}
    \vspace{0.14cm}
    \begin{tcolorbox}[ratiorow, colback=HECcoral!7, colframe=HECcoral!7]
       \noindent\makebox[0.40\linewidth][l]{\bfseries\color{HECnavy}Taux de chômage}%
-      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{U}{E + U} \times 100\)}
+      \makebox[0.59\linewidth][c]{\(\displaystyle \frac{N_C}{N_E + N_C} \times 100\)}
    \end{tcolorbox}
 \end{frame}
 
@@ -397,9 +399,9 @@
             \path[use as bounding box] (-0.5,-0.4) rectangle (5.9,5.25);
             \draw[supply, HECnavy] (0,0.2) -- (5,4.2) node[right, curvelabel] {$L^{O}$};
             \draw[econaxis] (0,0) -- (5.5,0)
-               node[midway, below=3pt, font=\footnotesize] {Quantité de travail \(L\)};
+               node[midway, below=3pt, font=\footnotesize] {Travail (\(L\))};
             \draw[econaxis] (0,0) -- (0,4.9)
-               node[above right, inner sep=2pt, font=\footnotesize] {Salaire réel \(s\)};
+               node[above right, inner sep=2pt, font=\footnotesize] {Salaire réel (\(s\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
@@ -429,18 +431,20 @@
       \end{column}
       \begin{column}{0.50\textwidth}
          \centering
-         {\small\bfseries\textcolor{HECnavy}{Des frais de garde moins élevés}}\par\smallskip
-         \begin{tikzpicture}[x=1.0cm, y=0.88cm]
+         {\small\bfseries\textcolor{HECnavy}{Des frais de garde moins élevés}}\par\vspace{8pt}
+         \begin{tikzpicture}[x=1.0cm, y=0.81cm]
             \path[use as bounding box] (-0.4,-0.22) rectangle (5.9,5.25);
             % Courbes à s = 0.2 + 0.8 L et s = -1 + 0.8 L, décalées de 1.5.
             \draw[supply, HECnavy] (0,0.2) -- (5,4.2) node[right, curvelabel] {$L^{O}_{0}$};
             \draw[curveshift, HECgreen] (1.25,0) -- (5,3) node[right, curvelabel] {$L^{O}_{1}$};
             % À s = 1.7, l'offre passe de L = 1.875 à L = 3.375.
             \draw[shiftarrow, HECgreen] (2.075,1.7) -- (3.175,1.7);
-            \draw[econaxis] (0,0) -- (5.5,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,4.9) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (5.5,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,4.9)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
-         \par\smallskip
+         \par\vspace{10pt}
          {\footnotesize Davantage de parents peuvent travailler.\par}
       \end{column}
    \end{columns}
@@ -468,9 +472,9 @@
             \path[use as bounding box] (-0.5,-0.4) rectangle (5.9,5.25);
             \draw[demand, HECcoral] (0,4.6) -- (5.15,0.48) node[right, curvelabel] {$L^{D}$};
             \draw[econaxis] (0,0) -- (5.5,0)
-               node[midway, below=3pt, font=\footnotesize] {Quantité de travail \(L\)};
+               node[midway, below=3pt, font=\footnotesize] {Travail (\(L\))};
             \draw[econaxis] (0,0) -- (0,4.9)
-               node[above right, inner sep=2pt, font=\footnotesize] {Salaire réel \(s\)};
+               node[above right, inner sep=2pt, font=\footnotesize] {Salaire réel (\(s\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
@@ -497,18 +501,20 @@
       \end{column}
       \begin{column}{0.50\textwidth}
          \centering
-         {\small\bfseries\textcolor{HECnavy}{Une hausse des commandes}}\par\smallskip
-         \begin{tikzpicture}[x=1.0cm, y=0.88cm]
+         {\small\bfseries\textcolor{HECnavy}{Une hausse des commandes}}\par\vspace{8pt}
+         \begin{tikzpicture}[x=1.0cm, y=0.81cm]
             \path[use as bounding box] (-0.4,-0.22) rectangle (5.9,5.25);
             % Les courbes s = 3.4 - 0.8 L et s = 4.6 - 0.8 L sont décalées de 1.5.
-            \draw[demand, HECcoral] (0,3.4) -- (3.9,0.28) node[right, curvelabel] {$L^{D}_{0}$};
-            \draw[curveshift, HECgreen] (0,4.6) -- (5.15,0.48) node[right, curvelabel] {$L^{D}_{1}$};
+            \draw[demand, HECcoral] (0,3.4) -- (3.6,0.52) node[right, curvelabel] {$L^{D}_{0}$};
+            \draw[curveshift, HECgreen] (0,4.6) -- (5.1,0.52) node[right, curvelabel] {$L^{D}_{1}$};
             % À s = 1.7, la demande passe de L = 2.125 à L = 3.625.
             \draw[shiftarrow, HECgreen] (2.325,1.7) -- (3.425,1.7);
-            \draw[econaxis] (0,0) -- (5.5,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,4.9) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (5.5,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,4.9)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
-         \par\smallskip
+         \par\vspace{10pt}
          {\footnotesize Les entreprises embauchent pour produire plus.\par}
       \end{column}
    \end{columns}
@@ -544,15 +550,17 @@
          \begin{tikzpicture}[x=1.136364cm, y=1.147959cm]
             % Même échelle que les diagrammes de l'offre et de l'équilibre.
             \path[use as bounding box] (-0.5,-0.4) rectangle (5.9,5.25);
-            % S = 0.2 + 0.8 L; D = 4.6 - 0.8 L.
+            % Offre : s = 0.2 + 0.8 L; D = 4.6 - 0.8 L.
             % Exact intersection: L* = 2.75, s* = 2.4.
             \draw[refline] (2.75,0) node[below, pointlabel, text=HECnavy] {$L^{*}$} -- (2.75,2.4);
             \draw[refline] (0,2.4) node[left, pointlabel, text=HECnavy] {$s^{*}$} -- (2.75,2.4);
             \draw[supply, HECnavy] (0,0.2) -- (5,4.2) node[right, curvelabel] {$L^{O}$};
             \draw[demand, HECcoral] (0,4.6) -- (5.15,0.48) node[right, curvelabel] {$L^{D}$};
             \filldraw[eqpoint=HECnavy] (2.75,2.4) circle (3pt);
-            \draw[econaxis] (0,0) -- (5.5,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,4.9) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (5.5,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,4.9)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
@@ -567,14 +575,16 @@
    \begin{tikzpicture}[scale=1.2]
       % Shared bounds keep the axes fixed between the two slides.
       \path[use as bounding box] (-0.7,-0.93) rectangle (6.95,4.42);
-      % S = 0.6 L; D0 = 3.6 - 0.6 L. Exact equilibrium: L* = 3, s* = 1.8.
+      % Offre : s = 0.6 L; D0 = 3.6 - 0.6 L. Exact equilibrium: L* = 3, s* = 1.8.
       \draw[refline] (3,0) node[below, pointlabel, text=HECnavy] {$L^{*}$} -- (3,1.8);
       \draw[refline] (0,1.8) node[left, pointlabel, text=HECnavy] {$s^{*}$} -- (3,1.8);
       \draw[supply, HECnavy] (0,0) -- (5.7,3.42) node[right, curvelabel] {$L^{O}$};
       \draw[demand, HECcoral] (0,3.6) -- (6,0) node[above right, curvelabel] {$L^{D}_{0}$};
       \filldraw[eqpoint=HECnavy] (3,1.8) circle (3pt);
-      \draw[econaxis] (0,0) -- (6.5,0) node[right] {$L$};
-      \draw[econaxis] (0,0) -- (0,4) node[above] {$s$};
+      \draw[econaxis] (0,0) -- (6.5,0)
+         node[axe quantité] {Travail (\(L\))};
+      \draw[econaxis] (0,0) -- (0,4)
+         node[axe niveau] {Salaire réel (\(s\))};
    \end{tikzpicture}
 \end{frame}
 
@@ -587,7 +597,7 @@
    \begin{tikzpicture}[scale=1.2]
       % Même géométrie que sur le diagramme avant le choc.
       \path[use as bounding box] (-0.7,-0.93) rectangle (6.95,4.42);
-      % S = 0.6 L; D0 = 3.6 - 0.6 L; D1 = 2.7 - 0.6 L.
+      % Offre : s = 0.6 L; D0 = 3.6 - 0.6 L; D1 = 2.7 - 0.6 L.
       % At the unchanged wage s* = 1.8: L1 = 1.5, L* = 3.
       \draw[refline] (0,1.8) node[left, pointlabel, text=HECnavy] {$s^{*}$} -- (3,1.8);
       \draw[refline] (1.5,1.8) -- (1.5,0) node[below, pointlabel, text=HECcoral] {$L_{1}$};
@@ -602,8 +612,10 @@
       \draw[shiftarrow, HECcoral] (2.3,2.1) -- (1.2,2.1);
       \draw[econbrace, HECcoral] (1.5,-0.4) -- (3,-0.4)
          node[midway, below=6pt, font=\small\bfseries, HECcoral] {Chômage};
-      \draw[econaxis] (0,0) -- (6.5,0) node[right] {$L$};
-      \draw[econaxis] (0,0) -- (0,4) node[above] {$s$};
+      \draw[econaxis] (0,0) -- (6.5,0)
+         node[axe quantité] {Travail (\(L\))};
+      \draw[econaxis] (0,0) -- (0,4)
+         node[axe niveau] {Salaire réel (\(s\))};
    \end{tikzpicture}
 \end{frame}
 
@@ -693,8 +705,10 @@
             \draw[shiftarrow, HECnavy] (3.733333,2.8) -- (4.65,2.8);
             \filldraw[eqpoint=HECnavy] (2.5,2) circle (3pt);
             \draw[thick, HECnavy, fill=HECnavy!5] (3.125,1.53125) circle (2.5pt);
-            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (6.75,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,5)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -724,8 +738,10 @@
             \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
             \filldraw[eqfaded] (3.125,1.53125) circle (2.5pt);
             \filldraw[eqpoint=HECgreen] (3.75,2) circle (3pt);
-            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (6.75,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,5)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -771,8 +787,10 @@
             \draw[shiftarrow, HECnavy] (3.4,2.8) -- (2.483333,2.8);
             \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
             \filldraw[eqpoint=HECnavy] (1.875,2.46875) circle (3pt);
-            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (6.75,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,5)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -802,8 +820,10 @@
             \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
             \filldraw[eqfaded] (1.875,2.46875) circle (2.5pt);
             \filldraw[eqpoint=HECgreen] (1.25,2) circle (3pt);
-            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (6.75,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,5)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -853,8 +873,10 @@
             \draw[shiftarrow, HECnavy] (3.733333,2.8) -- (4.65,2.8);
             \filldraw[eqpoint=HECnavy] (2.5,2) circle (3pt);
             \draw[thick, HECnavy, fill=HECnavy!5] (3.125,1.53125) circle (2.5pt);
-            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (6.75,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,5)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -884,8 +906,10 @@
             \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
             \filldraw[eqfaded] (3.125,1.53125) circle (2.5pt);
             \filldraw[eqpoint=HECgreen] (3.75,2) circle (3pt);
-            \draw[econaxis] (0,0) -- (6.75,0) node[right] {$L$};
-            \draw[econaxis] (0,0) -- (0,5) node[above] {$s$};
+            \draw[econaxis] (0,0) -- (6.75,0)
+               node[axe quantité] {Travail (\(L\))};
+            \draw[econaxis] (0,0) -- (0,5)
+               node[axe niveau] {Salaire réel (\(s\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -908,10 +932,10 @@
    \centering
    \begin{tikzpicture}[x=0.73cm, y=0.75cm]
       \begin{scope}
-         \path[fill=HECcoral!6, rounded corners=6pt] (-0.9,-0.82) rectangle (8.12,6.8);
+         \path[fill=HECcoral!6, rounded corners=6pt] (-0.9,-0.82) rectangle (8.12,7.13);
          \node[font=\small\bfseries, text=HECnavy, text height=1.65ex, text depth=0.4ex]
-            at (3.61,6.28) {Travail substituable};
-         \node[font=\footnotesize] at (3.86,5.68) {Salaire fixe à l'impact, puis en baisse};
+            at (3.61,6.62) {Travail substituable};
+         \node[font=\footnotesize] at (3.86,6.10) {Salaire fixe à l'impact, puis en baisse};
          \draw[refline] (2.5,0) -- (2.5,2);
          \node[pointlabel, below] at (2.5,0) {$L_{0}$};
          \draw[refline] (0.625,0) -- (0.625,2);
@@ -933,13 +957,15 @@
          \filldraw[eqpoint=HECcoral] (0.625,2) circle (3pt);
          \draw[thick, HECnavy, fill=HECcoral!6] (1.5625,1.296875) circle (2.5pt);
          \draw[shiftarrow, HECcoral] (1.875,2.25) -- (0.583333,2.25);
-         \draw[econaxis] (0,0) -- (7.4,0) node[right] {$L$};
-         \draw[econaxis] (0,0) -- (0,5.6) node[above] {$s$};
+         \draw[econaxis] (0,0) -- (7.4,0)
+            node[axe quantité] {Travail (\(L\))};
+         \draw[econaxis] (0,0) -- (0,5.1)
+            node[axe niveau, yshift=3pt] {Salaire réel (\(s\))};
       \end{scope}
       \begin{scope}[shift={(9.35,0)}]
-         \path[fill=HECgreen!7, rounded corners=6pt] (-0.9,-0.82) rectangle (8.12,6.8);
+         \path[fill=HECgreen!7, rounded corners=6pt] (-0.9,-0.82) rectangle (8.12,7.13);
          \node[font=\small\bfseries, text=HECnavy, text height=1.65ex, text depth=0.4ex]
-            at (3.61,6.28) {Travail complémentaire};
+            at (3.61,6.62) {Travail complémentaire};
          \draw[refline] (2.5,0) -- (2.5,2);
          \node[pointlabel, below] at (2.5,0) {$L_{0}$};
          \draw[refline] (0,2) -- (2.5,2);
@@ -954,8 +980,10 @@
          \filldraw[eqpoint=HECgray] (2.5,2) circle (3pt);
          \filldraw[eqpoint=HECgreen] (3.4375,2.703125) circle (3pt);
          \draw[shiftarrow, HECgreen] (1.525,2.95) -- (2.816667,2.95);
-         \draw[econaxis] (0,0) -- (7.4,0) node[right] {$L$};
-         \draw[econaxis] (0,0) -- (0,5.6) node[above] {$s$};
+         \draw[econaxis] (0,0) -- (7.4,0)
+            node[axe quantité] {Travail (\(L\))};
+         \draw[econaxis] (0,0) -- (0,5.1)
+            node[axe niveau, yshift=3pt] {Salaire réel (\(s\))};
       \end{scope}
    \end{tikzpicture}
 \end{frame}
@@ -1114,9 +1142,9 @@
             \path[use as bounding box] (-0.55,-0.55) rectangle (8.15,7);
             \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {\(I\)};
             \draw[econaxis] (0,0) -- (7.2,0)
-               node[midway, below=3pt, font=\footnotesize] {Investissement \(I\)};
+               node[midway, below=3pt, font=\footnotesize] {Investissement (\(I\))};
             \draw[econaxis] (0,0) -- (0,6.6)
-               node[above right, inner sep=2pt, font=\footnotesize] {Taux d'intérêt réel \(r\)};
+               node[above right, inner sep=2pt, font=\footnotesize] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
@@ -1143,17 +1171,19 @@
       \end{column}
       \begin{column}{0.50\textwidth}
          \centering
-         {\small\bfseries\textcolor{HECnavy}{Un crédit d'impôt à l'investissement}}\par\smallskip
+         {\small\bfseries\textcolor{HECnavy}{Un crédit d'impôt à l'investissement}}\par\vspace{8pt}
          \begin{tikzpicture}[x=0.76cm, y=0.60cm]
-            \path[use as bounding box] (-0.45,-0.25) rectangle (8.20,7.05);
+            \path[use as bounding box] (-0.45,-0.56) rectangle (8.20,7.05);
             % A horizontal shift of 3.2 changes the intercept from 5.4 to 7.8.
             \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {\(I_{0}\)};
             \draw[curveshift, HECgreen] (2,6.3) -- (6.8,2.7) node[right, curvelabel] {\(I_{1}\)};
             \draw[shiftarrow, HECgreen] (2.6,3.7) -- (5.13,3.7);
-            \draw[econaxis] (0,0) -- (7.2,0) node[right] {\(I\)};
-            \draw[econaxis] (0,0) -- (0,6.6) node[above] {\(r\)};
+            \draw[econaxis] (0,0) -- (7.2,0)
+               node[axe quantité] {Investissement (\(I\))};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
-         \par\smallskip
+         \par\vspace{10pt}
          {\footnotesize Davantage de projets deviennent rentables.\par}
       \end{column}
    \end{columns}
@@ -1164,7 +1194,7 @@
 % 37
 \begin{frame}{Qui épargne\,?}\examtag
    \centering
-   {\LARGE $S = \textcolor{HECnavy}{S_{P}} + \textcolor{HECgreen!55!black}{S_{G}}$\par}
+   {\LARGE $E = \textcolor{HECnavy}{E_{\text{priv}}} + \textcolor{HECgreen!55!black}{E_{\text{pub}}}$\par}
    \vspace{0.15cm}
    {\small L'épargne nationale : le revenu qui n'est pas consommé.\par}
    \vspace{0.38cm}
@@ -1172,7 +1202,7 @@
       \begin{columns}[c,onlytextwidth]
          \begin{column}{0.35\textwidth}
             \RaggedRight\small
-            \textbf{Épargne privée ($S_{P}$)}
+            \textbf{Épargne privée ($E_{\text{priv}}$)}
          \end{column}
          \begin{column}{0.62\textwidth}
             \RaggedRight\small
@@ -1185,11 +1215,11 @@
       \begin{columns}[c,onlytextwidth]
          \begin{column}{0.35\textwidth}
             \RaggedRight\small
-            \textbf{Épargne publique ($S_{G}$)}
+            \textbf{Épargne publique ($E_{\text{pub}}$)}
          \end{column}
          \begin{column}{0.62\textwidth}
             \RaggedRight\small\hyphenpenalty=10000
-            $S_{G} = T - G$ \quad {\footnotesize dans le modèle}\par
+            $E_{\text{pub}} = T - G$ \quad {\footnotesize dans le modèle}\par
             \vspace{0.18cm}
             {\footnotesize $T$ : impôts nets des transferts\par}
             \vspace{3pt}
@@ -1220,11 +1250,11 @@
          \centering
          \begin{tikzpicture}[x=0.88cm, y=0.78cm]
             \path[use as bounding box] (-0.55,-0.55) rectangle (8.15,7);
-            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {\(S\)};
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {\(E\)};
             \draw[econaxis] (0,0) -- (7.2,0)
-               node[midway, below=3pt, font=\footnotesize] {Épargne \(S\)};
+               node[midway, below=3pt, font=\footnotesize] {Épargne (\(E\))};
             \draw[econaxis] (0,0) -- (0,6.6)
-               node[above right, inner sep=2pt, font=\footnotesize] {Taux d'intérêt réel \(r\)};
+               node[above right, inner sep=2pt, font=\footnotesize] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
@@ -1253,17 +1283,19 @@
       \end{column}
       \begin{column}{0.50\textwidth}
          \centering
-         {\small\bfseries\textcolor{HECnavy}{Un risque accru de perte d'emploi}}\par\smallskip
+         {\small\bfseries\textcolor{HECnavy}{Un risque accru de perte d'emploi}}\par\vspace{8pt}
          \begin{tikzpicture}[x=0.76cm, y=0.60cm]
-            \path[use as bounding box] (-0.45,-0.25) rectangle (8.20,7.05);
+            \path[use as bounding box] (-0.45,-0.56) rectangle (8.20,7.05);
             % A horizontal shift of 3.2 changes the intercept from 0.6 to -1.8.
-            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {\(S_{0}\)};
-            \draw[curveshift, HECgreen] (2.4,0) -- (6.85,3.3375) node[right, curvelabel] {\(S_{1}\)};
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {\(E_{0}\)};
+            \draw[curveshift, HECgreen] (2.4,0) -- (6.85,3.3375) node[right, curvelabel] {\(E_{1}\)};
             \draw[shiftarrow, HECgreen] (2.6,2.3) -- (5.13,2.3);
-            \draw[econaxis] (0,0) -- (7.2,0) node[right] {\(S\)};
-            \draw[econaxis] (0,0) -- (0,6.6) node[above] {\(r\)};
+            \draw[econaxis] (0,0) -- (7.2,0)
+               node[axe quantité] {Épargne (\(E\))};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
-         \par\smallskip
+         \par\vspace{10pt}
          {\footnotesize\makebox[\linewidth][c]{Les ménages épargnent davantage par précaution.}\par}
       \end{column}
    \end{columns}
@@ -1288,7 +1320,7 @@
       \begin{column}{0.56\textwidth}
          \begin{tcolorbox}[colback=white, colframe=white, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=7pt, bottom=5pt, before skip=0pt, after skip=0pt]
             \centering
-            {\small\textbf{À l'équilibre : $S = I$}\par}
+            {\small\textbf{À l'équilibre : $E = I$}\par}
             \vspace{0.1cm}
             \begin{tikzpicture}[x=0.8cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
             % Shared axes for the closed-economy diagrams; quantities are schematic.
@@ -1297,11 +1329,13 @@
             % Horizontal shift 3.2: I1 = 7.8 - 0.75 q or E1 = 3 + 0.75 q.
             \draw[refline] (3.2,0) node[below, pointlabel, text=HECnavy] {$I_{0}$} -- (3.2,3);
             \draw[refline] (0,3) node[left, pointlabel, text=HECnavy] {$r_{0}$} -- (3.2,3);
-            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$S$};
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$E$};
             \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {$I$};
             \filldraw[eqpoint=HECnavy] (3.2,3) circle (3pt);
-            \draw[econaxis] (0,0) -- (7.2,0) node[right] {$S, I$};
-            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+            \draw[econaxis] (0,0) -- (7.2,0)
+               node[axe quantité, yshift=-10pt] {Épargne et investissement (\(E, I\))};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -1330,7 +1364,7 @@
          \begin{tcolorbox}[colback=white, colframe=white, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=7pt, bottom=5pt, before skip=0pt, after skip=0pt]
             \centering
             {\small\textbf{Demande d'investissement $\uparrow$}\par}
-            \vspace{0.1cm}
+            \vspace{6pt}
             \begin{tikzpicture}[x=0.8cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
             % Shared axes for the closed-economy diagrams; quantities are schematic.
             \path[use as bounding box] (-0.65,-0.55) rectangle (8.25,7.1);
@@ -1340,15 +1374,17 @@
             \draw[refline] (0,3) node[left, pointlabel, text=HECgray] {$r_{0}$} -- (3.2,3);
             \draw[refline] (4.8,0) node[below, pointlabel, text=HECnavy] {$I_{1}$} -- (4.8,4.2);
             \draw[refline] (0,4.2) node[left, pointlabel, text=HECnavy] {$r_{1}$} -- (4.8,4.2);
-            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$S$};
+            \draw[supply, HECnavy] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$E$};
             \draw[original, HECcoral!45] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {$I_{0}$};
             \draw[demand, HECcoral] (2,6.3) -- (6.8,2.7) node[right, curvelabel] {$I_{1}$};
             % Arrow spans 79% of the curve gap, above all equilibrium guides.
             \draw[shiftarrow, HECcoral] (1,4.9) -- (3.533333,4.9);
             \filldraw[eqpoint=HECgray] (3.2,3) circle (3pt);
             \filldraw[eqpoint=HECgreen] (4.8,4.2) circle (3pt);
-            \draw[econaxis] (0,0) -- (7.2,0) node[right] {$S, I$};
-            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+            \draw[econaxis] (0,0) -- (7.2,0)
+               node[axe quantité, yshift=-10pt] {Épargne et investissement (\(E, I\))};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -1386,7 +1422,7 @@
          \begin{tcolorbox}[colback=white, colframe=white, boxrule=0pt, arc=7pt, boxsep=0pt, left=5pt, right=5pt, top=7pt, bottom=5pt, before skip=0pt, after skip=0pt]
             \centering
             {\small\textbf{Offre d'épargne $\uparrow$}\par}
-            \vspace{0.1cm}
+            \vspace{6pt}
             \begin{tikzpicture}[x=0.8cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
             % Shared axes for the closed-economy diagrams; quantities are schematic.
             \path[use as bounding box] (-0.65,-0.55) rectangle (8.25,7.1);
@@ -1396,15 +1432,17 @@
             \draw[refline] (0,3) node[left, pointlabel, text=HECgray] {$r_{0}$} -- (3.2,3);
             \draw[refline] (4.8,0) node[below, pointlabel, text=HECnavy] {$I_{1}$} -- (4.8,1.8);
             \draw[refline] (0,1.8) node[left, pointlabel, text=HECnavy] {$r_{1}$} -- (4.8,1.8);
-            \draw[original, HECnavy!45] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$S_{0}$};
+            \draw[original, HECnavy!45] (0,0.6) -- (6.4,5.4) node[right, curvelabel] {$E_{0}$};
             \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6) node[right, curvelabel] {$I$};
-            \draw[supply, HECnavy] (2.4,0) -- (6.85,3.3375) node[right, curvelabel] {$S_{1}$};
+            \draw[supply, HECnavy] (2.4,0) -- (6.85,3.3375) node[right, curvelabel] {$E_{1}$};
             % Arrow spans 79% of the curve gap, above all equilibrium guides.
             \draw[shiftarrow, HECnavy] (3.866667,3.25) -- (6.4,3.25);
             \filldraw[eqpoint=HECgray] (3.2,3) circle (3pt);
             \filldraw[eqpoint=HECgreen] (4.8,1.8) circle (3pt);
-            \draw[econaxis] (0,0) -- (7.2,0) node[right] {$S, I$};
-            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+            \draw[econaxis] (0,0) -- (7.2,0)
+               node[axe quantité, yshift=-10pt] {Épargne et investissement (\(E, I\))};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
          \end{tcolorbox}
       \end{column}
@@ -1412,7 +1450,7 @@
          \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
             \RaggedRight\small\hyphenpenalty=10000
             \textbf{L'État épargne davantage}\par\vspace{5pt}
-            Le redressement budgétaire des années 1990 relève $S_{G}$. L'offre d'épargne augmente.
+            Le redressement budgétaire des années 1990 relève $E_{\text{pub}}$. L'offre d'épargne augmente.
          \end{tcolorbox}
          \vspace{0.18cm}
          \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
@@ -1477,12 +1515,12 @@
             \only<1>{
                \draw[refline] (3,0) node[below, pointlabel, text=HECgray] {$I_{0}$} -- (3,2.25);
                \draw[refline] (4.2,0) node[below, pointlabel, text=HECnavy] {$I_{1}$} -- (4.2,3.15);
-               \draw[supply, HECnavy] (0,0) -- (6.4,4.8) node[right, curvelabel] {$S_{0}$};
+               \draw[supply, HECnavy] (0,0) -- (6.4,4.8) node[right, curvelabel] {$E_{0}$};
             }
             \only<2->{
-               \draw[original, HECnavy!60] (0,0) -- (6.4,4.8) node[right, curvelabel] {$S_{0}$};
-               \draw[supply, HECnavy] (0,1.2) -- (5.35,5.2125) node[right, curvelabel] {$S_{1}$};
-               % At r = 4.5, S_1 and S_0 cross at 4.4 and 6.
+               \draw[original, HECnavy!60] (0,0) -- (6.4,4.8) node[right, curvelabel] {$E_{0}$};
+               \draw[supply, HECnavy] (0,1.2) -- (5.35,5.2125) node[right, curvelabel] {$E_{1}$};
+               % At r = 4.5, E_1 and E_0 cross at 4.4 and 6.
                \draw[shiftarrow, HECnavy] (5.7,4.5) -- (4.7,4.5);
                \draw[refline] (0,3.75) node[left, pointlabel, text=HECnavy] {$r_{2}$} -- (3.4,3.75);
             }
@@ -1498,8 +1536,10 @@
                \filldraw[eqpoint=HECgray] (4.2,3.15) circle (3pt);
                \filldraw[eqpoint=HECgreen] (3.4,3.75) circle (3pt);
             }
-            \draw[econaxis] (0,0) -- (7.4,0) node[right] {$S, I$};
-            \draw[econaxis] (0,0) -- (0,6.6) node[above] {$r$};
+            \draw[econaxis] (0,0) -- (7.4,0)
+               node[axe quantité, yshift=-10pt] {Épargne et investissement (\(E, I\))};
+            \draw[econaxis] (0,0) -- (0,6.6)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -1585,12 +1625,12 @@
 
 % 54
 \begin{frame}[t]{Qu'est-ce que le compte courant\,?}\examtag
-Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde, moins ce qu'il lui verse, en termes de commerce, de revenus et de transferts.
+Le \textbf{compte courant} ($CC$) mesure ce qu'un pays reçoit du reste du monde, moins ce qu'il lui verse, en termes de commerce, de revenus et de transferts.
    \begin{equation*}
-      CA = \underbrace{NX}_{\text{Export.\ nettes}} + \underbrace{\text{Revenus nets}}_{\text{Intérêts, dividendes, etc.}} + \underbrace{\text{Transferts nets}}_{\text{Aide, envois de fonds}}
+      CC = \underbrace{XN}_{\text{Export.\ nettes}} + \underbrace{\text{Revenus nets}}_{\text{Intérêts, dividendes, etc.}} + \underbrace{\text{Transferts nets}}_{\text{Aide, envois de fonds}}
    \end{equation*}
    \vspace{0.2cm}
-   \begin{keyinsight}[$CA \approx NX$ : une approximation raisonnable]
+   \begin{keyinsight}[$CC \approx XN$ : une approximation raisonnable]
       \RaggedRight
       La balance commerciale explique souvent l'essentiel du compte courant.
    \end{keyinsight}
@@ -1616,7 +1656,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
             \RaggedRight\small\textbf{Partir du PIB}
          \end{column}
          \begin{column}{0.65\textwidth}
-            \RaggedRight\Large $Y = C + I + G + NX$
+            \RaggedRight\Large $Y = C + I + G + XN$
          \end{column}
       \end{columns}
    \end{tcolorbox}
@@ -1628,7 +1668,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
             {\footnotesize Il reste l'épargne.}
          \end{column}
          \begin{column}{0.65\textwidth}
-            \RaggedRight\Large $\underbrace{Y - C - G}_{S} = I + NX$
+            \RaggedRight\Large $\underbrace{Y - C - G}_{\text{Épargne intérieure}} = I + XN$
          \end{column}
       \end{columns}
    \end{tcolorbox}
@@ -1639,13 +1679,13 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
             \RaggedRight\small\textbf{Après investissement}
          \end{column}
          \begin{column}{0.65\textwidth}
-            \RaggedRight\Large $\boldsymbol{S - I} = NX \approx CA$
+            \RaggedRight\Large $\boldsymbol{CC = E - I} \approx XN$
          \end{column}
       \end{columns}
    \end{tcolorbox}
    \vspace{0.25cm}
    \centering
-   {\footnotesize\color{HECnavy!70}Le PIB sert ici d'approximation du revenu national disponible.\par}
+   {\footnotesize\color{HECnavy!70}L’épargne nationale \(E\) se calcule à partir du revenu national disponible.\par}
 \end{frame}
 
 % ============================================================================
@@ -1653,14 +1693,14 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 % 57
 \begin{frame}{L'identité fondamentale}\examtag
    \centering
-   {\LARGE $\boldsymbol{CA = S - I}$\par}
+   {\LARGE $\boldsymbol{CC = E - I}$\par}
    \vspace{0.36cm}
    \begin{columns}[T,onlytextwidth]
       \begin{column}{0.485\textwidth}
          \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, before skip=0pt, after skip=0pt, top=9pt, bottom=9pt, height=3.85cm, valign=top]
             \RaggedRight\small
             \textbf{Excédent courant}\par\vspace{5pt}
-            {\large $S > I \quad \Longrightarrow \quad CA > 0$\par}
+            {\large $E > I \quad \Longrightarrow \quad CC > 0$\par}
             \vspace{6pt}
             Le pays épargne plus qu'il n'investit. Il fournit un financement net au reste du monde.\par\vspace{6pt}
             {\footnotesize\color{HECnavy!70}\href{https://www.bundesbank.de/en/press/press-releases/german-balance-of-payments-in-december-2025-945046}{Allemagne}, \href{https://www.safe.gov.cn/en/2026/0327/2406.html}{Chine} (2025)\par}
@@ -1670,7 +1710,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
          \begin{tcolorbox}[colback=HECcoral!6, colframe=HECcoral!6, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, before skip=0pt, after skip=0pt, top=9pt, bottom=9pt, height=3.85cm, valign=top]
             \RaggedRight\small
             \textbf{Déficit courant}\par\vspace{5pt}
-            {\large $S < I \quad \Longrightarrow \quad CA < 0$\par}
+            {\large $E < I \quad \Longrightarrow \quad CC < 0$\par}
             \vspace{6pt}
             Le pays investit plus qu'il n'épargne. Il reçoit un financement net du reste du monde.\par\vspace{6pt}
             {\footnotesize\color{HECnavy!70}\href{https://www.bea.gov/news/2026/us-international-transactions-and-investment-position-4th-quarter-and-year-2025}{É.-U.}, \href{https://www150.statcan.gc.ca/n1/daily-quotidien/260226/dq260226a-eng.htm}{Canada} (2025)\par}
@@ -1694,9 +1734,9 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
             \vspace{0.08cm}
             \begin{itemize}
                \setlength\itemsep{0.12cm}
-               \item $S = I$ toujours
+               \item $E = I$ toujours
                \item Aucun emprunt à l'étranger
-               \item $r$ s'ajuste pour égaliser $S$ et $I$
+               \item $r$ s'ajuste pour égaliser $E$ et $I$
             \end{itemize}
          \end{tcolorbox}
       \end{column}
@@ -1706,9 +1746,9 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
             \vspace{0.08cm}
             \begin{itemize}
                \setlength\itemsep{0.12cm}
-               \item $S \neq I$ est possible
+               \item $E \neq I$ est possible
                \item Cet écart est le compte courant
-               \item $CA = S - I$
+               \item $CC = E - I$
             \end{itemize}
          \end{tcolorbox}
       \end{column}
@@ -1721,8 +1761,8 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
       fonttitle=\bfseries, attach title to upper={\\[4pt]}]
       \RaggedRight\hyphenpenalty=10000
       \footnotesize
-      \textbf{Grande économie ouverte} (É.-U., Chine) : ses décisions affectent $r^W$. Un choc domestique modifie partiellement le taux mondial.\\[4pt]
-      \textbf{Petite économie ouverte} (Canada, Suisse) : $r^W$ est \textbf{donné}. À $r^W$ donné, les chocs domestiques modifient surtout le compte courant.
+      \textbf{Grande économie ouverte} (É.-U., Chine) : ses décisions affectent $r^{\text{M}}$. Un choc domestique modifie partiellement le taux mondial.\\[4pt]
+      \textbf{Petite économie ouverte} (Canada, Suisse) : $r^{\text{M}}$ est \textbf{donné}. À $r^{\text{M}}$ donné, les chocs domestiques modifient surtout le compte courant.
    \end{tcolorbox}
 \end{frame}
 
@@ -1730,7 +1770,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 
 % 59
 \begin{frame}[t]{Au Canada, on part du taux mondial}
-   \framesubtitle{Le Canada prend le taux d'intérêt réel mondial \(r^{W}\) comme donné.}
+   \framesubtitle{Le Canada prend le taux d'intérêt réel mondial \(r^{\text{M}}\) comme donné.}
    \centering
    \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
       \sThreeDomesticCapitalMarket{0}
@@ -1741,7 +1781,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 
 % 60
 \begin{frame}[t]{Quelle épargne au taux mondial\,?}
-   \framesubtitle{On suit \(r^{W}\) jusqu'à la courbe bleue, puis on descend pour lire \(S\).}
+   \framesubtitle{On suit \(r^{\text{M}}\) jusqu'à la courbe bleue, puis on descend pour lire \(E\).}
    \centering
    \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
       \sThreeDomesticCapitalMarket{1}
@@ -1752,7 +1792,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 
 % 61
 \begin{frame}[t]{Quel investissement au même taux\,?}
-   \framesubtitle{On suit \(r^{W}\) jusqu'à la courbe rouge, puis on descend pour lire \(I\).}
+   \framesubtitle{On suit \(r^{\text{M}}\) jusqu'à la courbe rouge, puis on descend pour lire \(I\).}
    \centering
    \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
       \sThreeDomesticCapitalMarket{2}
@@ -1763,7 +1803,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 
 % 62
 \begin{frame}[t]{Le reste du monde finance l'écart}
-   \framesubtitle{Ici, \(I > S\). Le Canada reçoit un financement net égal à \(I - S\).}
+   \framesubtitle{Ici, \(I > E\). Le Canada reçoit un financement net égal à \(I - E\).}
    \centering
    \begin{tikzpicture}[x=1.10cm,y=0.75cm,curvelabel/.style={font=\normalsize\bfseries}]
       \sThreeDomesticCapitalMarket{3}
@@ -1785,7 +1825,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 
 % 64
 \begin{frame}[t]{Du marché mondial au marché canadien}
-   \framesubtitle{On reporte à droite le taux \(r^{W}\) déterminé à gauche.}
+   \framesubtitle{On reporte à droite le taux \(r^{\text{M}}\) déterminé à gauche.}
    \sThreeCapitalMarketPanels{0}
 \end{frame}
 
@@ -1793,7 +1833,7 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 
 % 65
 \begin{frame}[t]{Le diagramme à deux panneaux}
-   \framesubtitle{À ce taux, on lit \(S\) et \(I\) au Canada, puis on calcule \(CA = S - I\).}
+   \framesubtitle{À ce taux, on lit \(E\) et \(I\) au Canada, puis on calcule \(CC = E - I\).}
    \sThreeCapitalMarketPanels{3}
 \end{frame}
 
@@ -1812,10 +1852,10 @@ Le \textbf{compte courant} ($CA$) mesure ce qu'un pays reçoit du reste du monde
 
 % 67
 \begin{frame}[t]{Les déficits jumeaux}\examtag
-Puisque $S = S_{P} + S_{G}$, on peut écrire :
-   \begin{equation*} CA = S_{P} + S_{G} - I \end{equation*}
+Puisque $E = E_{\text{priv}} + E_{\text{pub}}$, on peut écrire :
+   \begin{equation*} CC = E_{\text{priv}} + E_{\text{pub}} - I \end{equation*}
    \vspace{0.15cm}
-   Si $S_{P}$ et $I$ ne changent pas, une baisse de l'épargne publique ($S_{G} \downarrow$) se traduit par une détérioration du compte courant ($CA \downarrow$).
+   Si $E_{\text{priv}}$ et $I$ ne changent pas, une baisse de l'épargne publique ($E_{\text{pub}} \downarrow$) se traduit par une détérioration du compte courant ($CC \downarrow$).
    \vspace{0.25cm}
    \begin{warning}[Déficits jumeaux]
       \RaggedRight
@@ -1843,19 +1883,19 @@ Puisque $S = S_{P} + S_{G}$, on peut écrire :
          \centering
          \begin{tikzpicture}[x=0.78cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
             \path[use as bounding box] (-0.86,-1.38) rectangle (8.78,6.98);
-            % Mêmes courbes qu'en économie fermée : S_0 : r = 0.75 q ;
-            % S_1 : r = 1.2 + 0.75 q ; I_0 : r = 4.5 - 0.75 q ;
-            % I_1 : r = 6.3 - 0.75 q. À r^{W} = 2.25, S_0 = I_0 = 3,
-            % puis S_1 = 1.4 et I_1 = 5.4.
-            \draw[refline] (1.4,0) node[below, pointlabel, text=HECnavy] {$S_{1}$} -- (1.4,2.25);
+            % Mêmes courbes qu'en économie fermée : E_0 : r = 0.75 q ;
+            % E_1 : r = 1.2 + 0.75 q ; I_0 : r = 4.5 - 0.75 q ;
+            % I_1 : r = 6.3 - 0.75 q. À r^{\text{M}} = 2.25, E_0 = I_0 = 3,
+            % puis E_1 = 1.4 et I_1 = 5.4.
+            \draw[refline] (1.4,0) node[below, pointlabel, text=HECnavy] {$E_{1}$} -- (1.4,2.25);
             \draw[refline] (5.4,0) node[below, pointlabel, text=HECcoral] {$I_{1}$} -- (5.4,2.25);
             \draw[HECgreen!60!black, thick, dashed] (0,2.25) -- (7.7,2.25)
-               node[pos=0, left, pointlabel] {$r^{W}$};
+               node[pos=0, left, pointlabel] {$r^{\text{M}}$};
 
             \draw[original, HECnavy!60] (0,0) -- (6.4,4.8)
-               node[right, curvelabel, text=HECnavy] {$S_{0}$};
+               node[right, curvelabel, text=HECnavy] {$E_{0}$};
             \draw[supply, HECnavy] (0,1.2) -- (5.35,5.2125)
-               node[right, curvelabel, text=HECnavy] {$S_{1}$};
+               node[right, curvelabel, text=HECnavy] {$E_{1}$};
             \draw[original, HECcoral!45] (0,4.5) -- (6,0)
                node[above right, curvelabel, text=HECcoral!75!black] {$I_{0}$};
             \draw[demand, HECcoral] (0,6.3) -- (7.2,0.9)
@@ -1868,21 +1908,23 @@ Puisque $S = S_{P} + S_{G}$, on peut écrire :
             \filldraw[eqpoint=HECcoral] (5.4,2.25) circle (2.8pt);
             \draw[econbrace, HECcoral] (1.4,-0.55) -- (5.4,-0.55)
                node[midway, below=7pt, pointlabel, text=HECnavy] {Financement étranger};
-            \draw[econaxis] (0,0) -- (8,0) node[right] {\footnotesize \(S, I\)};
-            \draw[econaxis] (0,0) -- (0,6.55) node[above] {$r$};
+            \draw[econaxis] (0,0) -- (8,0)
+               node[right=1pt, inner sep=0pt, font=\footnotesize] {\(E, I\)};
+            \draw[econaxis] (0,0) -- (0,6.55)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.41\textwidth}
          \begin{tcolorbox}[colback=HECnavy!5, colframe=HECnavy!5, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
             \RaggedRight\small
             \textbf{À taux mondial donné}\par\vspace{5pt}
-            Les \mbox{centres de données} stimulent $I$. Les gains boursiers peuvent réduire~$S$.
+            Les \mbox{centres de données} stimulent $I$. Les gains boursiers peuvent réduire~$E$.
          \end{tcolorbox}
          \vspace{0.18cm}
          \begin{tcolorbox}[colback=HECgreen!7, colframe=HECgreen!7, boxrule=0pt, arc=7pt, boxsep=0pt, left=9pt, right=9pt, top=8pt, bottom=8pt, before skip=0pt, after skip=0pt]
             \RaggedRight\small
             \textbf{Plus de capitaux étrangers}\par\vspace{5pt}
-            Le reste du monde finance l'écart. Le solde courant $CA = S - I$ se détériore.
+            Le reste du monde finance l'écart. Le solde courant $CC = E - I$ se détériore.
          \end{tcolorbox}
       \end{column}
    \end{columns}
@@ -1908,21 +1950,21 @@ Puisque $S = S_{P} + S_{G}$, on peut écrire :
          \centering
          \begin{tikzpicture}[x=0.78cm, y=0.72cm, pointlabel/.style={font=\footnotesize}]
             \path[use as bounding box] (-0.86,-1.38) rectangle (8.78,6.98);
-            % Domestic S: r = 0.6 + 0.75 q. Domestic I: r = 5.4 - 0.75 q.
-            % At r^{W} = 2.4, S = 2.4 and I = 4.
+            % Domestic E: r = 0.6 + 0.75 q. Domestic I: r = 5.4 - 0.75 q.
+            % At r^{\text{M}} = 2.4, E = 2.4 and I = 4.
 
-            % At r^{W}_{1} = 4.2, S_{1} = 4.8 and I_{1} = 1.6.
-            \draw[refline] (2.4,0) node[below, pointlabel, text=HECgray] {$S_{0}$} -- (2.4,2.4);
+            % At r^{\text{M}}_{1} = 4.2, E_{1} = 4.8 and I_{1} = 1.6.
+            \draw[refline] (2.4,0) node[below, pointlabel, text=HECgray] {$E_{0}$} -- (2.4,2.4);
             \draw[refline] (4,0) node[below, pointlabel, text=HECgray] {$I_{0}$} -- (4,2.4);
             \draw[refline] (1.6,0) node[below, pointlabel, text=HECcoral] {$I_{1}$} -- (1.6,4.2);
-            \draw[refline] (4.8,0) node[below, pointlabel, text=HECnavy] {$S_{1}$} -- (4.8,4.2);
+            \draw[refline] (4.8,0) node[below, pointlabel, text=HECnavy] {$E_{1}$} -- (4.8,4.2);
             \draw[HECgreen!60!black, thick, dashed, opacity=0.5] (0,2.4) -- (7.7,2.4);
-            \node[left, pointlabel, text=HECgray] at (0,2.4) {$r^{W}_{0}$};
+            \node[left, pointlabel, text=HECgray] at (0,2.4) {$r^{\text{M}}_{0}$};
             \draw[HECgreen!60!black, thick, dashed] (0,4.2) -- (7.7,4.2)
-               node[pos=0, left, pointlabel] {$r^{W}_{1}$};
+               node[pos=0, left, pointlabel] {$r^{\text{M}}_{1}$};
 
             \draw[supply, HECnavy] (0,0.6) -- (6.55,5.5125)
-               node[right, curvelabel, text=HECnavy] {$S$};
+               node[right, curvelabel, text=HECnavy] {$E$};
             \draw[demand, HECcoral] (0,5.4) -- (6.4,0.6)
                node[right, curvelabel, text=HECcoral] {$I$};
 
@@ -1932,9 +1974,11 @@ Puisque $S = S_{P} + S_{G}$, on peut écrire :
             \filldraw[eqpoint=HECnavy] (4.8,4.2) circle (2.8pt);
             \filldraw[eqpoint=HECcoral] (1.6,4.2) circle (2.8pt);
             \draw[econbrace, HECgreen!60!black] (1.6,-0.55) -- (4.8,-0.55)
-               node[midway, below=7pt, pointlabel, text=HECnavy] {$CA_{1} > 0$};
-            \draw[econaxis] (0,0) -- (8,0) node[right] {\footnotesize \(S, I\)};
-            \draw[econaxis] (0,0) -- (0,6.55) node[above] {$r$};
+               node[midway, below=7pt, pointlabel, text=HECnavy] {$CC_{1} > 0$};
+            \draw[econaxis] (0,0) -- (8,0)
+               node[right=1pt, inner sep=0pt, font=\footnotesize] {\(E, I\)};
+            \draw[econaxis] (0,0) -- (0,6.55)
+               node[axe niveau] {Taux d’intérêt réel (\(r\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.41\textwidth}

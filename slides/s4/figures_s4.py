@@ -427,7 +427,7 @@ def output_gap_canada():
     # ── Axis formatting ───────────────────────────────────────────────
     ax.set_xlim(gap.index.min(), gap.index.max())
     ax.set_ylim(None, 4)
-    ax.set_ylabel(r"Écart de production (\%)", fontsize=11,
+    ax.set_ylabel(r"Écart de production (\% du PIB potentiel)", fontsize=11,
                   rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
@@ -809,9 +809,9 @@ def yield_curve_usa():
     ax.set_xticklabels([str(y) for y in range(1980, 2030, 5)], fontsize=10)
     ax.set_ylim(-3, 3)
     ax.set_yticks(range(-3, 4, 1))
-    ax.set_yticklabels([f'{x}' + r'\%' for x in range(-3, 4, 1)],
+    ax.set_yticklabels([str(x) for x in range(-3, 4, 1)],
                         fontsize=10)
-    ax.set_ylabel(r"Écart 10 ans $-$ 2 ans (\%)", fontsize=11,
+    ax.set_ylabel(r"Écart de rendement 10 ans $-$ 2 ans (points de pourcentage)", fontsize=11,
                   rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 

@@ -85,7 +85,7 @@
             \item Baisse des salaires nominaux
             \item Baisse des coûts de production
             \item Hausse des profits et de l'offre
-            \item[\textcolor{HECnavy}{$\to$}] \textbf{L’OA se déplace vers la droite}
+            \item[\textcolor{HECnavy}{$\to$}] \textbf{L’OACT se déplace vers la droite}
          \end{enumerate}
       \end{column}
       \begin{column}{0.45\textwidth}
@@ -98,13 +98,13 @@
             \item Hausse des salaires nominaux
             \item Hausse des coûts de production
             \item Baisse des profits et de l'offre
-            \item[\textcolor{HECcoral}{$\to$}] \textbf{L’OA se déplace vers la gauche}
+            \item[\textcolor{HECcoral}{$\to$}] \textbf{L’OACT se déplace vers la gauche}
          \end{enumerate}
       \end{column}
    \end{columns}
    \vspace{0.1cm}
    \begin{keyinsight}
-      Le déplacement de la courbe d’\textbf{offre agrégée à court terme (OA)} ramène la production à $Y_{\text{POT}}$. Alors pourquoi intervenir\,? Parce que cet ajustement a un \textbf{coût} --- voyons lequel.
+      Le déplacement de la courbe d’\textbf{offre agrégée à court terme (OACT)} ramène la production à $Y_{\text{POT}}$. Alors pourquoi intervenir\,? Parce que cet ajustement a un \textbf{coût} --- voyons lequel.
    \end{keyinsight}
 \end{frame}
 
@@ -442,7 +442,7 @@
       % 4 nodes on an ellipse (wider horizontally)
       \node[box] (td)  at (0, 2.6)  {Taux directeur};
       \node[box] (tm)  at (3.8, 0)  {Taux du marché};
-      \node[box] (dep) at (0,-2.6)  {$C$, $I$, $NX$};
+      \node[box] (dep) at (0,-2.6)  {$C$, $I$, $XN$};
       \node[box] (pib) at (-3.8, 0) {PIB $+$ inflation};
       % Curved arrows (clockwise, bend left = outward curvature)
       \draw[flowarrow] (td) to[bend left=25]
@@ -466,21 +466,24 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
             \draw[refline] (0,1.75) node[left, pointlabel] {$P_1$} -- (2.0833,1.75);
             \draw[refline] (2.0833,1.75) -- (2.0833,0) node[below, pointlabel] {$Y_1$};
             \draw[original] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECgray] {DA};
+               node[above right, curvelabel, text=HECgray] {DA$_{0}$};
             \draw[demand, HECnavy] (0,3) -- (5,0)
-               node[below, curvelabel, text=HECnavy] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECnavy] {DA$_{1}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT};
             \draw[shiftarrow, HECnavy] (4.3367,1.3) -- (3.1633,1.3);
             \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (2.0833,1.75) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -500,27 +503,30 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,1.75) node[left, pointlabel] {$P_1$} -- (2.0833,1.75);
             \draw[refline] (2.0833,1.75) -- (2.0833,0) node[below, pointlabel] {$Y_1$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
             \draw[original] (0,3) -- (5,0)
-               node[below, curvelabel, text=HECgray] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECgray] {DA$_{1}$};
             \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECnavy] {DA$''$};
+               node[above right, curvelabel, text=HECnavy] {DA$_{2}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT};
             \draw[shiftarrow, HECnavy] (3.1633,1.3) -- (4.3367,1.3);
             \filldraw[eqpoint=HECgray] (2.0833,1.75) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
          \begin{bizimplication}[Baisse du taux directeur]
             \small\raggedright
-            Le crédit coûte moins cher. $C$, $I$ et $NX$ augmentent, ce qui déplace la DA vers la droite.
+            Le crédit coûte moins cher. $C$, $I$ et $XN$ augmentent, ce qui déplace la DA vers la droite.
          \end{bizimplication}
          \begin{keyinsight}[Retour au potentiel]
             \small\raggedright
@@ -568,21 +574,24 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
             \draw[refline] (0,2.87) node[left, pointlabel] {$P_1$} -- (2.05,2.87);
             \draw[refline] (2.05,2.87) -- (2.05,0) node[below, pointlabel] {$Y_1$};
             \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECnavy] {DA};
+               node[above right, curvelabel, text=HECnavy] {DA$_{0}$};
             \draw[original] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECgray] {OA};
+               node[right, curvelabel, text=HECgray] {OACT$_{0}$};
             \draw[supply, HECcoral] (0,1.64) -- (6.8,5.72)
-               node[right, curvelabel, text=HECcoral] {OA$'$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{1}$};
             \draw[shiftarrow, HECcoral] (5.3,3.84) -- (5.3,4.66);
             \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (2.05,2.87) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -610,22 +619,25 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,2.87) node[left, pointlabel] {$P_1$} -- (2.05,2.87);
             \draw[refline] (2.05,2.87) -- (2.05,0) node[below, pointlabel] {$Y_1$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (1.1,2.3);
             \draw[refline] (1.1,2.3) -- (1.1,0) node[below, pointlabel] {$Y_2$};
             \draw[original] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECgray] {DA};
+               node[above right, curvelabel, text=HECgray] {DA$_{0}$};
             \draw[demand, HECnavy] (0,2.96) -- (4.9333,0)
-               node[below, curvelabel, text=HECnavy] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECnavy] {DA$_{1}$};
             \draw[supply, HECcoral] (0,1.64) -- (6.8,5.72)
-               node[right, curvelabel, text=HECcoral] {OA$'$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{1}$};
             \draw[shiftarrow, HECnavy] (4.65,1.18) -- (3.19,1.18);
             \filldraw[eqpoint=HECgray] (2.05,2.87) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (1.1,2.3) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -649,21 +661,24 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,2.87) node[left, pointlabel] {$P_1$} -- (2.05,2.87);
             \draw[refline] (2.05,2.87) -- (2.05,0) node[below, pointlabel] {$Y_1$};
             \draw[refline] (0,3.44) node[left, pointlabel] {$P_2$} -- (3,3.44);
             \draw[original] (0,4.1) -- (6.8333,0)
-               node[below, curvelabel, text=HECgray] {DA};
+               node[pos=0.96, above right, curvelabel, text=HECgray] {DA$_{0}$};
             \draw[demand, HECnavy] (0,5.24) -- (8.45,0.17)
-               node[pos=0.88, above right, curvelabel, text=HECnavy] {DA$''$};
+               node[pos=0.88, above right, curvelabel, text=HECnavy] {DA$_{2}$};
             \draw[supply, HECcoral] (0,1.64) -- (6.8,5.72)
-               node[right, curvelabel, text=HECcoral] {OA$'$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{1}$};
             \draw[shiftarrow, HECnavy] (5.09,1.18) -- (6.55,1.18);
             \filldraw[eqpoint=HECgray] (2.05,2.87) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (3,3.44) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -778,21 +793,24 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
             \draw[refline] (0,1.7) node[left, pointlabel] {$P_1$} -- (2,1.7);
             \draw[refline] (2,1.7) -- (2,0) node[below, pointlabel] {$Y_1$};
             \draw[original] (0,4.1) -- (6.8333,0)
                node[above right, curvelabel, text=HECgray] {DA$_{2019}$};
             \draw[demand, HECnavy] (0,2.9) -- (4.8333,0)
-               node[below, curvelabel, text=HECnavy] {DA$_{2020}$};
+               node[pos=0.96, above right, xshift=-3pt, yshift=-3pt, curvelabel, text=HECnavy] {DA$_{2020}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA$_{2019}$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{2019}$};
             \draw[shiftarrow, HECnavy] (4.5567,1.15) -- (3.2767,1.15);
             \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (2,1.7) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -824,7 +842,8 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,1.7) node[left, pointlabel] {$P_1$} -- (2,1.7);
             \draw[refline] (2,1.7) -- (2,0) node[below, pointlabel] {$Y_1$};
             \draw[refline] (0,2.1) node[left, pointlabel] {$P_2$} -- (1.3333,2.1);
@@ -832,14 +851,16 @@
             \draw[demand, HECnavy] (0,2.9) -- (4.8333,0)
                node[above right, curvelabel, text=HECnavy] {DA$_{2020}$};
             \draw[original] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECgray] {OA$_{2019}$};
+               node[right, curvelabel, text=HECgray] {OACT$_{2019}$};
             \draw[supply, HECcoral] (0,1.3) -- (6.8,5.38)
-               node[right, curvelabel, text=HECcoral] {OA$_{2020}$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{2020}$};
             \draw[shiftarrow, HECcoral] (5.3,3.824) -- (5.3,4.336);
             \filldraw[eqpoint=HECgray] (2,1.7) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (1.3333,2.1) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -852,7 +873,7 @@
          {\tcbset{equal height group=s5-pandemic-effects}
          \begin{bizimplication}[Effets dans le modèle]
             \small
-            \textbf{\textcolor{HECnavy}{OA vers la gauche}}
+            \textbf{\textcolor{HECnavy}{OACT vers la gauche}}
             \par\medskip
             \begin{tabularx}{\linewidth}{@{}>{\bfseries}l@{\hspace{0.4cm}}X@{}}
                PIB & $\downarrow$ davantage \\[3pt]
@@ -871,22 +892,25 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below left, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,2.1) node[left, pointlabel] {$P_2$} -- (1.3333,2.1);
             \draw[refline] (1.3333,2.1) -- (1.3333,0) node[below, pointlabel] {$Y_2$};
             \draw[refline] (0,3.4) node[left, pointlabel] {$P_3$} -- (3.5,3.4);
-            \draw[refline] (3.5,3.4) -- (3.5,0) node[below, pointlabel] {$Y_3$};
+            \draw[refline] (3.5,3.4) -- (3.5,0) node[below right, pointlabel] {$Y_3$};
             \draw[original] (0,2.9) -- (4.8333,0)
-               node[below, curvelabel, text=HECgray] {DA$_{2020}$};
+               node[pos=0.96, above right, curvelabel, text=HECgray] {DA$_{2020}$};
             \draw[demand, HECnavy] (0,5.5) -- (8.55,0.37)
                node[pos=0.88, above right, curvelabel, text=HECnavy] {DA$_{2021}$};
             \draw[supply, HECcoral] (0,1.3) -- (6.8,5.38)
-               node[right, curvelabel, text=HECcoral] {OA$_{2020}$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{2020}$};
             \draw[shiftarrow, HECnavy] (3.72,1.3) -- (6.22,1.3);
             \filldraw[eqpoint=HECgray] (1.3333,2.1) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (3.5,3.4) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -986,15 +1010,18 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
             \draw[demand, HECnavy] (0,5.54) -- (8.55,0.41)
-               node[pos=0.88, above right, curvelabel, text=HECnavy] {DA};
+               node[pos=0.88, above right, curvelabel, text=HECnavy] {DA$_{0}$};
             \draw[supply, HECcoral] (0,1.94) -- (6.25,5.69)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT$_{0}$};
             \filldraw[eqpoint=HECnavy] (3,3.74) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -1002,12 +1029,12 @@
             \small\raggedright
             Le PIB est à son potentiel. Les coûts de production élevés continuent d’alimenter l’inflation.
          \end{bizimplication}
-         {\footnotesize\textcolor{HECgray}{La réaction de l’OA dépendra des anticipations d’inflation.}}
+         {\footnotesize\textcolor{HECgray}{La réaction de l’OACT dépendra des anticipations d’inflation.}}
       \end{column}
    \end{columns}
 \end{frame}
 
-\begin{frame}[t]{Le resserrement : que se passe-t-il si OA ne bouge pas\,?}
+\begin{frame}[t]{Le resserrement : que se passe-t-il si OACT ne bouge pas\,?}
    \small
    \vspace{0.1cm}
    \begin{columns}[T]
@@ -1015,27 +1042,30 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
             \draw[refline] (0,3.02) node[left, pointlabel] {$P_1$} -- (1.8,3.02);
             \draw[refline] (1.8,3.02) -- (1.8,0) node[below, pointlabel] {$Y_1$};
             \draw[original] (0,5.54) -- (8.55,0.41)
-               node[pos=0.88, above right, curvelabel, text=HECgray] {DA};
+               node[pos=0.88, above right, curvelabel, text=HECgray] {DA$_{0}$};
             \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
-               node[below, curvelabel, text=HECnavy] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECnavy] {DA$_{1}$};
             \draw[supply, HECcoral] (0,1.94) -- (6.25,5.69)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT$_{0}$};
             \draw[shiftarrow, HECnavy] (6.71,1.38) -- (4.75,1.38);
             \filldraw[eqpoint=HECgray] (3,3.74) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (1.8,3.02) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
          \begin{bizimplication}[Anticipations élevées]
             \small\raggedright
-            Le resserrement réduit la DA. Avec des anticipations d’inflation élevées, l’OA reste fixe et le PIB passe sous son potentiel.
+            Le resserrement réduit la DA. Avec des anticipations d’inflation élevées, l’OACT reste fixe et le PIB passe sous son potentiel.
          \end{bizimplication}
          \begin{warning}[Épisode Volcker (1981)]
             \small\raggedright
@@ -1045,7 +1075,7 @@
    \end{columns}
 \end{frame}
 
-\begin{frame}[t]{Le resserrement : que se passe-t-il si OA s'ajuste\,?}
+\begin{frame}[t]{Le resserrement : que se passe-t-il si OACT s'ajuste\,?}
    \small
    \vspace{0.1cm}
    \begin{columns}[T]
@@ -1053,29 +1083,32 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
             \draw[original] (0,5.54) -- (8.55,0.41)
-               node[pos=0.88, above right, curvelabel, text=HECgray] {DA};
+               node[pos=0.88, above right, curvelabel, text=HECgray] {DA$_{0}$};
             \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
-               node[below, curvelabel, text=HECnavy] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECnavy] {DA$_{1}$};
             \draw[original] (0,1.94) -- (6.25,5.69)
-               node[right, curvelabel, text=HECgray] {OA};
+               node[right, curvelabel, text=HECgray] {OACT$_{0}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA$'$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{1}$};
             \draw[shiftarrow, HECnavy] (6.71,1.38) -- (4.75,1.38);
             \draw[shiftarrow, HECcoral] (5.3,4.96) -- (5.3,3.84);
             \filldraw[eqpoint=HECgray] (3,3.74) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
          \begin{bizimplication}[Anticipations en baisse]
             \small\raggedright
-            Le resserrement réduit la DA. Si l’inflation attendue baisse, l’OA se déplace vers la droite.
+            Le resserrement réduit la DA. Si l’inflation attendue baisse, l’OACT se déplace vers la droite.
          \end{bizimplication}
          \begin{keyinsight}[Atterrissage en douceur]
             \small\raggedright
@@ -1091,18 +1124,19 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,3.74) node[left, pointlabel] {$P_0$} -- (3,3.74);
             \draw[refline] (0,3.02) node[left, pointlabel] {$P_1$} -- (1.8,3.02);
             \draw[refline] (1.8,3.02) -- (1.8,0) node[below, pointlabel] {$Y_1$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
             \draw[original] (0,1.94) -- (6.25,5.69)
-               node[right, curvelabel, text=HECgray] {OA};
+               node[right, curvelabel, text=HECgray] {OACT$_{0}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA$'$};
+               node[right, curvelabel, text=HECcoral] {OACT$_{1}$};
             \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECnavy] {DA$'$};
-            % Trajet graduel le long de l'ancienne OA, puis de la nouvelle DA.
+               node[above right, curvelabel, text=HECnavy] {DA$_{1}$};
+            % Trajet graduel le long de l'ancienne OACT, puis de la nouvelle DA.
             \draw[shiftarrow, HECcoral] (2.84,3.644) -- (1.96,3.116);
             \draw[shiftarrow, HECcoral] (1.96,2.924) -- (2.84,2.396);
             % Trajet direct lorsque les anticipations s'ajustent.
@@ -1111,18 +1145,20 @@
             \filldraw[eqpoint=HECgray] (3,3.74) circle (2.5pt);
             \filldraw[eqpoint=HECcoral] (1.8,3.02) circle (3pt);
             \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
          \begin{warning}[Ajustement graduel]
             \small\raggedright
-            La DA recule et le PIB passe sous son potentiel. Il y revient quand l’OA s’ajuste.
+            La DA recule et le PIB passe sous son potentiel. Il y revient quand l’OACT s’ajuste.
          \end{warning}
          \begin{keyinsight}[Ajustement rapide]
             \small\raggedright
-            L’inflation attendue baisse. L’OA s’ajuste et le PIB peut rester à son potentiel.
+            L’inflation attendue baisse. L’OACT s’ajuste et le PIB peut rester à son potentiel.
          \end{keyinsight}
       \end{column}
    \end{columns}
@@ -1202,7 +1238,7 @@
          \begin{tcolorbox}[colback=HECgreen!8, colframe=HECgreen, boxrule=0.5pt, arc=8pt,
             top=4pt, bottom=4pt, left=6pt, right=6pt,
             equal height group=toolbox]
-            \centering\footnotesize\textbf{Indications prospectives}\\(\textit{forward guidance})\\[3pt]
+            \centering\footnotesize\textbf{Indications prospectives}\\[3pt]
             Communiquer ses intentions futures pour influencer les anticipations
          \end{tcolorbox}
       \end{column}
@@ -1210,7 +1246,7 @@
          \begin{tcolorbox}[colback=HECnavy!8, colframe=HECnavy, boxrule=0.5pt, arc=8pt,
             top=4pt, bottom=4pt, left=6pt, right=6pt,
             equal height group=toolbox]
-            \centering\footnotesize\textbf{Assouplissement quantitatif}\\(\textit{quantitative easing})\\[3pt]
+            \centering\footnotesize\textbf{Assouplissement quantitatif}\\[3pt]
             Acheter des titres à plus longue échéance pour affecter directement les taux long terme
          \end{tcolorbox}
       \end{column}
@@ -1246,7 +1282,7 @@
    {\scriptsize\hfill\href{https://www.bankofcanada.ca/wp-content/uploads/2025/01/review-policy-actions-during-pandemic.pdf}{Banque du Canada, revue des mesures exceptionnelles, p. 26}\par}
 \end{frame}
 
-\begin{frame}[t]{Indications prospectives (\textit{forward guidance})}
+\begin{frame}[t]{Indications prospectives}
    \small
    \vspace{0.2cm}
    \textbf{Idée :} la banque centrale s'engage publiquement à garder son taux directeur bas pour \guillemotleft~aussi longtemps que nécessaire~\guillemotright.
@@ -1255,7 +1291,7 @@
       \setlength\itemsep{0.2cm}
       \item Si les marchés s’attendent à ce que le taux directeur reste bas plus longtemps, la \textbf{moyenne des taux courts anticipés} baisse.
       \item Les taux longs peuvent baisser dès aujourd’hui et soutenir la consommation et l’investissement.
-      \item Exemple : le \textit{dot plot} de la Fed (projections des membres du FOMC)
+      \item Exemple : le graphique des projections de taux des membres du FOMC
    \end{itemize}
    \vspace{0.15cm}
    \begin{warning}
@@ -1376,7 +1412,7 @@
    Certains de ces canaux agissent comme des \textbf{stabilisateurs automatiques} : l'assurance-emploi et l'impôt progressif ajustent $T$ et les transferts \textbf{sans décision politique}.
    \vspace{0.15cm}
    \begin{keyinsight}[Différence fondamentale]
-      $G$ entre \textbf{directement} dans le PIB ($Y = C + I + G + NX$). Les transferts et baisses d'impôts ne stimulent le PIB que si les ménages \textbf{dépensent} l'argent reçu.
+      $G$ entre \textbf{directement} dans le PIB ($Y = C + I + G + XN$). Les transferts et baisses d'impôts ne stimulent le PIB que si les ménages \textbf{dépensent} l'argent reçu.
    \end{keyinsight}
 \end{frame}
 
@@ -1386,21 +1422,24 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,1.75) node[left, pointlabel] {$P_1$} -- (2.0833,1.75);
             \draw[refline] (2.0833,1.75) -- (2.0833,0) node[below, pointlabel] {$Y_1$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
             \draw[original] (0,3) -- (5,0)
-               node[below, curvelabel, text=HECgray] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECgray] {DA$_{1}$};
             \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECnavy] {DA$''$};
+               node[above right, curvelabel, text=HECnavy] {DA$_{2}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT};
             \draw[shiftarrow, HECnavy] (3.1633,1.3) -- (4.3367,1.3);
             \filldraw[eqpoint=HECgray] (2.0833,1.75) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -1432,7 +1471,7 @@
       Décideur & Banque centrale & Gouvernement \\
       Rapidité & Rapide (8 annonces/an) & Lente (processus législatif) \\
       Indépendance & Oui & Non (politique) \\
-      Canal & Taux $\to$ $C$, $I$, $NX$ & $G$ direct + $C, I$ via transferts/impôts \\
+      Canal & Taux $\to$ $C$, $I$, $XN$ & $G$ direct + $C, I$ via transferts/impôts \\
       Précision & Faible (effets diffus) & Peut cibler des secteurs \\
       Limite & Délai, incert., borne zéro & \textcolor{HECcoral}{\textbf{Endettement}} \\
       \bottomrule
@@ -1589,21 +1628,24 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3,2.3);
             \draw[refline] (0,1.64) node[left, pointlabel] {$P_1$} -- (1.9,1.64);
             \draw[refline] (1.9,1.64) -- (1.9,0) node[below, pointlabel] {$Y_1$};
             \draw[original] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECgray] {DA};
+               node[above right, curvelabel, text=HECgray] {DA$_{0}$};
             \draw[demand, HECnavy] (0,2.78) -- (4.6333,0)
-               node[below, curvelabel, text=HECnavy] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECnavy] {DA$_{1}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT};
             \draw[shiftarrow, HECnavy] (4.88,1.02) -- (3.19,1.02);
             \filldraw[eqpoint=HECgray] (3,2.3) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (1.9,1.64) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -1627,21 +1669,24 @@
          \centering
          \begin{tikzpicture}[s5 policy diagram]
             \draw[potline] (3,0) -- (3,5.45)
-               node[above, curvelabel] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3,0) {$Y_{\text{POT}}$};
             \draw[refline] (0,1.64) node[left, pointlabel] {$P_1$} -- (1.9,1.64);
             \draw[refline] (1.9,1.64) -- (1.9,0) node[below, pointlabel] {$Y_1$};
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_2$} -- (3,2.3);
             \draw[original] (0,2.78) -- (4.6333,0)
-               node[below, curvelabel, text=HECgray] {DA$'$};
+               node[pos=0.96, above right, curvelabel, text=HECgray] {DA$_{1}$};
             \draw[demand, HECnavy] (0,4.1) -- (6.8333,0)
-               node[above right, curvelabel, text=HECnavy] {DA$''$};
+               node[above right, curvelabel, text=HECnavy] {DA$_{2}$};
             \draw[supply, HECcoral] (0,0.5) -- (6.8,4.58)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT};
             \draw[shiftarrow, HECnavy] (3.19,1.02) -- (4.88,1.02);
             \filldraw[eqpoint=HECgray] (1.9,1.64) circle (2.5pt);
             \filldraw[eqpoint=HECnavy] (3,2.3) circle (3pt);
-            \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}

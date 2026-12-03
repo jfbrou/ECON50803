@@ -2410,7 +2410,7 @@ def current_accounts_divergence():
     yticks = np.arange(-bound, bound + 0.25, 0.5)
     ax.set_yticks(yticks)
     ax.set_yticklabels([f'{value:.1f}' + r'\%' for value in yticks], fontsize=11)
-    ax.set_ylabel(r'(\% du PIB mondial)', fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r'Solde courant (\% du PIB mondial)', fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
     ax.legend([handles[name] for name in _CA_GROUPS], list(_CA_GROUPS),
               fontsize=9, ncol=3, loc='lower right', frameon=False,
@@ -3495,9 +3495,9 @@ def current_account_and_trade_balance():
         ('Canada', palette[2], 100 * canada.current_account_million / canada.gdp_million,
          100 * canada.trade_balance_million / canada.gdp_million),
     ):
-        ax.plot(current.index, current, color=color, linewidth=2.3, label=f'{country} — CA')
+        ax.plot(current.index, current, color=color, linewidth=2.3, label=f'{country} — CC')
         ax.plot(trade.index, trade, color=color, linewidth=2.3, linestyle=':',
-                label=f'{country} — NX')
+                label=f'{country} — XN')
     ax.axhline(0, color=palette[7], linewidth=0.75)
     year_ticks = [1970, 1980, 1990, 2000, 2010, 2020, 2024]
     ax.set_xticks(year_ticks, labels=[str(year) for year in year_ticks], fontsize=12)
@@ -3505,7 +3505,7 @@ def current_account_and_trade_balance():
     ticks = range(-6, 7, 2)
     ax.set_yticks(ticks, labels=[f'{value}' + r'\%' for value in ticks], fontsize=12)
     ax.set_ylim(ticks[0], ticks[-1])
-    ax.set_ylabel(r'(\% du PIB)', rotation=0, ha='left', fontsize=12)
+    ax.set_ylabel(r'Solde (\% du PIB)', rotation=0, ha='left', fontsize=12)
     ax.yaxis.set_label_coords(0, 1.02)
     style_axes(ax)
     ax.legend(loc='upper right', ncol=2, frameon=False, fontsize=11)
@@ -3532,7 +3532,7 @@ def us_twin_deficits():
     ticks = np.arange(ymin, ymax + 1, 2)
     ax.set_yticks(ticks)
     ax.set_yticklabels([f'{value:.0f}' + r'\%' for value in ticks], fontsize=11)
-    ax.set_ylabel(r'(\% du PIB)', rotation=0, ha='left', fontsize=11)
+    ax.set_ylabel(r'Solde (\% du PIB)', rotation=0, ha='left', fontsize=11)
     ax.yaxis.set_label_coords(0, 1.02)
     style_axes(ax)
     ax.set_axisbelow(True)

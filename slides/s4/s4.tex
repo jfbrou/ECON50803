@@ -6,40 +6,52 @@
 \date{Séance 4}
 
 % Keep the same axes, reference point, and curve colours across the case studies.
-% Arguments: shifts in the DA and OA intercepts, and whether to show Y_POT.
-\newcommand{\sFourCaseDiagram}[3]{\sFourCaseDiagramFrom{0}{0}{#1}{#2}{#3}}
+% Arguments: shifts in the DA and OACT intercepts, and whether to show Y_POT.
+\newcommand{\sFourCaseDiagram}[4][1]{\sFourCaseDiagramFrom{0}{0}{#2}{#3}{#4}{#1}}
 % Start from earlier shifts when depicting a second stage.
-\newcommand{\sFourCaseDiagramFrom}[6][1]{%
+% The last argument indexes DA and the equilibrium when OACT retains its earlier shift.
+\newcommand{\sFourCaseDiagramFrom}[7][1]{%
    \begin{tikzpicture}[s4 curve diagram={9 and 6}]
-      % DA: P = 4.8 - 0.6 Y. OA: P = 0.6 + 0.6 Y.
+      % DA: P = 4.8 - 0.6 Y. OACT: P = 0.6 + 0.6 Y.
       \pgfmathsetmacro{\priorDemand}{4.8 + (#2)}
       \pgfmathsetmacro{\priorSupply}{0.6 + (#3)}
       \pgfmathsetmacro{\priorY}{(\priorDemand - \priorSupply) / 1.2}
       \pgfmathsetmacro{\priorP}{(\priorDemand + \priorSupply) / 2}
       \pgfmathsetmacro{\caseDemand}{4.8 + (#4)}
       \pgfmathsetmacro{\caseSupply}{0.6 + (#5)}
-      \def\priorPrime{}
-      \def\casePrime{$'$}
+      \def\priorCurveIndex{0}
       \def\caseSupplyArrowX{5.5}
       \ifnum#1=2
-         \def\priorPrime{$'$}
-         \def\casePrime{$''$}
+         \def\priorCurveIndex{1}
          \def\caseSupplyArrowX{4.5}
       \fi
       \pgfmathsetmacro{\caseY}{(\caseDemand - \caseSupply) / 1.2}
       \pgfmathsetmacro{\caseP}{(\caseDemand + \caseSupply) / 2}
       \ifnum#6=1
          \draw[potline] (3.5,0) -- (3.5,5.4)
-            node[above, curvelabel] {$Y_{\text{POT}}$};
+            node[above, curvelabel, text=HECgreen!65!black] {OALT};
+         \node[below, pointlabel, text=HECgreen!65!black] at (3.5,0) {$Y_{\text{POT}}$};
          \draw[refline] (0,2.7) node[left, pointlabel, yshift=-2pt] {$P_0$} -- (3.5,2.7);
       \fi
-      \draw[refline] (0,\caseP) node[left, pointlabel, yshift={#6 * 2pt}] {$P_{#1}$} -- (\caseY,\caseP);
-      \draw[refline] (\caseY,\caseP) -- (\caseY,0) node[below, pointlabel] {$Y_{#1}$};
+      \draw[refline] (0,\caseP) node[left, pointlabel, yshift={#6 * 2pt}] {$P_{#7}$} -- (\caseY,\caseP);
+      \pgfmathsetmacro{\caseOutputLabelShift}{#6 == 1 && abs(\caseY - 3.5) < 0.75 ? 8 * sign(\caseY - 3.5) : 0}
+      \draw[refline] (\caseY,\caseP) -- (\caseY,0)
+         node[below, pointlabel, xshift=\caseOutputLabelShift pt] {$Y_{#7}$};
       \pgfmathtruncatemacro{\caseHasDemandShift}{abs((#4) - (#2)) > 0}
       \ifnum\caseHasDemandShift=1
-         \draw[original] (0,\priorDemand) -- ({\priorDemand / 0.6},0) node[pos=0.93, above right, pointlabel] {DA\priorPrime};
+         \tikzset{case demand label/.style={pos=0.96, above right}}
+         \tikzset{case prior demand label/.style={pos=0.93, above right, yshift={#6 * -4pt}}}
+         \ifnum#7>#1
+            \tikzset{case prior demand label/.style={pos=0.77, below left, yshift=-3pt}}
+         \fi
+         % In the impact diagram, use the open space below the solid DA curve.
+         \pgfmathtruncatemacro{\caseDemandLabelsClose}{#6 == 1 && \caseDemand < \priorDemand}
+         \ifnum\caseDemandLabelsClose=1
+            \tikzset{case demand label/.style={pos=0.72, below left, yshift=-3pt}}
+         \fi
+         \draw[original] (0,\priorDemand) -- ({\priorDemand / 0.6},0) node[case prior demand label, pointlabel] {DA$_{\priorCurveIndex}$};
          \draw[demand, HECnavy] (0,\caseDemand) -- ({min(\caseDemand / 0.6,8.8)},{max(\caseDemand - 5.28,0)})
-            node[pos=0.96, above right, curvelabel] {DA\casePrime};
+            node[case demand label, curvelabel] {DA$_{#7}$};
          \pgfmathsetmacro{\oldDemandX}{(\priorDemand - 1.2) / 0.6}
          \pgfmathsetmacro{\newDemandX}{(\caseDemand - 1.2) / 0.6}
          \draw[shiftarrow, HECnavy] ({0.80 * \oldDemandX + 0.20 * \newDemandX},1.2)
@@ -49,21 +61,23 @@
       \fi
       \pgfmathtruncatemacro{\caseHasSupplyShift}{abs((#5) - (#3)) > 0}
       \ifnum\caseHasSupplyShift=1
-         \draw[original] (0,\priorSupply) -- ({(5.1 - \priorSupply) / 0.6},5.1) node[right, pointlabel] {OA\priorPrime};
+         \draw[original] (0,\priorSupply) -- ({(5.1 - \priorSupply) / 0.6},5.1) node[right, pointlabel] {OACT$_{\priorCurveIndex}$};
          \draw[supply, HECcoral] (0,\caseSupply) -- ({(5.1 - \caseSupply) / 0.6},5.1)
-            node[above, curvelabel] {OA\casePrime};
+            node[above, curvelabel] {OACT$_{#1}$};
          \pgfmathsetmacro{\priorSupplyY}{0.6 * \caseSupplyArrowX + \priorSupply}
          \pgfmathsetmacro{\caseSupplyY}{0.6 * \caseSupplyArrowX + \caseSupply}
          \draw[shiftarrow, HECcoral]
             (\caseSupplyArrowX,{0.82 * \priorSupplyY + 0.18 * \caseSupplyY})
             -- (\caseSupplyArrowX,{0.18 * \priorSupplyY + 0.82 * \caseSupplyY});
       \else
-         \draw[supply, HECcoral] (0,0.6) -- (7.5,5.1) node[right, curvelabel] {OA};
+         \draw[supply, HECcoral] (0,0.6) -- (7.5,5.1) node[right, curvelabel] {OACT};
       \fi
       \filldraw[eqfaded] (\priorY,\priorP) circle (2.5pt);
       \filldraw[eqpoint=HECnavy] (\caseY,\caseP) circle (3pt);
-      \draw[econaxis] (0,0) -- (9,0) node[right] {$Y$};
-      \draw[econaxis] (0,0) -- (0,6) node[above] {$P$};
+      \draw[econaxis] (0,0) -- (9,0)
+         node[axe quantité] {PIB réel (\(Y\))};
+      \draw[econaxis] (0,0) -- (0,6)
+         node[axe niveau] {Prix (\(P\))};
    \end{tikzpicture}%
 }
 \newcommand{\sFourCaseFigure}[1]{%
@@ -147,8 +161,8 @@
       \node[phaseR] at (9.75, {\slope*10 + \intercept - 0.1}) {Récession};
       \node[phaseE] at (11.75, {\slope*12+\intercept + 0.1}) {Expansion};
       % Axes (drawn last for z-order)
-      \draw[econaxis] (0,0) -- (0,6) node[above]{$\ln(Y)$};
-      \draw[econaxis] (0,0) -- (13,0) node[right]{$t$};
+      \draw[econaxis] (0,0) -- (0,6) node[axe niveau] {Log du PIB réel};
+      \draw[econaxis] (0,0) -- (13,0) node[axe quantité] {Temps};
    \end{tikzpicture}
 \end{frame}
 
@@ -239,7 +253,8 @@
 \begin{frame}{La courbe de Phillips}
    \begin{figure}
       \centering
-      \includegraphics[width=0.85\textwidth, keepaspectratio]{phillips_curve_advanced.png}
+      \includegraphics[width=0.85\textwidth, keepaspectratio, height=0.69\textheight]{phillips_curve_advanced.png}
+      \par\smallskip{\footnotesize Horizontal : chômage cyclique (points de pourcentage). Vertical : inflation de base (\,\%).\par}
    \end{figure}
 \end{frame}
 
@@ -390,8 +405,9 @@
    \vspace{0.2cm}
    \begin{itemize}
       \setlength\itemsep{0.2cm}
-      \item \textbf{Demande agrégée (DA)} --- quantités demandées par les ménages ($C$), les entreprises ($I$), le gouvernement ($G$) et le reste du monde ($NX$)
-      \item \textbf{Offre agrégée (OA)} --- quantités produites par l'ensemble des entreprises
+      \item \textbf{Demande agrégée (DA)} --- quantités demandées par les ménages ($C$), les entreprises ($I$), le gouvernement ($G$) et le reste du monde ($XN$)
+      \item \textbf{Offre agrégée à court terme (OACT)} --- quantités offertes à chaque niveau des prix
+      \item \textbf{Offre agrégée à long terme (OALT)} --- production au niveau du PIB potentiel
    \end{itemize}
 
    \vspace{0.2cm}
@@ -411,21 +427,23 @@
    \begin{tikzpicture}[scale=1.1]
       % Potential GDP (vertical line)
       \draw[potline] (3.25,0) -- (3.25,5.0)
-         node[above, curvelabel, text=HECgreen] {$Y_{\text{POT}}$};
-      \node[pointlabel, text=HECgreen, below] at (3.25,-0.1) {PIB potentiel};
+         node[above, curvelabel, text=HECgreen!65!black] {OALT};
+      \node[below, pointlabel, text=HECgreen!65!black] at (3.25,0) {$Y_{\text{POT}}$};
       % DA curve: y = -0.68x + 4.746, y-int (0,4.746), x-int (6.98,0)
       \draw[demand] (0,4.746) -- (6.98,0)
          node[above right, curvelabel, text=HECnavy] {DA};
-      % OA curve: y = 0.72x + 0.226, y-int (0,0.226), far end at (6.63,5.0)
+      % OACT curve: y = 0.72x + 0.226, y-int (0,0.226), far end at (6.63,5.0)
       \draw[supply, HECcoral] (0,0.226) -- (6.63,5.0)
-         node[right, curvelabel, text=HECcoral] {OA};
+         node[right, curvelabel, text=HECcoral] {OACT};
       % Axes (drawn last for z-order)
-      \draw[econaxis] (0,0) -- (7.3,0) node[right] {$Y$};
-      \draw[econaxis] (0,0) -- (0,5.3) node[above] {$P$};
+      \draw[econaxis] (0,0) -- (7.3,0)
+         node[axe quantité] {PIB réel (\(Y\))};
+      \draw[econaxis] (0,0) -- (0,5.3)
+         node[axe niveau] {Prix (\(P\))};
    \end{tikzpicture}
 \end{frame}
 
-% Give the four DA and OA diagrams the same physical axes and label margins.
+% Give the four DA and OACT diagrams the same physical axes and label margins.
 \tikzset{
    s4 curve diagram/.style args={#1 and #2}{
       x={6.15cm / #1}, y={4.85cm / #2},
@@ -444,7 +462,7 @@
             \vspace{0.15cm}
 
             \centering
-            $Y = C + I + G + NX$
+            $Y = C + I + G + XN$
          \end{defbox}
          \vspace{0.3cm}
          \begin{keyinsight}
@@ -471,8 +489,10 @@
             \filldraw[eqpoint] (4,1.28) circle (3pt);
             \filldraw[eqpoint] (2,2.83) circle (3pt);
             % Axes (drawn last for z-order)
-            \draw[econaxis] (0,0) -- (5.95,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,4.7) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (5.95,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,4.7)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
@@ -491,32 +511,33 @@
             \item Hausse de la confiance ($C \uparrow$)
             \item Optimisme des entreprises ($I \uparrow$)
             \item Hausse des dépenses gouv.\ ($G \uparrow$)
-            \item Boom d'exportations ($NX \uparrow$)
+            \item Boom d'exportations ($XN \uparrow$)
          \end{itemize}
          \vspace{0.2cm}
          {\footnotesize\textcolor{HECgray}{Les chocs inverses déplacent la DA vers la gauche.}}
       \end{column}
       \begin{column}{0.52\textwidth}
          \centering
-         \vspace{0.2cm}
          \begin{tikzpicture}[s4 curve diagram={7.4 and 5.63}]
             % Original DA (dashed gray): y = -0.7346x + 4.170, y-int (0,4.170), x-int (5.68,0)
             \draw[original] (0,4.170) -- (5.68,0)
-               node[above right, pointlabel] {DA};
+               node[above right, pointlabel] {DA$_{0}$};
             % Shifted DA' (green, solid): y = -0.75x + 5.325, y-int (0,5.325), x-int (7.1,0)
             \draw[curveshift, HECgreen] (0,5.325) -- (7.1,0)
-               node[above right, curvelabel] {DA$'$};
+               node[above right, curvelabel] {DA$_{1}$};
             % Shift arrow: horizontal from DA to DA' at y=2.2
-            \draw[shiftarrow, HECgreen] (2.68,2.2) -- (4.17,2.2);
+            \draw[shiftarrow, HECgreen] (2.85,2.2) -- (3.99,2.2);
             % Axes (drawn last for z-order)
-            \draw[econaxis] (0,0) -- (7.4,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,5.63) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (7.4,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,5.63)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
 \end{frame}
 
-\begin{frame}[t]{L'offre agrégée (OA)}\examtag
+\begin{frame}[t]{L'offre agrégée à court terme (OACT)}\examtag
    \small
    \begin{columns}[T]
       \begin{column}{0.47\textwidth}
@@ -535,9 +556,9 @@
          \centering
          \vspace{0.2cm}
          \begin{tikzpicture}[s4 curve diagram={5.5 and 4.5}]
-            % OA curve: y = 0.7767x + 0.1135, y-int (0,0.1135), far end (5.2,4.16)
+            % OACT curve: y = 0.7767x + 0.1135, y-int (0,0.1135), far end (5.2,4.16)
             \draw[supply, HECcoral] (0,0.1135) -- (5.2,4.16)
-               node[right, curvelabel, text=HECcoral] {OA};
+               node[right, curvelabel, text=HECcoral] {OACT};
             % Dotted reference lines
             \draw[refline] (1.5,0) node[below, pointlabel] {$Y_1$} -- (1.5,1.28);
             \draw[refline] (0,1.28) node[left, pointlabel] {$P_1$} -- (1.5,1.28);
@@ -551,14 +572,16 @@
             \filldraw[eqpoint] (3.5,2.83) circle (3pt);
             \filldraw[eqpoint] (1.5,1.28) circle (3pt);
             % Axes (drawn last for z-order)
-            \draw[econaxis] (0,0) -- (5.5,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,4.5) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (5.5,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,4.5)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
 \end{frame}
 
-\begin{frame}[t]{Ce qui déplace la courbe OA}\examtag
+\begin{frame}[t]{Ce qui déplace la courbe OACT}\examtag
    \small
    Tout ce qui modifie les \textbf{coûts de production} des entreprises à prix donnés :
    \vspace{0.5cm}
@@ -574,25 +597,26 @@
             \item Amélioration des chaînes d'approvisionnement
          \end{itemize}
          \vspace{0.2cm}
-         {\footnotesize\textcolor{HECgray}{Les chocs inverses déplacent l’OA vers la gauche.}}
+         {\footnotesize\textcolor{HECgray}{Les chocs inverses déplacent l’OACT vers la gauche.}}
       \end{column}
       \begin{column}{0.52\textwidth}
          \centering
-         \vspace{0.2cm}
          \begin{tikzpicture}[s4 curve diagram={6.55 and 4.5}]
-            % Original OA (dashed gray): y = 0.7767x + 0.1135, y-int (0,0.1135), far end (5.26,4.2)
+            % Original OACT (dashed gray): y = 0.7767x + 0.1135, y-int (0,0.1135), far end (5.26,4.2)
             \draw[original] (0,0.1135) -- (5.26,4.2)
-               node[right, pointlabel] {OA};
-            % Shifted OA' (green, solid): y = 0.7778x - 0.6667, x-int (0.86,0), far end (6.25,4.2)
+               node[above left, yshift=2pt, pointlabel] {OACT$_{0}$};
+            % Shifted OACT' (green, solid): y = 0.7778x - 0.6667, x-int (0.86,0), far end (6.25,4.2)
             \draw[curveshift, HECgreen] (0.86,0) -- (6.25,4.2)
-               node[right, curvelabel] {OA$'$};
-            % Shift arrow: horizontal from OA to OA' at y=2.2
-            % On OA: x = 0.5 + (9/7)(2.2 - 0.5) = 2.69
-            % On OA': x = 1.5 + (9/7)(2.2 - 0.5) = 3.69
-            \draw[shiftarrow, HECgreen] (2.69,2.2) -- (3.69,2.2);
+               node[right, curvelabel] {OACT$_{1}$};
+            % Shift arrow: horizontal from OACT to OACT' at y=2.2
+            % On OACT: x = 0.5 + (9/7)(2.2 - 0.5) = 2.69
+            % On OACT': x = 1.5 + (9/7)(2.2 - 0.5) = 3.69
+            \draw[shiftarrow, HECgreen] (2.83,2.2) -- (3.54,2.2);
             % Axes (drawn last for z-order)
-            \draw[econaxis] (0,0) -- (6.55,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,4.5) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (6.55,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,4.5)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
    \end{columns}
@@ -603,15 +627,17 @@
    \begin{tikzpicture}[scale=1.2]
       % DA: y = -0.6x + 4.1, y-int (0,4.1), x-int (6.833,0)
       \draw[demand] (0,4.1) -- (6.833,0) node[above right, curvelabel] {DA};
-      % OA: y = 0.6x + 0.5, y-int (0,0.5), far end (6.9,4.64)
-      \draw[supply, HECcoral] (0,0.5) -- (6.9,4.64) node[right, curvelabel] {OA};
+      % OACT: y = 0.6x + 0.5, y-int (0,0.5), far end (6.9,4.64)
+      \draw[supply, HECcoral] (0,0.5) -- (6.9,4.64) node[right, curvelabel] {OACT};
       % Intersection: -0.6x+4.1 = 0.6x+0.5 => x=3.0, y=2.3
       \draw[refline] (3.0,0) node[below, pointlabel] {$Y^*$} -- (3.0,2.3);
       \draw[refline] (0,2.3) node[left, pointlabel] {$P^*$} -- (3.0,2.3);
       \filldraw[eqpoint] (3.0,2.3) circle (3pt);
       % Axes (drawn last for z-order)
-      \draw[econaxis] (0,0) -- (7.2,0) node[right] {$Y$};
-      \draw[econaxis] (0,0) -- (0,5.0) node[above] {$P$};
+      \draw[econaxis] (0,0) -- (7.2,0)
+         node[axe quantité] {PIB réel (\(Y\))};
+      \draw[econaxis] (0,0) -- (0,5.0)
+         node[axe niveau] {Prix (\(P\))};
    \end{tikzpicture}
 \end{frame}
 
@@ -623,29 +649,32 @@
          \begin{tikzpicture}[s4 curve diagram={9 and 6}, xscale=1.05]
             % Y_POT
             \draw[potline] (3.0,0) -- (3.0,5.5)
-               node[above, curvelabel, text=HECgreen] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3.0,0) {$Y_{\text{POT}}$};
             % Dotted reference lines
             \draw[refline, HECcoral] (2.08,0) node[below, pointlabel] {$Y_1$} -- (2.08,1.75);
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3.0,2.3);
             \draw[refline, HECcoral] (0,1.75) node[left, pointlabel] {$P_1$} -- (2.08,1.75);
-            % OA: y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
+            % OACT: y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
             \draw[supply] (0,0.5) -- (8.7,5.72)
-               node[right, curvelabel, text=HECnavy] {OA};
+               node[right, curvelabel, text=HECnavy] {OACT$_{0}$};
             % DA original (dashed): y = -0.6x + 4.1 → y-int (0,4.1), x-int (6.83,0)
             \draw[original] (0,4.1) -- (6.83,0)
-               node[above right, curvelabel, text=HECgray] {DA};
+               node[above right, curvelabel, text=HECgray] {DA$_{0}$};
             % DA' shifted left: y = -0.6x + 3.0 → y-int (0,3.0), x-int (5.0,0)
             \draw[curveshift, HECcoral] (0,3.0) -- (5.0,0)
-               node[above right, curvelabel, text=HECcoral] {DA$'$};
-            % E0: DA ∩ OA at (3.0, 2.3)
+               node[above right, curvelabel, text=HECcoral] {DA$_{1}$};
+            % E0: DA ∩ OACT at (3.0, 2.3)
             \filldraw[eqpoint=HECgray] (3.0,2.3) circle (3pt);
-            % E1: DA' ∩ OA at (2.08, 1.75)
+            % E1: DA' ∩ OACT at (2.08, 1.75)
             \filldraw[eqpoint=HECcoral] (2.08,1.75) circle (3pt);
             % Shock arrow (DA → DA') at y=1.3: DA at x=4.67, DA' at x=2.83
             \draw[shiftarrow, HECcoral] (4.5,1.3) -- (3.0,1.3);
             % Axes
-            \draw[econaxis] (0,0) -- (9.0,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6.0) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9.0,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6.0)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -671,28 +700,31 @@
          \begin{tikzpicture}[s4 curve diagram={9 and 6}, xscale=1.05]
             % Y_POT
             \draw[potline] (3.0,0) -- (3.0,5.5)
-               node[above, curvelabel, text=HECgreen] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3.0,0) {$Y_{\text{POT}}$};
             % Dotted reference lines
             \draw[refline, HECcoral] (2.08,0) node[below, pointlabel] {$Y_1$} -- (2.08,1.75);
             \draw[refline, HECnavy] (0,1.2) node[left, pointlabel] {$P_{LT}$} -- (3.0,1.2);
-            % OA original (dashed): y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
+            % OACT original (dashed): y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
             \draw[original] (0,0.5) -- (8.7,5.72)
-               node[right, curvelabel, text=HECgray] {OA};
+               node[right, curvelabel, text=HECgray] {OACT$_{0}$};
             % DA' (solid, the new demand): y = -0.6x + 3.0 → y-int (0,3.0), x-int (5.0,0)
             \draw[demand, HECcoral] (0,3.0) -- (5.0,0)
-               node[above right, curvelabel, text=HECcoral] {DA$'$};
-            % OA' shifted right: y = 0.6x - 0.6 → x-int (1.0,0), far end (8.7,4.62)
+               node[above right, curvelabel, text=HECcoral] {DA$_{1}$};
+            % OACT' shifted right: y = 0.6x - 0.6 → x-int (1.0,0), far end (8.7,4.62)
             \draw[supply] (1.0,0) -- (8.7,4.62)
-               node[right, curvelabel, text=HECnavy] {OA$'$};
-            % E1: DA' ∩ OA at (2.08, 1.75)
+               node[right, curvelabel, text=HECnavy] {OACT$_{1}$};
+            % E1: DA' ∩ OACT at (2.08, 1.75)
             \filldraw[eqpoint=HECcoral] (2.08,1.75) circle (3pt);
-            % E_LT: DA' ∩ OA' at (3.0, 1.2)
+            % E_LT: DA' ∩ OACT' at (3.0, 1.2)
             \filldraw[eqpoint=HECnavy] (3.0,1.2) circle (3pt);
-            % OA adjustment arrow (OA → OA') at x=4.5: OA at y=3.2, OA' at y=2.1
+            % OACT adjustment arrow (OACT → OACT') at x=4.5: OACT at y=3.2, OACT' at y=2.1
             \draw[shiftarrow, HECnavy] (4.5,3.05) -- (4.5,2.25);
             % Axes
-            \draw[econaxis] (0,0) -- (9.0,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6.0) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9.0,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6.0)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -702,7 +734,7 @@
             \begin{enumerate}
                \setlength\itemsep{0.12cm}
                \item Chômage élevé\\ $\to$ salaires nominaux $\downarrow$.
-               \item Les coûts baissent.\\ L’OA va à droite.
+               \item Les coûts baissent.\\ L’OACT va à droite.
                \item La production revient à $Y_{\text{POT}}$, à un prix $P_{LT}$ plus bas qu’avant le choc.
             \end{enumerate}
          \end{bizimplication}
@@ -718,29 +750,32 @@
          \begin{tikzpicture}[s4 curve diagram={9 and 6}, xscale=1.05]
             % Y_POT
             \draw[potline] (3.0,0) -- (3.0,5.5)
-               node[above, curvelabel, text=HECgreen] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3.0,0) {$Y_{\text{POT}}$};
             % Dotted reference lines
             \draw[refline] (0,2.3) node[left, pointlabel] {$P_0$} -- (3.0,2.3);
             \draw[refline, HECcoral] (3.92,0) node[below, pointlabel] {$Y_1$} -- (3.92,2.85);
             \draw[refline, HECcoral] (0,2.85) node[left, pointlabel] {$P_1$} -- (3.92,2.85);
-            % OA: y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
+            % OACT: y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
             \draw[supply] (0,0.5) -- (8.7,5.72)
-               node[right, curvelabel, text=HECnavy] {OA};
+               node[right, curvelabel, text=HECnavy] {OACT$_{0}$};
             % DA original (dashed): y = -0.6x + 4.1 → y-int (0,4.1), x-int (6.83,0)
             \draw[original] (0,4.1) -- (6.83,0)
-               node[above right, curvelabel, text=HECgray] {DA};
+               node[above right, curvelabel, text=HECgray] {DA$_{0}$};
             % DA' shifted right: y = -0.6x + 5.2 → y-int (0,5.2), x-int (8.67,0)
             \draw[curveshift, HECcoral] (0,5.2) -- (8.67,0)
-               node[pos=0.87, above right, curvelabel, text=HECcoral] {DA$'$};
-            % E0: DA ∩ OA at (3.0, 2.3)
+               node[pos=0.87, above right, curvelabel, text=HECcoral] {DA$_{1}$};
+            % E0: DA ∩ OACT at (3.0, 2.3)
             \filldraw[eqpoint=HECgray] (3.0,2.3) circle (3pt);
-            % E1: DA' ∩ OA at (3.92, 2.85)
+            % E1: DA' ∩ OACT at (3.92, 2.85)
             \filldraw[eqpoint=HECcoral] (3.92,2.85) circle (3pt);
             % Shock arrow (DA → DA') at y=3.2: DA at x=1.5, DA' at x=3.33
             \draw[shiftarrow, HECcoral] (1.7,3.2) -- (3.1,3.2);
             % Axes
-            \draw[econaxis] (0,0) -- (9.0,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6.0) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9.0,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6.0)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -766,28 +801,31 @@
          \begin{tikzpicture}[s4 curve diagram={9 and 6}, xscale=1.05]
             % Y_POT
             \draw[potline] (3.0,0) -- (3.0,5.5)
-               node[above, curvelabel, text=HECgreen] {$Y_{\text{POT}}$};
+               node[above, curvelabel, text=HECgreen!65!black] {OALT};
+            \node[below, pointlabel, text=HECgreen!65!black] at (3.0,0) {$Y_{\text{POT}}$};
             % Dotted reference lines
             \draw[refline, HECcoral] (3.92,0) node[below, pointlabel] {$Y_1$} -- (3.92,2.85);
             \draw[refline, HECnavy] (0,3.4) node[left, pointlabel] {$P_{LT}$} -- (3.0,3.4);
-            % OA original (dashed): y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
+            % OACT original (dashed): y = 0.6x + 0.5 → y-int (0,0.5), far end (8.7,5.72)
             \draw[original] (0,0.5) -- (8.7,5.72)
-               node[right, curvelabel, text=HECgray] {OA};
+               node[right, curvelabel, text=HECgray] {OACT$_{0}$};
             % DA' (solid, the new demand): y = -0.6x + 5.2 → y-int (0,5.2), x-int (8.67,0)
             \draw[demand, HECcoral] (0,5.2) -- (8.67,0)
-               node[pos=0.87, above right, curvelabel, text=HECcoral] {DA$'$};
-            % OA' shifted left: y = 0.6x + 1.6 → y-int (0,1.6), far end (6.83,5.7)
+               node[pos=0.87, above right, curvelabel, text=HECcoral] {DA$_{1}$};
+            % OACT' shifted left: y = 0.6x + 1.6 → y-int (0,1.6), far end (6.83,5.7)
             \draw[supply] (0,1.6) -- (6.83,5.7)
-               node[right, curvelabel, text=HECnavy] {OA$'$};
-            % E1: DA' ∩ OA at (3.92, 2.85)
+               node[right, curvelabel, text=HECnavy] {OACT$_{1}$};
+            % E1: DA' ∩ OACT at (3.92, 2.85)
             \filldraw[eqpoint=HECcoral] (3.92,2.85) circle (3pt);
-            % E_LT: DA' ∩ OA' at (3.0, 3.4)
+            % E_LT: DA' ∩ OACT' at (3.0, 3.4)
             \filldraw[eqpoint=HECnavy] (3.0,3.4) circle (3pt);
-            % OA adjustment arrow (OA → OA')
+            % OACT adjustment arrow (OACT → OACT')
             \draw[shiftarrow, HECnavy] (1.5,1.55) -- (1.5,2.35);
             % Axes
-            \draw[econaxis] (0,0) -- (9.0,0) node[right] {$Y$};
-            \draw[econaxis] (0,0) -- (0,6.0) node[above] {$P$};
+            \draw[econaxis] (0,0) -- (9.0,0)
+               node[axe quantité] {PIB réel (\(Y\))};
+            \draw[econaxis] (0,0) -- (0,6.0)
+               node[axe niveau] {Prix (\(P\))};
          \end{tikzpicture}
       \end{column}
       \begin{column}{0.42\textwidth}
@@ -797,7 +835,7 @@
             \begin{enumerate}
                \setlength\itemsep{0.12cm}
                \item Chômage faible\\ $\to$ salaires nominaux $\uparrow$.
-               \item Les coûts montent.\\ L’OA va à gauche.
+               \item Les coûts montent.\\ L’OACT va à gauche.
                \item La production revient à $Y_{\text{POT}}$, à un prix $P_{LT}$ plus élevé qu’avant le choc.
             \end{enumerate}
          \end{bizimplication}
@@ -826,7 +864,7 @@
    \begin{enumerate}
       \setlength\itemsep{0.29cm}
       \item \textbf{Étincelle} — Quel événement déclenche le recul de l’activité\,?
-      \item \textbf{Transmission} — Comment le choc se propage-t-il à la demande, à l’offre ou aux deux\,?
+      \item \textbf{Transmission} — Le choc touche-t-il la demande, l’offre ou les deux\,?
       \item \textbf{Pare-feu} — Quelle réponse peut limiter les dégâts\,?
    \end{enumerate}
    \vspace{0.2cm}
@@ -865,8 +903,8 @@
       \textbf{Choc négatif} & \textbf{Courbes} & \textbf{Production} & \textbf{Pression sur les prix} \\
       \midrule
       Demande & DA $\leftarrow$ & $\downarrow$ & $\downarrow$ \\
-      Offre & OA $\leftarrow$ & $\downarrow$ & $\uparrow$ \\
-      Mixte & DA et OA $\leftarrow$ & $\downarrow$ & $\uparrow$ ou $\downarrow$ selon le choc dominant \\
+      Offre & OACT $\leftarrow$ & $\downarrow$ & $\uparrow$ \\
+      Mixte & DA et OACT $\leftarrow$ & $\downarrow$ & $\uparrow$ ou $\downarrow$ selon le choc dominant \\
       \bottomrule
    \end{tabularx}
    \vspace{0.3cm}
@@ -950,14 +988,14 @@
    \begin{columns}[T]
       \begin{column}{0.54\textwidth}
          \centering
-         \sFourCaseDiagramFrom[2]{-1.35}{0.65}{0.05}{1.45}{0}
+         \sFourCaseDiagramFrom[2]{-1.35}{0.65}{0.05}{1.45}{0}{2}
       \end{column}
       \begin{column}{0.43\textwidth}
          \begin{bizimplication}[Demande en reprise]
             \small\RaggedRight Avec la réouverture, la consommation et l’investissement reprennent. La DA se déplace vers la droite.
          \end{bizimplication}
          \begin{warning}[Offre sous pression]
-            \small\RaggedRight Les perturbations des chaînes d’approvisionnement limitent la production. L’OA recule.
+            \small\RaggedRight Les perturbations des chaînes d’approvisionnement limitent la production. L’OACT recule.
          \end{warning}
          {\scriptsize\hfill\href{https://www.federalreserve.gov/monetarypolicy/2021-07-mpr-summary.htm}{Réserve fédérale, juillet 2021}}
       \end{column}
@@ -976,8 +1014,8 @@
       \textbf{Épisode} & \textbf{Mécanisme dominant} & \textbf{Courbes} & \textbf{Inflation observée} \\
       \midrule
       2007–2009 & Le crédit et les dépenses reculent & DA $\leftarrow$ & Ralentit \\
-      1973–1975 & Les coûts de l’énergie bondissent & OA $\leftarrow$ & Accélère \\
-      2020 & Les dépenses et la production sont limitées & DA et OA $\leftarrow$ & Ralentit d’abord \\
+      1973–1975 & Les coûts de l’énergie bondissent & OACT $\leftarrow$ & Accélère \\
+      2020 & Les dépenses et la production sont limitées & DA et OACT $\leftarrow$ & Ralentit d’abord \\
       \bottomrule
    \end{tabularx}
    \vspace{0.3cm}
@@ -1134,7 +1172,7 @@
    \begin{columns}[T]
       \begin{column}{0.54\textwidth}
          \centering
-         \sFourCaseDiagram{0.85}{1.4}{1}
+         \sFourCaseDiagram[2]{0.85}{1.4}{1}
       \end{column}
       \begin{column}{0.43\textwidth}
          \begin{warning}[Même choc d’offre]

@@ -367,10 +367,10 @@
             \draw[refline, HECgreen] (0,2.85) node[left, pointlabel, text=HECgreen] {$r_1^*$} -- (2.2,2.85);
             % Original S (dashed gray)
             \draw[original] (0,0) -- (5.5,4.125)
-               node[right, curvelabel, text=HECgray] {$S$};
+               node[right, curvelabel, text=HECgray] {$S_{0}$};
             % New S' (shifted left, HECgreen)
             \draw[curveshift, HECgreen] (0,1.2) -- (4.3,4.425)
-               node[right, curvelabel, text=HECgreen] {$S'$};
+               node[right, curvelabel, text=HECgreen] {$S_{1}$};
             % I curve (unchanged)
             \draw[very thick, HECcoral] (0,4.5) -- (6.0,0)
                node[above, curvelabel, text=HECcoral] {$I$};
@@ -427,10 +427,10 @@
                node[right, curvelabel, text=HECnavy] {$S$};
             % Original I (dashed gray)
             \draw[original] (0,4.5) -- (6.0,0)
-               node[above, curvelabel, text=HECgray] {$I$};
+               node[above, curvelabel, text=HECgray] {$I_{0}$};
             % New I' (shifted right, HECgreen)
             \draw[curveshift, HECgreen] (0,5.7) -- (7.0,0.45)
-               node[above, curvelabel, text=HECgreen] {$I'$};
+               node[above, curvelabel, text=HECgreen] {$I_{1}$};
             % Shift arrow (rightward on I) — at r=3.5: I at q=1.33, I' at q=2.93
             \draw[shiftarrow, HECgreen] (1.5,3.5) -- (2.8,3.5);
             % Original equilibrium (faded)
@@ -712,25 +712,25 @@
          \node[font=\normalsize\bfseries, text=HECnavy] at (3.25,5.3) {Monde};
          % Old r^W (faded)
          \draw[HECgreen!40, thick, dotted] (0,2.5) -- (6.5,2.5);
-         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^W$};
+         \node[left, yshift=-3pt, pointlabel, text=HECgray] at (0,2.5) {$r^{W}_{0}$};
          % New r^W'
          \draw[HECgreen, very thick, dotted] (0,2.8) -- (6.5,2.8);
-         \node[left, pointlabel, text=HECgreen] at (0,2.8) {$r^{W\prime}$};
+         \node[left, yshift=3pt, pointlabel, text=HECgreen] at (0,2.8) {$r^{W}_{1}$};
          % I^W unchanged (coral): slope -0.8 same as domestic, clipped at axis
          \draw[very thick, HECcoral] (0.375,5.0) -- (6.5,0.1)
             node[above, xshift=-2pt, curvelabel, text=HECcoral] {$I^W$};
          % Original S^W (gray dashed): slope 0.8, x-intercept at q=0.375
          \draw[original] (0.375,0) -- (6.5,4.9)
-            node[right, font=\small, text=HECgray] {$S^W$};
+            node[right, font=\small, text=HECgray] {$S^{W}_{0}$};
          % New S^W' (green, shifted left): r=0.8q+0.3
          \draw[curveshift, HECgreen] (0,0.3) -- (6.125,5.2)
-            node[right, curvelabel, text=HECgreen] {$S^{W\prime}$};
+            node[above left, yshift=1pt, curvelabel, text=HECgreen] {$S^{W}_{1}$};
          % Shift arrow at r=1.5
-         \draw[shiftarrow, HECgreen] (2.25,1.5) -- (1.5,1.5);
+         \draw[shiftarrow, HECgreen] (2.12,1.5) -- (1.64,1.5);
          % Old equilibrium (faded)
          \filldraw[eqfaded] (3.5,2.5) circle (2.5pt);
          % New equilibrium
-         \draw[refline, HECgreen] (3.125,0) node[below, pointlabel, text=HECgreen] {$S^{W\prime}\!=\!I^W$} -- (3.125,2.8);
+         \draw[refline, HECgreen] (3.125,0) node[below, pointlabel, text=HECgreen] {$S^{W}_{1}\!=\!I^W$} -- (3.125,2.8);
          \filldraw[eqpoint=HECgreen] (3.125,2.8) circle (3pt);
          % Axes
          \draw[econaxis] (0,0) -- (6.5,0) node[right] {$S, I$};
@@ -742,25 +742,25 @@
          \node[font=\normalsize\bfseries, text=HECnavy] at (3.0,5.5) {É.-U.};
          % Old r^W (faded)
          \draw[HECgreen!40, thick, dotted] (0,2.5) -- (6.0,2.5);
-         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^W$};
+         \node[left, yshift=-3pt, pointlabel, text=HECgray] at (0,2.5) {$r^{W}_{0}$};
          % New r^W'
          \draw[HECgreen, very thick, dotted] (0,2.8) -- (6.0,2.8);
-         \node[left, pointlabel, text=HECgreen] at (0,2.8) {$r^{W\prime}$};
+         \node[left, yshift=3pt, pointlabel, text=HECgreen] at (0,2.8) {$r^{W}_{1}$};
          % Original S (gray dashed)
          \draw[original] (0,0.1) -- (6,4.9)
-            node[right, font=\small, text=HECgray] {$S$};
+            node[right, font=\small, text=HECgray] {$S_{0}$};
          % New S' (green, shifted left)
          \draw[curveshift, HECgreen] (0,1.5) -- (4.5,5.1)
-            node[right, curvelabel, text=HECgreen] {$S'$};
+            node[right, curvelabel, text=HECgreen] {$S_{1}$};
          % Shift arrow on S at r=3.5
-         \draw[shiftarrow, HECgreen] (4.25,3.5) -- (2.5,3.5);
+         \draw[shiftarrow, HECgreen] (3.99,3.5) -- (2.76,3.5);
          % I unchanged (coral)
          \draw[very thick, HECcoral] (0,4.9) -- (6,0.1)
             node[above, curvelabel, text=HECcoral] {$I$};
          % Old equilibrium (single dot, CA=0)
          \filldraw[eqfaded] (3.0,2.5) circle (2.5pt);
          % New allocations at r^W'=2.8
-         \draw[refline] (1.625,0) node[below, pointlabel] {$S'$} -- (1.625,2.8);
+         \draw[refline] (1.625,0) node[below, pointlabel] {$S_{1}$} -- (1.625,2.8);
          \draw[refline] (2.625,0) node[below, pointlabel] {$I$} -- (2.625,2.8);
          \filldraw[eqpoint=HECgreen] (1.625,2.8) circle (2.7pt);
          \filldraw[eqpoint=HECcoral] (2.625,2.8) circle (2.7pt);
@@ -821,25 +821,25 @@
          \node[font=\normalsize\bfseries, text=HECnavy] at (3.25,5.3) {Monde};
          % Old r^W (faded)
          \draw[HECgreen!40, thick, dotted] (0,2.5) -- (6.5,2.5);
-         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^W$};
+         \node[left, yshift=-3pt, pointlabel, text=HECgray] at (0,2.5) {$r^{W}_{0}$};
          % New r^W'
          \draw[HECgreen, very thick, dotted] (0,2.8) -- (6.5,2.8);
-         \node[left, pointlabel, text=HECgreen] at (0,2.8) {$r^{W\prime}$};
+         \node[left, yshift=3pt, pointlabel, text=HECgreen] at (0,2.8) {$r^{W}_{1}$};
          % S^W unchanged (navy): slope 0.8, x-intercept at q=0.375
          \draw[very thick, HECnavy] (0.375,0) -- (6.5,4.9)
             node[right, curvelabel, text=HECnavy] {$S^W$};
          % Original I^W (gray dashed): slope -0.8, clipped at axis
          \draw[original] (0.375,5.0) -- (6.5,0.1)
-            node[above, xshift=-2pt, font=\small, text=HECgray] {$I^W$};
+            node[pos=0.92, above, xshift=-4pt, yshift=3pt, font=\small, text=HECgray] {$I^{W}_{0}$};
          % New I^W' (green, shifted right): r=-0.8q+5.9, clipped
          \draw[curveshift, HECgreen] (1.125,5.0) -- (6.5,0.7)
-            node[right, curvelabel, text=HECgreen] {$I^{W\prime}$};
+            node[right, curvelabel, text=HECgreen] {$I^{W}_{1}$};
          % Shift arrow at r=3.5
-         \draw[shiftarrow, HECgreen] (2.25,3.5) -- (3.0,3.5);
+         \draw[shiftarrow, HECgreen] (2.38,3.5) -- (2.86,3.5);
          % Old equilibrium (faded)
          \filldraw[eqfaded] (3.5,2.5) circle (2.5pt);
          % New equilibrium
-         \draw[refline, HECgreen] (3.875,0) node[below, pointlabel, text=HECgreen] {$S^W\!=\!I^{W\prime}$} -- (3.875,2.8);
+         \draw[refline, HECgreen] (3.875,0) node[below, pointlabel, text=HECgreen] {$S^W\!=\!I^{W}_{1}$} -- (3.875,2.8);
          \filldraw[eqpoint=HECgreen] (3.875,2.8) circle (3pt);
          % Axes
          \draw[econaxis] (0,0) -- (6.5,0) node[right] {$S, I$};
@@ -851,26 +851,26 @@
          \node[font=\normalsize\bfseries, text=HECnavy] at (3.0,5.5) {É.-U.};
          % Old r^W (faded)
          \draw[HECgreen!40, thick, dotted] (0,2.5) -- (6.0,2.5);
-         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^W$};
+         \node[left, yshift=-3pt, pointlabel, text=HECgray] at (0,2.5) {$r^{W}_{0}$};
          % New r^W'
          \draw[HECgreen, very thick, dotted] (0,2.8) -- (6.0,2.8);
-         \node[left, pointlabel, text=HECgreen] at (0,2.8) {$r^{W\prime}$};
+         \node[left, yshift=3pt, pointlabel, text=HECgreen] at (0,2.8) {$r^{W}_{1}$};
          % S unchanged (navy)
          \draw[very thick, HECnavy] (0,0.1) -- (6,4.9)
             node[right, curvelabel, text=HECnavy] {$S$};
          % Original I (gray dashed)
          \draw[original] (0,4.9) -- (6,0.1)
-            node[above, font=\small, text=HECgray] {$I$};
+            node[above, font=\small, text=HECgray] {$I_{0}$};
          % New I' (green, shifted right): full line is (0,6.3)--(6,1.5), clipped
          \draw[curveshift, HECgreen] (1.25,5.3) -- (6,1.5)
-            node[right, curvelabel, text=HECgreen] {$I'$};
+            node[right, curvelabel, text=HECgreen] {$I_{1}$};
          % Shift arrow on I at r=4.0
-         \draw[shiftarrow, HECgreen] (1.125,4.0) -- (2.875,4.0);
+         \draw[shiftarrow, HECgreen] (1.39,4.0) -- (2.61,4.0);
          % Old equilibrium (single dot, CA=0)
          \filldraw[eqfaded] (3.0,2.5) circle (2.5pt);
          % New allocations at r^W'=2.8
          \draw[refline] (3.375,0) node[below, pointlabel] {$S$} -- (3.375,2.8);
-         \draw[refline] (4.375,0) node[below, pointlabel] {$I'$} -- (4.375,2.8);
+         \draw[refline] (4.375,0) node[below, pointlabel] {$I_{1}$} -- (4.375,2.8);
          \filldraw[eqpoint=HECnavy] (3.375,2.8) circle (2.7pt);
          \filldraw[eqpoint=HECgreen] (4.375,2.8) circle (2.7pt);
          % CA deficit brace
@@ -970,25 +970,25 @@
          \node[font=\normalsize\bfseries, text=HECnavy] at (3.25,5.3) {Monde};
          % Old r^W (faded)
          \draw[HECgreen!40, thick, dotted] (0,2.5) -- (6.5,2.5);
-         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^W$};
+         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^{W}_{0}$};
          % New r^W' (green, below)
          \draw[HECgreen, very thick, dotted] (0,2.0) -- (6.5,2.0);
-         \node[left, pointlabel, text=HECgreen] at (0,2.0) {$r^{W\prime}$};
+         \node[left, pointlabel, text=HECgreen] at (0,2.0) {$r^{W}_{1}$};
          % I^W unchanged (coral): slope -0.8, clipped at axis
          \draw[very thick, HECcoral] (0.375,5.0) -- (6.5,0.1)
             node[above, xshift=-2pt, curvelabel, text=HECcoral] {$I^W$};
          % Original S^W (gray dashed): slope 0.8, x-intercept at q=0.375
          \draw[original] (0.375,0) -- (6.5,4.9)
-            node[right, font=\small, text=HECgray] {$S^W$};
+            node[right, font=\small, text=HECgray] {$S^{W}_{0}$};
          % New S^W' (green, shifted right): r=0.8q-1.3, x-intercept at q=1.625
          \draw[curveshift, HECgreen] (1.625,0) -- (6.5,3.9)
-            node[right, curvelabel, text=HECgreen] {$S^{W\prime}$};
+            node[right, curvelabel, text=HECgreen] {$S^{W}_{1}$};
          % Shift arrow at r=1.3
-         \draw[shiftarrow, HECgreen] (2.0,1.3) -- (3.25,1.3);
+         \draw[shiftarrow, HECgreen] (2.19,1.3) -- (3.06,1.3);
          % Old equilibrium (faded)
          \filldraw[eqfaded] (3.5,2.5) circle (2.5pt);
          % New equilibrium
-         \draw[refline, HECgreen] (4.125,0) node[below, pointlabel, text=HECgreen] {$S^{W\prime}\!=\!I^W$} -- (4.125,2.0);
+         \draw[refline, HECgreen] (4.125,0) node[below, pointlabel, text=HECgreen] {$S^{W}_{1}\!=\!I^W$} -- (4.125,2.0);
          \filldraw[eqpoint=HECgreen] (4.125,2.0) circle (3pt);
          % Axes
          \draw[econaxis] (0,0) -- (6.5,0) node[right] {$S, I$};
@@ -1000,10 +1000,10 @@
          \node[font=\normalsize\bfseries, text=HECnavy] at (3.0,5.5) {É.-U.};
          % Old r^W (faded)
          \draw[HECgreen!40, thick, dotted] (0,2.5) -- (6.0,2.5);
-         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^W$};
+         \node[left, pointlabel, text=HECgray] at (0,2.5) {$r^{W}_{0}$};
          % New r^W' (green, below)
          \draw[HECgreen, very thick, dotted] (0,2.0) -- (6.0,2.0);
-         \node[left, pointlabel, text=HECgreen] at (0,2.0) {$r^{W\prime}$};
+         \node[left, pointlabel, text=HECgreen] at (0,2.0) {$r^{W}_{1}$};
          % S unchanged (navy)
          \draw[very thick, HECnavy] (0,0.1) -- (6,4.9)
             node[right, curvelabel, text=HECnavy] {$S$};

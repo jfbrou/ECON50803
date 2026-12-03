@@ -122,7 +122,7 @@ def overnight_vs_mortgage():
     ax.set_ylim(0, ymax)
     ax.set_yticks(range(0, ymax + 1))
     ax.set_yticklabels([f'{y}\\%' for y in range(0, ymax + 1)], fontsize=11)
-    ax.set_ylabel(r"\%", fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r"Taux d’intérêt (\%)", fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     style_axes(ax)
@@ -169,7 +169,7 @@ def transmission_taux():
     ax.set_ylim(0, 9)
     ax.set_yticks(range(0, 10, 1))
     ax.set_yticklabels([f'{y}\\%' for y in range(0, 10, 1)], fontsize=11)
-    ax.set_ylabel(r"\%", fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r"Taux d’intérêt (\%)", fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     style_axes(ax)
@@ -267,7 +267,7 @@ def inflation_vs_rate_2019():
     ax.set_ylim(0, 10)
     ax.set_yticks(range(0, 12, 2))
     ax.set_yticklabels([f'{y}\\%' for y in range(0, 12, 2)], fontsize=11)
-    ax.set_ylabel(r"\%", fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r"Inflation et taux directeur (\%)", fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     style_axes(ax)
@@ -316,7 +316,7 @@ def policy_rates_global():
     ax.set_ylim(-1, 7)
     ax.set_yticks(range(-1, 8, 1))
     ax.set_yticklabels([f'{y}\\%' for y in range(-1, 8, 1)], fontsize=11)
-    ax.set_ylabel(r"\%", fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r"Taux directeurs (\%)", fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     style_axes(ax)
@@ -356,7 +356,7 @@ def boc_balance_sheet():
     ax.set_yticks([0, 100, 200, 300, 400, 500, 600])
     ax.set_yticklabels(['0', '100', '200', '300', '400', '500', '600'],
                        fontsize=11)
-    ax.set_ylabel(r"Milliards CAD", fontsize=11, rotation=0, ha='left')
+    ax.set_ylabel(r"Actifs (milliards de \$ CA)", fontsize=11, rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
 
     style_axes(ax)
@@ -460,7 +460,7 @@ def debt_to_gdp():
     xticks = list(range(0, 251, 50))
     ax.set_xticks(xticks)
     ax.set_xticklabels([f'{x}\\%' for x in xticks], fontsize=11)
-    ax.set_xlabel(r"\% du PIB", fontsize=11, ha='center')
+    ax.set_xlabel(r"Dette publique brute (\% du PIB)", fontsize=11, ha='center')
     ax.xaxis.set_label_coords(0.5, -0.1)
 
     style_axes(ax, xgrid=True)
@@ -990,7 +990,7 @@ def boc_tightening_cycles():
     ax.set_ylim(0, 5)
     ax.set_yticks(yticks, labels=[str(value) for value in yticks], fontsize=11)
     ax.set_xlabel('Nombre de jours depuis la première hausse', fontsize=11)
-    ax.set_ylabel('Points de pourcentage', fontsize=11,
+    ax.set_ylabel('Hausse cumulée du taux directeur (points de pourcentage)', fontsize=11,
                   rotation=0, ha='left')
     ax.yaxis.set_label_coords(0, 1.02)
     style_axes(ax)
