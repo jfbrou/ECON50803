@@ -1,0 +1,298 @@
+% !TEX root = projet_session_A2027.tex
+% Document autonome : aucune image ni aucun préambule externe requis.
+% Consignes du projet. Les nouvelles hypothétiques restent hors de ce fichier.
+\documentclass[11pt,letterpaper]{article}
+\usepackage[margin=2.5cm,headheight=14pt]{geometry}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[french]{babel}
+\usepackage[sfdefault,light]{FiraSans}
+\usepackage{xcolor}
+\usepackage{microtype}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage{tcolorbox}
+\usepackage{titlesec}
+\usepackage{fancyhdr,lastpage}
+\usepackage{hyperref}
+
+% Identité visuelle reprise des documents d'exercices du cours.
+\definecolor{HECnavy}{HTML}{002855}
+\definecolor{HECgreen}{HTML}{26D07C}
+\definecolor{HECtext}{HTML}{2D3748}
+\definecolor{HECgray}{HTML}{64748B}
+\definecolor{HEClightgray}{HTML}{F1F5F9}
+\color{HECtext}
+\hypersetup{colorlinks=true,urlcolor=HECnavy,linkcolor=HECnavy,
+  pdftitle={Taux sous pression -- Prévoir la décision de la Banque du Canada et défendre votre analyse},
+  pdfauthor={Jean-Félix Brouillette},pdfsubject={ECON 50803 -- Automne 2027}}
+\urlstyle{same}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{4pt}
+\setlength{\emergencystretch}{1.5em}
+\setlist[itemize]{leftmargin=1.4em,itemsep=3pt,topsep=3pt,parsep=0pt}
+\setlist[enumerate]{leftmargin=1.6em,itemsep=4pt,topsep=3pt,parsep=0pt}
+\newcolumntype{Y}{>{\raggedright\arraybackslash}X}
+
+\titleformat{\section}{\Large\bfseries\color{HECnavy}}{\thesection.}{0.5em}{}
+  [\vspace{1pt}{\color{HECgreen}\rule{2.2cm}{1.5pt}}]
+\titlespacing*{\section}{0pt}{0pt}{9pt}
+\titleformat{\subsection}{\normalsize\bfseries\color{HECnavy}}{}{0pt}{}
+\titlespacing*{\subsection}{0pt}{7pt}{3pt}
+\newtcolorbox{consigne}[1]{colback=HEClightgray,colframe=HECnavy,
+  boxrule=0pt,leftrule=3pt,arc=4pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+  title={#1},coltitle=HECnavy,fonttitle=\bfseries,
+  attach title to upper={\par\smallskip},before skip=7pt,after skip=7pt}
+\newtcolorbox{pointcle}[1]{colback=HECgreen!6,colframe=HECgreen,
+  boxrule=0pt,leftrule=3pt,arc=4pt,left=9pt,right=9pt,top=6pt,bottom=6pt,
+  title={#1},coltitle=HECnavy,fonttitle=\bfseries,
+  attach title to upper={\par\smallskip},before skip=7pt,after skip=7pt}
+
+\pagestyle{fancy}
+\fancyhf{}
+\renewcommand{\headrulewidth}{0pt}
+\fancyhead[L]{\small\textcolor{HECgray}{Taux sous pression}}
+\fancyhead[R]{\small\textcolor{HECgray}{Automne 2027}}
+\renewcommand{\footrulewidth}{0.4pt}
+\fancyfoot[L]{\footnotesize\textcolor{HECgray}{ECON 50803\enspace\textbar\enspace Environnement macroéconomique}}
+\fancyfoot[R]{\footnotesize\textcolor{HECgray}{\thepage\,/\,\pageref{LastPage}}}
+\fancypagestyle{premiere}{\fancyhead{}}
+
+\begin{document}
+\thispagestyle{premiere}
+\begin{flushleft}
+{\small\bfseries\color{HECnavy} HEC MONTRÉAL\enspace\textbar\enspace MBA}\par
+\vspace{5pt}
+{\fontsize{24}{28}\selectfont\bfseries\color{HECnavy} Taux sous pression}\par
+\vspace{5pt}
+{\large\color{HECnavy} Prévoir la décision de la Banque du Canada et défendre votre analyse}\par
+\vspace{5pt}
+{\small\color{HECnavy} Projet de session --- Automne 2027}\par
+{\small Jean-Félix Brouillette\enspace\textbar\enspace ECON 50803}\par
+{\color{HECgreen}\rule{3cm}{2pt}}
+\end{flushleft}
+\vspace{-5pt}
+{\small\textcolor{HECgray}{Version de travail\enspace\textbar\enspace 30\,\% de la note finale du cours}}
+
+\begin{consigne}{Votre mandat}
+Avec votre \textbf{équipe attitrée du programme de MBA}, prévoyez la décision que prendra la Banque du Canada (BdC) le \href{https://www.banqueducanada.ca/2026/07/banque-canada-publie-calendrier-2027-annonces-taux-directeur-autres-grandes-publications/}{\textbf{8 décembre 2027}}. À la séance 6, vous défendrez votre prévision en conférence de presse, puis vous la réexaminerez à la lumière d'une nouvelle économique hypothétique. Vous jouerez aussi le rôle de journalistes auprès d'une autre équipe.
+\end{consigne}
+
+\subsection{Pourquoi ce projet est-il utile à un gestionnaire?}
+Vous devez financer l'agrandissement d'une usine. Vous prévoyez toujours un maintien du taux directeur, mais le risque de hausse a doublé. Emprunteriez-vous la même somme à taux variable?
+
+Même si votre prévision reste la même, votre décision d'affaires peut changer. Ce projet vous entraîne à expliquer à votre direction \textbf{les risques qui justifient de revoir une décision}.
+
+\subsection{Objectifs d'apprentissage}
+\begin{enumerate}
+  \item \textbf{Interpréter l'actualité économique avec esprit critique.} Vous familiariser avec le vocabulaire macroéconomique et utiliser plusieurs indicateurs pour distinguer une tendance d'une fluctuation passagère.
+  \item \textbf{Anticiper une décision de politique monétaire.} Confronter le diagnostic et les prévisions du \textit{Rapport sur la politique monétaire} (RPM) de la BdC aux données récentes. Expliquer le poids que vous accordez à chaque indicateur et justifier votre degré de confiance.
+  \item \textbf{Défendre et réviser un jugement de gestion.} Présenter un argument convaincant, en préciser les hypothèses, répondre aux objections et interroger une autre équipe. Vos habiletés de présentation et de persuasion seront évaluées.
+\end{enumerate}
+
+\begin{pointcle}{Les étapes du projet}
+\textbf{Séance 5}\enspace Exercice préparatoire sur les questions des journalistes et la réaction à une nouvelle.\\[3pt]
+\textbf{Trois jours civils avant la séance 6}\enspace Remise des diapositives sur ZoneCours à 23\,h\,59, heure de Montréal.\\[3pt]
+\textbf{Séance 6}\enspace Présentations à la date indiquée dans ZoneCours, avant l'annonce du 8 décembre.
+\end{pointcle}
+
+\clearpage
+\section{Prévoir la décision de la Banque du Canada}
+Prévoyez ce que la BdC \textbf{fera le 8 décembre}. Vous pouvez très bien être en désaccord avec la décision que vous anticipez.
+
+\subsection{Partez du diagnostic de la Banque}
+Lisez le \href{https://www.banqueducanada.ca/publication/rpm/}{\textbf{RPM du 27 octobre 2027}}. Qu'est-ce que la Banque prévoit pour la croissance et l'inflation? Quelles hypothèses sous-tendent ses prévisions? Quels risques pourraient les remettre en question?
+
+Appuyez-vous sur \textbf{au moins deux passages ou graphiques précis du RPM}. Indiquez les pages ou les numéros des graphiques dans vos diapositives. Comparez ensuite les attentes de la Banque aux données publiées depuis. Expliquez pourquoi certains indicateurs pèsent davantage que d'autres dans votre analyse.
+
+\subsection{Annoncez votre prévision et votre degré de confiance}
+Dès le début de votre exposé, indiquez la variation prévue du taux directeur en points de base. Un maintien correspond à 0 point de base. Une baisse de 25 points de base équivaut à une baisse de 0,25 point de pourcentage. Expliquez ce qui vous fait hésiter. Vous pouvez exprimer votre confiance en mots ou en probabilités.
+
+\begin{consigne}{Une même date limite pour les deux rôles}
+Pour défendre \textbf{ou questionner} la prévision, utilisez uniquement l'information publiée au plus tard à l'heure limite de remise des diapositives. Une révision du PIB publiée le lendemain sera réservée au retour sur la décision, même si elle porte sur un trimestre déjà écoulé.
+\end{consigne}
+
+\vspace{0.55cm}
+\section{Présenter, questionner et réagir}
+Chaque équipe présente une fois et joue une fois le rôle de journalistes. Prévoyez \textbf{18 minutes par passage, dont 2 minutes de transition}.
+
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.2}
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}p{3.7cm}p{1.3cm}Y@{}}
+\toprule
+\textbf{Étape} & \textbf{Durée} & \textbf{Déroulement} \\
+\midrule
+Présentation & 7 min & L'équipe défend sa prévision et son degré de confiance. \\
+Conférence de presse & 4 min & Les journalistes posent exactement deux questions. L'équipe répond à chacune. \\
+Délibération & 3 min & Le professeur révèle la nouvelle. Toutes les équipes en discutent séparément. \\
+Réponse & 2 min & Seule l'équipe qui présente explique les effets de la nouvelle et donne sa prévision actualisée. \\
+Transition & 2 min & L'équipe suivante s'installe. Les diapositives sont déjà chargées. \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+{\small Avec huit équipes, les deux blocs de 72 minutes sont séparés par une pause de 20 minutes. L'ouverture et la synthèse durent chacune 4 minutes. Il reste 8 minutes pour les imprévus.\par}
+
+\clearpage
+\subsection{Votre rôle de journalistes}
+Le lendemain de la remise, le professeur publiera l'ordre des présentations. Il communiquera en privé à chaque équipe le nom de l'équipe qu'elle interrogera et ses diapositives. Un tirage au sort détermine les affectations. Vous interrogez une équipe et recevez les questions d'une troisième. \textbf{Gardez votre affectation et vos questions confidentielles.}
+
+\subsection{Comment préparer vos deux questions}
+Visionnez des extraits des périodes de questions d'\textbf{au moins deux conférences de presse} de politique monétaire de la BdC. Vous pouvez consulter les conférences du \href{https://www.banqueducanada.ca/multimedia/conference-de-presse-rapport-sur-la-politique-monetaire-janvier-2026/}{\textbf{28 janvier 2026}} et du \href{https://www.banqueducanada.ca/multimedia/conference-de-presse-rapport-sur-la-politique-monetaire-juillet-2025/}{\textbf{30 juillet 2025}} ou choisir d'\href{https://www.banqueducanada.ca/medias/discours/diffusions/}{\textbf{autres webdiffusions}}. Repérez une question qui oblige la Banque à préciser une hypothèse.
+
+À partir des diapositives reçues, préparez \textbf{exactement deux questions sur la prévision et sa justification}. Appuyez chacune sur une affirmation précise ou une donnée vérifiable disponible à la date limite. Vous pouvez partager la prévision de l'équipe et contester le poids qu'elle accorde à un indicateur.
+
+\begin{consigne}{Qu'est-ce qui fait une bonne question?}
+\textbf{Question trop générale}\\
+\og Que pensez-vous de la situation du marché du travail?\fg{}
+
+\smallskip
+\textbf{Question ciblée}\\
+\og Vous invoquez la hausse du chômage pour prévoir un maintien du taux. Or, davantage de personnes se sont mises à chercher un emploi. Qu'est-ce qui vous fait conclure que les entreprises embauchent moins?\fg{}
+
+\smallskip
+La question ciblée oblige l'équipe à distinguer deux explications de la hausse du chômage et à défendre celle qu'elle a retenue.
+\end{consigne}
+
+\subsection{Pendant la conférence de presse}
+Posez une question courte à la fois. Écoutez la réponse avant de poursuivre. \textbf{Une relance compte comme votre deuxième et dernière question.} Les quatre minutes comprennent votre introduction, les deux questions et les réponses. La conférence prend fin avant la nouvelle.
+
+Vous pouvez représenter un média réel ou inventé. Un nom original et une touche d'humour sont bienvenus. Soyez exigeants et respectueux. La qualité de vos questions et votre écoute sont évaluées indépendamment des réponses de l'autre équipe.
+
+\begin{pointcle}{Mise en pratique à la séance 5 (non évaluée)}
+Nous partirons d'une prévision de maintien. Une équipe expliquera son raisonnement et une autre lui posera deux questions. Le professeur annoncera ensuite une nouvelle fictive. Toutes les équipes en discuteront pendant trois minutes et l'une d'elles aura deux minutes pour répondre. Nous comparerons deux réponses qui aboutissent à la même prévision pour des raisons différentes.
+\end{pointcle}
+
+\clearpage
+\subsection{La nouvelle de dernière minute}
+Après la conférence de presse, le professeur révèle une nouvelle hypothétique différente à chaque passage. Chaque scénario précise ce qu'on attendait, ce qui surprend, l'ampleur du changement et son calendrier. Précisez votre hypothèse sur le point qui reste incertain.
+
+Supposez que la Banque reçoit cette information avant le 8 décembre. \textbf{Chaque scénario est indépendant.} Repartez chaque fois de votre propre prévision initiale.
+
+\subsection{Trois minutes pour toutes les équipes}
+Discutez entre vous, même si vous avez déjà présenté. Pendant que l'équipe qui présente prépare sa réponse, les autres remplissent une ligne de la fiche à la page~\pageref{fiche}. Comparez ensuite votre raisonnement à celui que vous entendez. Gardez la fiche pour réviser avant l'examen.
+
+\subsection{Deux minutes pour l'équipe qui présente}
+\begin{enumerate}
+  \item \textbf{Quel est le mécanisme économique en jeu?} Identifiez le principal effet sur l'offre agrégée (OA) ou la demande agrégée (DA). Expliquez ce qui arrive au PIB réel et à l'inflation par rapport au scénario initial, avant toute réaction de la Banque.
+  \item \textbf{Quelle décision devient plus ou moins probable?} Expliquez dans quel sens la nouvelle fait pencher la balance entre baisse, maintien et hausse. Si les probabilités changent peu, dites pourquoi.
+  \item \textbf{Que prévoyez-vous maintenant pour le 8 décembre?} Donnez la variation en points de base. Justifiez votre prévision et dites si votre confiance a changé. Tenez compte de l'ampleur du choc, de sa durée et des délais de transmission de la politique monétaire.
+\end{enumerate}
+
+\begin{pointcle}{Un maintien peut rester le scénario le plus probable}
+\begin{tabularx}{\linewidth}{@{}Yrr@{}}
+\textbf{Exemple fictif} & \textbf{Avant la nouvelle} & \textbf{Après la nouvelle} \\
+\midrule
+Baisse & 10\,\% & 5\,\% \\
+Maintien & 75\,\% & 55\,\% \\
+Hausse & 15\,\% & 40\,\% \\
+\end{tabularx}
+\par\smallskip
+Une hausse devient nettement plus probable, mais le maintien reste en tête. Vous pouvez obtenir \textbf{tous les points} en conservant votre prévision si vous justifiez ces deux jugements. Les pourcentages sont facultatifs.
+\end{pointcle}
+
+\subsection{Prise de parole et utilisation de l'IA}
+Répartissez la parole librement. Chaque membre doit maîtriser l'analyse et préparer les questions. Le professeur désignera au moins un membre pour répondre à une question. Les réponses sont évaluées collectivement. \textbf{Ne lisez pas de texte rédigé.} Les diapositives, les mots-clés et les notes des journalistes sont permis.
+
+Vous pouvez utiliser l'IA pour préparer l'analyse, les diapositives et les questions. \textbf{En classe, l'IA, les recherches externes et l'aide extérieure sont interdites} pour tous les rôles, y compris pendant les délibérations. Les exposés, les échanges et les réponses aux nouvelles seront enregistrés à des fins d'évaluation.
+
+\clearpage
+\begingroup
+\setlength{\parskip}{2.5pt}
+\section{Remise et évaluation}
+\subsection{Un seul fichier à remettre par équipe}
+Déposez vos \textbf{diapositives en PDF sur ZoneCours trois jours civils avant la séance 6}, au plus tard à 23\,h\,59 (heure de Montréal). Aucun rapport écrit n'est demandé.
+
+Nommez les membres de l'équipe. Indiquez la variation prévue en points de base, votre degré de confiance et vos trois principaux arguments. Distinguez les faits, les observations professionnelles et les hypothèses.
+
+Citez la source et la période de chaque donnée. Terminez par vos références et précisez quels outils d'IA vous avez utilisés et à quelles fins, ou indiquez que vous n'en avez utilisé aucun. Vérifiez vos données, vos calculs et vos sources.
+
+\subsection{Barème}
+Vous partagez \textbf{90 points} avec votre équipe. Les \textbf{10 autres points} sont individuels.\par
+\begingroup
+\small
+\renewcommand{\arraystretch}{1.12}
+\begin{tabularx}{\linewidth}{@{}Y>{\raggedleft\arraybackslash}p{1.3cm}@{}}
+\toprule
+\textbf{Critère} & \textbf{Points} \\
+\midrule
+\textbf{Diagnostic et prévision.} Utilisation du RPM et des données récentes, interprétation des indicateurs, raisonnement économique, justification de la prévision et du degré de confiance. & 40 \\
+\addlinespace[4pt]
+\textbf{Réaction à la nouvelle.} Mécanisme économique (10 points), évolution des probabilités et du degré de confiance (5 points), décision prévue et justification (10 points). & 25 \\
+\addlinespace[4pt]
+\textbf{Communication et réponses.} Clarté, persuasion, sources, réponses aux journalistes et respect du temps. & 15 \\
+\addlinespace[4pt]
+\textbf{Rôle de journalistes.} Pertinence et précision des deux questions, lien avec l'analyse présentée et adaptation aux réponses entendues. & 10 \\
+\addlinespace[4pt]
+\textbf{Contribution individuelle.} Travail accompli, fiabilité et collaboration. & 10 \\
+\midrule
+\textbf{Total avant bonus} & \textbf{100} \\
+\bottomrule
+\end{tabularx}
+\par\endgroup
+
+\subsection{Évaluation confidentielle par les pairs}
+Après les présentations, chacun remplit un formulaire confidentiel. Décrivez votre contribution et celle de chaque coéquipier à l'aide d'exemples précis. Le professeur examine les réponses et attribue les points sans calculer de moyenne automatique.
+
+\subsection{Bonus de précision}
+Si la prévision déposée à la date limite correspond exactement à la variation annoncée le 8 décembre, chaque membre reçoit \textbf{5 points de plus}, jusqu'à concurrence de 100 sur 100. Les scénarios fictifs n'affectent pas le bonus. Vous pouvez obtenir 100 sans le bonus.
+
+\begin{consigne}{Après l'annonce du 8 décembre}
+Le retour sur ZoneCours abordera trois questions. Qu'aviez-vous bien anticipé? Quelles données publiées après la remise ont pesé dans la décision? Quels éléments la Banque a-t-elle interprétés autrement que vous?
+\end{consigne}
+
+\clearpage
+\endgroup
+\section*{Fiche de discussion en équipe}
+\phantomsection\label{fiche}
+\textbf{Séance 6.} Remplissez une ligne par nouvelle en équipe, dans le PDF ou sur papier. Gardez la fiche pour vos révisions. Elle n'est ni notée ni à remettre.
+
+% Le fond des cases reste visible à l'impression et dans les lecteurs sans saisie.
+\makeatletter
+\ifdefined\pdfxform
+  \newsavebox{\fondcase}
+  \let\champtexteinitial\PDFForm@Text
+  \def\PDFForm@Text{\champtexteinitial /AP << /N \numerofond\space 0 R >>}
+  \newcommand{\preparerfond}[1]{%
+    \sbox{\fondcase}{\textcolor{HEClightgray}{\rule{\linewidth}{#1}}}%
+    \immediate\pdfxform\fondcase
+    \edef\numerofond{\the\pdflastxform}}
+\else
+  \newcommand{\preparerfond}[1]{}
+\fi
+\makeatother
+\begin{Form}
+\newcommand{\casefiche}[3]{%
+  \preparerfond{#3}%
+  \TextField[name=#1,altname={#2},width=\linewidth,height=#3,borderwidth=0,
+    backgroundcolor={0.946 0.962 0.978},charsize=10pt,multiline=true]{}}
+\newcommand{\lignefiche}[1]{%
+\textbf{#1} & \casefiche{nouvelle#1}{Nouvelle #1 et effet sur l'offre ou la demande}{1.17cm} &
+\casefiche{risque#1}{Passage #1 - Évolution des probabilités et raison}{1.17cm} &
+\casefiche{decision#1}{Passage #1 - Prévision et hypothèse décisive}{1.17cm} \\
+\addlinespace[4pt]}
+\subsection{Notre point de départ}
+\begin{tabularx}{\linewidth}{@{}YY@{}}
+Prévision déposée (en points de base) & Degré de confiance et principale incertitude \\
+\casefiche{initiale}{Prévision initiale}{0.8cm} & \casefiche{confiance}{Confiance initiale et incertitude}{0.8cm} \\
+\end{tabularx}
+
+\subsection{À chaque passage, repartez de votre prévision déposée}
+\begingroup
+\small
+\begin{tabularx}{\linewidth}{@{}p{0.42cm}YYY@{}}
+\toprule
+& \textbf{Nouvelle et effet} & \textbf{Pression sur les taux} & \textbf{Notre prévision} \\
+& Quelle courbe se déplace et dans quel sens? & Comment les probabilités changent-elles? Pourquoi? & Variation en points de base et hypothèse clé \\
+\midrule
+\lignefiche{1}\lignefiche{2}\lignefiche{3}\lignefiche{4}
+\lignefiche{5}\lignefiche{6}\lignefiche{7}\lignefiche{8}
+\bottomrule
+\end{tabularx}
+\par\endgroup
+\end{Form}
+\begin{pointcle}{Pour la synthèse}
+Comparez votre réponse à celle de l'équipe qui présentait. En cas de désaccord, quelle hypothèse explique l'écart? Si vous étiez d'accord, qu'est-ce qui vous aurait fait changer d'avis?
+\end{pointcle}
+\end{document}
